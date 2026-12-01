@@ -3,7 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { renderToString } from "react-dom/server";
 import { MotionProvider } from "../src/motion/MotionProvider.tsx";
+import { SmoothScrollProvider } from "../src/motion/SmoothScrollProvider.tsx";
 import { PortfolioProvider } from "../src/context/PortfolioContext.tsx";
+import BackToTop from "../src/components/BackToTop.tsx";
+import ScrollProgressBar from "../src/components/ScrollProgressBar.tsx";
+import ReadingProgressBar from "../src/components/common/ReadingProgressBar.tsx";
+import ScrollStoryThread from "../src/components/motion/ScrollStoryThread.tsx";
 import HeroSection from "../src/components/HeroSection.tsx";
 import HomeEditorialChapters from "../src/components/HomeEditorialChapters.tsx";
 import ProjectsShowcase from "../src/components/ProjectsShowcase.tsx";
@@ -44,7 +49,9 @@ import { listCertificates } from "../server/repositories/certificates.repository
 function renderWithProviders(element: React.ReactElement): string {
   return renderToString(
     <MotionProvider>
-      <PortfolioProvider>{element}</PortfolioProvider>
+      <SmoothScrollProvider>
+        <PortfolioProvider>{element}</PortfolioProvider>
+      </SmoothScrollProvider>
     </MotionProvider>
   );
 }
@@ -470,6 +477,56 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     expect(repoWorkshops.some((c) => c.id === "automatrix-2-2025")).toBe(true);
     const repo2022 = await listCertificates({ year: "2022" });
     expect(repo2022.some((c) => c.id === "microsoft-cbse-exposure-2022")).toBe(true);
+  });
+
+  it("coordinates unified Lenis smooth scroll with GSAP ScrollTrigger, reduced-motion, and nested scroll isolation", () => {
+    const cssSource = fs.readFileSync(path.resolve("src/index.css"), "utf8");
+    expect(cssSource).toContain("scroll-behavior: auto;");
+    expect(cssSource).toContain("scroll-margin-top: 96px;");
+    expect(cssSource).toContain("[data-lenis-prevent]");
+
+    const providerSource = fs.readFileSync(
+      path.resolve("src/motion/SmoothScrollProvider.tsx"),
+      "utf8"
+    );
+    expect(providerSource).toContain("lerp: 0.16");
+    expect(providerSource).toContain("wheelMultiplier: 1.08");
+    expect(providerSource).toContain("autoRaf: false");
+    expect(providerSource).toContain("ScrollTrigger.update()");
+    expect(providerSource).toContain("gsap.ticker.add(handleGsapTick)");
+    expect(providerSource).toContain('instance.off("scroll", handleScroll)');
+    expect(providerSource).toContain("prefersReducedMotion");
+
+    const progressHtml = renderWithProviders(<ScrollProgressBar />);
+    expect(progressHtml).toContain("scaleX(0)");
+
+    const readingHtml = renderWithProviders(<ReadingProgressBar showPercentage />);
+    expect(readingHtml).toContain('role="progressbar"');
+
+    const backToTopHtml = renderWithProviders(<BackToTop />);
+    expect(typeof backToTopHtml).toBe("string");
+
+    const threadHtml = renderWithProviders(<ScrollStoryThread />);
+    expect(threadHtml).toContain("Page chapters index");
+
+    const resumeHtml = renderWithProviders(
+      <ResumeModal isOpen onClose={() => {}} />
+    );
+    expect(resumeHtml).toContain("data-lenis-prevent");
+
+    const fullMenuHtml = renderWithProviders(
+      <FullScreenMenu
+        isOpen
+        onClose={() => {}}
+        activeTab="home"
+        onNavigate={() => {}}
+        onOpenResume={() => {}}
+        onOpenSearch={() => {}}
+        theme="dark"
+        toggleTheme={() => {}}
+      />
+    );
+    expect(fullMenuHtml).toContain("data-lenis-prevent");
   });
 });
 

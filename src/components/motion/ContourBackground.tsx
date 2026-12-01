@@ -65,7 +65,7 @@ export function ContourBackground({
         preserveAspectRatio="xMidYMid slice"
         fill="none"
         style={reduced || !inView ? undefined : { y: velocityDriftY }}
-        className="h-full w-full will-change-transform"
+        className="h-full w-full"
       >
         <path
           d="M-120 680C120 560 280 730 560 610C830 495 960 210 1540 270"

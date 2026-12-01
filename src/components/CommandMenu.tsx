@@ -24,6 +24,7 @@ import { youtubeChannels } from "../data/channels";
 import { PROJECTS } from "../data/projects";
 import { INITIAL_CERTIFICATES } from "../data/initialCertificates";
 import { journalEntries } from "../data/journal";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 export type CommandItemType =
   | "command"
@@ -100,6 +101,8 @@ export default function CommandMenu({
 
   const [activeMenuTab, setActiveMenuTab] = useState<MenuTab>("all");
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
+
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     const loadBookmarks = () => {
@@ -816,7 +819,8 @@ export default function CommandMenu({
             {/* Results List */}
             <div
               role="listbox"
-              className="flex-1 min-h-0 overflow-y-auto p-2 space-y-2 max-h-[340px]"
+              data-lenis-prevent
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 space-y-2 max-h-[340px]"
             >
               {filteredItems.length > 0 ? (
                 <div>

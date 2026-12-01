@@ -1,10 +1,14 @@
 import { Github, FolderGit2, Mail, ExternalLink, ArrowRight } from "lucide-react";
+import { usePrefersReducedMotion } from "../../motion/tokens";
+import { scrollWindowToElement, useSmoothScroll } from "../../motion/SmoothScrollProvider";
 
 interface EcosystemCtaProps {
   onNavigateTab?: (tab: string) => void;
 }
 
 export function EcosystemCta({ onNavigateTab }: EcosystemCtaProps) {
+  const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   return (
     <section id="ecosystem-cta" className="pt-4 pb-2">
       <div className="card p-5 sm:p-6 space-y-4">
@@ -39,7 +43,9 @@ export function EcosystemCta({ onNavigateTab }: EcosystemCtaProps) {
                 onNavigateTab("projects");
               } else {
                 const el = document.getElementById("projects");
-                el?.scrollIntoView({ behavior: "smooth" });
+                if (el) {
+                  scrollWindowToElement(lenis, el, reduced, { offset: -96 });
+                }
               }
             }}
             className="btn btn-primary !min-h-[38px] !px-3.5 !py-2 font-mono text-xs"

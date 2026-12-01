@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { scrollWindowToElement, useSmoothScroll } from "../../motion/SmoothScrollProvider";
 
 export interface ChapterAnchor {
   id: string;
@@ -28,6 +29,7 @@ export default function ScrollStoryThread({
   routeKey = "home",
 }: ScrollStoryThreadProps) {
   const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   const { scrollYProgress } = useScroll();
   const scaleY = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -107,7 +109,7 @@ export default function ScrollStoryThread({
     const el = document.getElementById(id);
     if (!el) return;
     setActiveId(id);
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    scrollWindowToElement(lenis, el, reduced, { offset: -96 });
   };
 
   const renderedChapters =

@@ -4,6 +4,7 @@ import { X, ArrowUpRight, Search, Sun, Moon, FileText } from "lucide-react";
 import ContourBackground from "../motion/ContourBackground";
 import { NAVIGATION, SOCIAL_LINKS, CONTACT_INFO } from "../../data/siteContent";
 import { MOTION_EASE, MOTION_DURATION, usePrefersReducedMotion } from "../../motion/tokens";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import sightforgeImg from "../../assets/projects/sightforge-cover.png";
 
 const operonImg = "/images/project-covers/operon.jpg";
@@ -151,12 +152,11 @@ export function FullScreenMenu({
     }
   }, [isOpen, activeTab]);
 
-  // Focus entry, Escape key close, focus restoration & body scroll lock
+  useBodyScrollLock(isOpen);
+
+  // Focus entry, Escape key close & focus restoration
   useEffect(() => {
     if (!isOpen) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const focusTimer = requestAnimationFrame(() => {
       closeButtonRef.current?.focus();
@@ -190,7 +190,6 @@ export function FullScreenMenu({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       cancelAnimationFrame(focusTimer);
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose, returnFocusToRef]);
@@ -223,6 +222,7 @@ export function FullScreenMenu({
           animate={reduced ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: reduced ? 0.12 : 0.44, ease: MOTION_EASE.inOut }}
+          data-lenis-prevent
           className="fixed inset-0 z-[90] bg-[#1D201A] text-[#F4F4ED] flex flex-col justify-between overflow-y-auto overscroll-contain"
         >
           <ContourBackground density="medium" tone="lime-on-dark" />

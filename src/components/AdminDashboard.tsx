@@ -1700,7 +1700,7 @@ export default function AdminDashboard() {
                       <span className="text-[10px] text-[var(--accent)] font-mono font-bold tabular-nums">({subscribers.length})</span>
                     </div>
 
-                    <div className="space-y-2 max-h-56 overflow-y-auto pt-2 text-[11px] font-mono no-scrollbar">
+                    <div data-lenis-prevent className="space-y-2 max-h-56 overflow-y-auto overscroll-contain pt-2 text-[11px] font-mono no-scrollbar">
                       {subscribers.map((sub) => (
                         <div key={sub.id} className="flex items-center justify-between gap-3 bg-[var(--surface)] p-2 rounded-[6px] border border-[var(--border)]">
                           <span className="truncate text-[var(--text-secondary)]">{sub.email}</span>

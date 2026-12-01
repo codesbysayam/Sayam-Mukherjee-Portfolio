@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { AlertTriangle, Info, X } from "lucide-react";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 export interface ConfirmationModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   onCancel,
 }) => {
   const confirmButtonRef = useRef<HTMLButtonElement>(null);
+  useBodyScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;

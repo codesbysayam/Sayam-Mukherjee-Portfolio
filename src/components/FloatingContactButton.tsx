@@ -1,6 +1,8 @@
 import React from "react";
 import { motion } from "motion/react";
 import { Mail, ArrowUpRight } from "lucide-react";
+import { usePrefersReducedMotion } from "../motion/tokens";
+import { scrollWindowToElement, useSmoothScroll } from "../motion/SmoothScrollProvider";
 
 interface FloatingContactButtonProps {
   onNavigateContact?: () => void;
@@ -9,13 +11,16 @@ interface FloatingContactButtonProps {
 export const FloatingContactButton: React.FC<FloatingContactButtonProps> = ({
   onNavigateContact,
 }) => {
+  const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
+
   const handleClick = () => {
     if (onNavigateContact) {
       onNavigateContact();
     } else {
       const contactEl = document.getElementById("contact");
       if (contactEl) {
-        contactEl.scrollIntoView({ behavior: "smooth" });
+        scrollWindowToElement(lenis, contactEl, reduced, { offset: -96 });
       } else {
         window.location.href = "/contact";
       }

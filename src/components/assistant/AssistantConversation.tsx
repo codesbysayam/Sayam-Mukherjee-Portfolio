@@ -29,6 +29,7 @@ export const AssistantConversation = memo(function AssistantConversation({
     <div
       ref={scrollContainerRef}
       onScroll={onScroll}
+      data-lenis-prevent
       className="assistant-conversation-viewport space-y-3"
       role="log"
       aria-live="polite"

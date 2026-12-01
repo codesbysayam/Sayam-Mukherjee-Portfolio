@@ -10,6 +10,7 @@ import { computeProjectLifecycle } from "../../utils/projectLifecycle";
 import { ContourBackground } from "../motion/ContourBackground";
 import { MotionSlider } from "../motion/MotionSlider";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import {
   X,
   ExternalLink,
@@ -97,10 +98,10 @@ function ProjectCaseStudyModalComponent({
 
   const canStep = Boolean(projects && projects.length > 1 && onSelectProject && currentIndex !== -1);
 
+  useBodyScrollLock(Boolean(project));
+
   useEffect(() => {
     if (!project) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (isLightboxOpen) {
@@ -118,7 +119,6 @@ function ProjectCaseStudyModalComponent({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [project, onClose, canStep, projects, onSelectProject, currentIndex, isLightboxOpen]);
@@ -145,7 +145,8 @@ function ProjectCaseStudyModalComponent({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-2 sm:p-6 md:p-8"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain flex items-center justify-center p-2 sm:p-6 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-modal-title"
@@ -298,7 +299,7 @@ function ProjectCaseStudyModalComponent({
         </nav>
 
         {/* Scrollable Body */}
-        <div ref={bodyRef} className="relative overflow-y-auto p-5 sm:p-8 space-y-6 flex-1 text-[var(--text-secondary)]">
+        <div ref={bodyRef} data-lenis-prevent className="relative overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-6 flex-1 text-[var(--text-secondary)]">
           {/* Media Preview Banner */}
           <div className="rounded-[10px] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
             <AnimatePresence mode="wait">

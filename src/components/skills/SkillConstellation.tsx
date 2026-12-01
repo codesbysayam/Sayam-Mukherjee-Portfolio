@@ -25,6 +25,7 @@ import {
 } from "../../data/skills";
 import { PROJECTS, type ProjectItem } from "../../data/projects";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 interface SkillConstellationProps {
   selectedTech: string | null;
@@ -377,6 +378,8 @@ export function SkillConstellation({
     ENGINEERING_STACK_CATEGORIES[0].id
   );
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false);
+
+  useBodyScrollLock(mobileSheetOpen);
 
   // Track container width via ResizeObserver cleanly (used for responsive HUD cues)
   useEffect(() => {
@@ -1652,7 +1655,8 @@ export function SkillConstellation({
               animate={{ y: 0 }}
               exit={reduced ? { opacity: 0 } : { y: "100%" }}
               transition={{ duration: reduced ? 0 : 0.24, ease: MOTION_EASE.out }}
-              className="relative z-10 w-full max-h-[84dvh] overflow-y-auto rounded-t-[18px] border-t border-[var(--border-strong)] bg-[var(--surface-2)] p-5 pb-7 space-y-4 shadow-2xl"
+              data-lenis-prevent
+              className="relative z-10 w-full max-h-[84dvh] overflow-y-auto overscroll-contain rounded-t-[18px] border-t border-[var(--border-strong)] bg-[var(--surface-2)] p-5 pb-7 space-y-4 shadow-2xl"
             >
               <div className="w-10 h-1 rounded-full bg-[var(--border-strong)] mx-auto" aria-hidden="true" />
 

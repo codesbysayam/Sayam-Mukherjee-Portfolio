@@ -350,7 +350,6 @@ export default function HeroOrbitalSculpture({
     let dragStartY = 0;
     let dragRotY = 0;
     let dragRotX = 0;
-    let scrollFactor = 0;
 
     let isVisible = true;
     let isTabVisible = !document.hidden;
@@ -397,16 +396,10 @@ export default function HeroOrbitalSculpture({
       pointerY = 0;
     };
 
-    const onScroll = () => {
-      const vh = window.innerHeight || 800;
-      scrollFactor = THREE.MathUtils.clamp(window.scrollY / vh, 0, 1.4);
-    };
-
     container.addEventListener("pointermove", onPointerMove, { passive: true });
     container.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     container.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
@@ -480,7 +473,7 @@ export default function HeroOrbitalSculpture({
       // Read normalized scroll progress from external ScrollTrigger controller when provided
       const activeScroll = scrollProgressRef
         ? THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1.4)
-        : scrollFactor;
+        : THREE.MathUtils.clamp(window.scrollY / (window.innerHeight || 800), 0, 1.4);
 
       // Update wave shader uniform
       if (primaryMat.userData.shader) {
@@ -571,7 +564,6 @@ export default function HeroOrbitalSculpture({
       container.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       container.removeEventListener("pointerleave", onPointerLeave);
-      window.removeEventListener("scroll", onScroll);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
 
       disposables.geometries.forEach((g) => g.dispose());

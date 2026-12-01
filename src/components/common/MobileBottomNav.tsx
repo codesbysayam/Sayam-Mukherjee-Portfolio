@@ -55,7 +55,7 @@ function MobileBottomNavComponent({
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-md text-[var(--text)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] shadow-[0_-6px_20px_rgba(32,35,29,0.08)]"
+      className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-40 select-none border-t border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-sm text-[var(--text)] pb-[env(safe-area-inset-bottom,0px)] pl-[env(safe-area-inset-left,0px)] pr-[env(safe-area-inset-right,0px)] shadow-[0_-6px_20px_rgba(32,35,29,0.08)]"
     >
       <div className="w-full min-h-[54px] px-1 sm:px-2 py-1 flex items-center justify-around gap-0.5">
         {PRIMARY_DESTINATIONS.map((dest) => {

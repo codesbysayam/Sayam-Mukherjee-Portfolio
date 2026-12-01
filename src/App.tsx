@@ -29,6 +29,13 @@ import RouteTransition from "./components/motion/RouteTransition";
 import PointerTrailCanvas from "./components/motion/PointerTrailCanvas";
 import { requestScrollTriggerRefresh } from "./motion/gsapRegistry";
 import { MotionProvider } from "./motion/MotionProvider";
+import {
+  SmoothScrollProvider,
+  scrollWindowToElement,
+  scrollWindowToTop,
+  useSmoothScroll,
+} from "./motion/SmoothScrollProvider";
+import { useBodyScrollLock } from "./hooks/useBodyScrollLock";
 import { EditorialReveal } from "./motion/Reveal";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "./motion/tokens";
 
@@ -58,9 +65,11 @@ export default function App() {
     <AppErrorBoundary>
       <RootErrorBoundary>
         <MotionProvider>
-          <PortfolioProvider>
-            <AppContent />
-          </PortfolioProvider>
+          <SmoothScrollProvider>
+            <PortfolioProvider>
+              <AppContent />
+            </PortfolioProvider>
+          </SmoothScrollProvider>
         </MotionProvider>
       </RootErrorBoundary>
     </AppErrorBoundary>
@@ -106,6 +115,7 @@ const ROUTE_CHAPTERS: Partial<Record<string, ChapterAnchor[]>> = {
 function AppContent() {
   const { theme, toggleTheme, trackVisit } = usePortfolio();
   const prefersReducedMotion = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
 
   useEffect(() => {
     trackVisit("Home Portfolio");
@@ -158,11 +168,11 @@ function AppContent() {
     return () => observer.disconnect();
   }, []);
 
-  // Accessible mobile drawer body-scroll lock + Escape key close with focus return
+  useBodyScrollLock(isMenuOpen);
+
+  // Accessible mobile drawer Escape key close with focus return
   useEffect(() => {
     if (!isMenuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -172,7 +182,6 @@ function AppContent() {
     };
     window.addEventListener("keydown", handleEsc);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEsc);
     };
   }, [isMenuOpen]);
@@ -318,10 +327,7 @@ function AppContent() {
     }
 
     if (isSameTab) {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-      });
+      scrollWindowToTop(lenis, prefersReducedMotion, false);
     }
   };
 
@@ -446,10 +452,20 @@ function AppContent() {
   }, [activeTab]);
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    const rawHash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    const hashTarget =
+      rawHash && !/^(home|about|skills|ecosystem|projects|certificates|journal|contact|privacy|terms|github|404|showcase|video-showcase|creator-showcase|certificate)$/i.test(rawHash)
+        ? document.getElementById(rawHash)
+        : null;
+
+    if (hashTarget) {
+      scrollWindowToElement(lenis, hashTarget, prefersReducedMotion, { offset: -96 });
+    } else {
+      scrollWindowToTop(lenis, prefersReducedMotion, true);
+    }
+
+    lenis?.resize();
+    requestScrollTriggerRefresh(110);
     trackVisit(`${activeTab.toUpperCase()} Page`);
   }, [activeTab]);
 
@@ -496,10 +512,10 @@ function AppContent() {
 
         {/* STICKY EDITORIAL TOP NAVIGATION */}
         <header
-          className={`sticky top-0 w-full z-50 border-b transition-colors duration-200 backdrop-blur-md ${
+          className={`sticky top-0 w-full z-50 border-b transition-colors duration-200 backdrop-blur-sm ${
             isScrolled
               ? "bg-[var(--bg)]/95 border-[var(--border-strong)]"
-              : "bg-[var(--bg)]/90 border-[var(--border)]"
+              : "bg-[var(--bg)]/92 border-[var(--border)]"
           }`}
         >
           <div

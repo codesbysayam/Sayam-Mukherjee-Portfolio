@@ -21,6 +21,12 @@ import {
 } from "../components/journal/JournalVisualCover";
 import { EditorialReveal, LineReveal, StaggerGroup, StaggerItem } from "../motion/Reveal";
 import { usePrefersReducedMotion } from "../motion/tokens";
+import {
+  scrollWindowToElement,
+  scrollWindowToTop,
+  useSmoothScroll,
+} from "../motion/SmoothScrollProvider";
+import { requestScrollTriggerRefresh } from "../motion/gsapRegistry";
 
 interface JournalDetailProps {
   slug: string;
@@ -38,6 +44,7 @@ function slugifyHeading(text: string, idx: number): string {
 
 export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProps) {
   const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   const [copied, setCopied] = useState(false);
   const [copiedCodeIdx, setCopiedCodeIdx] = useState<number | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<string>("");
@@ -75,11 +82,13 @@ export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProp
   }, [entry]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    scrollWindowToTop(lenis, reduced, true);
+    lenis?.resize();
+    requestScrollTriggerRefresh(100);
     if (tocItems[0]) {
       setActiveSectionId(tocItems[0].id);
     }
-  }, [slug, reduced, tocItems]);
+  }, [slug, reduced, tocItems, lenis]);
 
   useEffect(() => {
     if (tocItems.length === 0 || typeof IntersectionObserver === "undefined") return;
@@ -131,7 +140,7 @@ export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProp
     const el = document.getElementById(id);
     if (!el) return;
     setActiveSectionId(id);
-    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    scrollWindowToElement(lenis, el, reduced, { offset: -96 });
   };
 
   if (!entry) {

@@ -27,6 +27,7 @@ import { ResumeSectionNav } from "./ResumeSectionNav";
 import { ResumeProjectCard } from "./ResumeProjectCard";
 import { ResumeSourceFooter } from "./ResumeSourceFooter";
 import ReadingProgressBar from "./common/ReadingProgressBar";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -38,12 +39,11 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const webBodyRef = useRef<HTMLDivElement>(null);
 
-  // Close on Escape key press and lock background scroll
+  useBodyScrollLock(isOpen);
+
+  // Close on Escape key press
   useEffect(() => {
     if (!isOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -54,7 +54,6 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = originalOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -319,8 +318,9 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         <div 
           ref={webBodyRef} 
           tabIndex={0}
+          data-lenis-prevent
           aria-label="Resume document content"
-          className="relative flex-1 overflow-y-auto p-4 sm:p-7 md:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] space-y-9 custom-scrollbar focus:outline-none bg-[var(--bg)]"
+          className="relative flex-1 overflow-y-auto overscroll-contain p-4 sm:p-7 md:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] space-y-9 custom-scrollbar focus:outline-none bg-[var(--bg)]"
         >
           
           {/* ==============================================================

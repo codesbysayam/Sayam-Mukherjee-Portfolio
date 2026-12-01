@@ -1,37 +1,51 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUp } from "lucide-react";
+import { usePrefersReducedMotion } from "../motion/tokens";
+import { scrollWindowToTop, useSmoothScroll } from "../motion/SmoothScrollProvider";
 
 export const BackToTop: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
 
   useEffect(() => {
+    const syncVisibility = (scrollTop: number) => {
+      const next = scrollTop > 450;
+      setIsVisible((prev) => (prev === next ? prev : next));
+    };
+
+    if (lenis) {
+      syncVisibility(lenis.scroll || window.scrollY || 0);
+      const handleLenisScroll = ({ scroll }: { scroll: number }) => {
+        syncVisibility(scroll);
+      };
+      lenis.on("scroll", handleLenisScroll);
+      return () => {
+        lenis.off("scroll", handleLenisScroll);
+      };
+    }
+
     let rafId: number | null = null;
 
     const handleScroll = () => {
       if (rafId !== null) return;
       rafId = requestAnimationFrame(() => {
-        setIsVisible(window.scrollY > 450);
+        syncVisibility(window.scrollY);
         rafId = null;
       });
     };
 
+    syncVisibility(window.scrollY);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [lenis]);
 
   const scrollToTop = () => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    scrollWindowToTop(lenis, reduced, false);
   };
 
   return (

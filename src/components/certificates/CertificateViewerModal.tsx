@@ -338,7 +338,8 @@ export default function CertificateViewerModal({
                 handleStep(diff < 0 ? 1 : -1);
               }
             }}
-            className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6"
+            data-lenis-prevent
+            className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-6"
           >
             {showDocumentViewer && certificate.imageUrl && !imageError ? (
               <div className="space-y-2.5">
@@ -355,7 +356,8 @@ export default function CertificateViewerModal({
                   </button>
                 </div>
                 <div
-                  className="relative w-full min-h-[160px] sm:min-h-[240px] max-h-[min(48dvh,420px)] rounded-[10px] border overflow-auto p-3 sm:p-4 flex items-center justify-center"
+                  data-lenis-prevent
+                  className="relative w-full min-h-[160px] sm:min-h-[240px] max-h-[min(48dvh,420px)] rounded-[10px] border overflow-auto overscroll-contain p-3 sm:p-4 flex items-center justify-center"
                   style={{
                     backgroundColor: "var(--surface)",
                     borderColor: "var(--border)",

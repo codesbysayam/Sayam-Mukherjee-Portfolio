@@ -12,6 +12,7 @@ import {
   TextMaskReveal,
 } from "../motion/Reveal";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../motion/tokens";
+import { scrollWindowToElement, useSmoothScroll } from "../motion/SmoothScrollProvider";
 import {
   ensureGsapRegistered,
   gsap,
@@ -32,6 +33,7 @@ function HeroSectionComponent({
   onNavigateContact,
 }: HeroSectionProps) {
   const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   const [stageMode, setStageMode] = useState<"portrait" | "orbital">("portrait");
   const [portraitFailed, setPortraitFailed] = useState(false);
   const heroSectionRef = useRef<HTMLElement>(null);
@@ -109,7 +111,7 @@ function HeroSectionComponent({
   const scrollToOverview = () => {
     const target = document.getElementById("home-about-chapter");
     if (target) {
-      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      scrollWindowToElement(lenis, target, reduced, { offset: -96 });
     }
   };
 
@@ -124,7 +126,7 @@ function HeroSectionComponent({
       <div
         ref={bgParallaxRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <ContourBackground density="subtle" tone="adaptive" />
       </div>
@@ -133,7 +135,7 @@ function HeroSectionComponent({
         {/* Editorial Intro Column */}
         <div
           ref={midParallaxRef}
-          className="md:col-span-7 flex flex-col justify-start text-left min-w-0 will-change-transform"
+          className="md:col-span-7 flex flex-col justify-start text-left min-w-0"
         >
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 10 }}
@@ -231,7 +233,7 @@ function HeroSectionComponent({
         <div ref={stagePinRef} className="md:col-span-5 w-full min-w-0">
           <div
             ref={fgStageParallaxRef}
-            className="w-full min-w-0 will-change-transform"
+            className="w-full min-w-0"
           >
             <motion.div
               initial={reduced ? false : { opacity: 0, y: 18 }}

@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUp, ChevronDown, ChevronUp } from "lucide-react";
 import LegalFooter from "./LegalFooter";
+import { usePrefersReducedMotion } from "../../motion/tokens";
+import {
+  scrollWindowToElement,
+  scrollWindowToTop,
+  useSmoothScroll,
+} from "../../motion/SmoothScrollProvider";
 
 export interface TOCSection {
   id: string;
@@ -29,6 +35,8 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   onNavigateHome,
   onNavigateTab,
 }) => {
+  const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   const [activeSectionId, setActiveSectionId] = useState<string>(
     sections[0]?.id || ""
   );
@@ -41,13 +49,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
       if (hash && sections.some((s) => s.id === hash)) {
         const el = document.getElementById(hash);
         if (el) {
-          const prefersReduced = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-          el.scrollIntoView({
-            behavior: prefersReduced ? "auto" : "smooth",
-            block: "start",
-          });
+          scrollWindowToElement(lenis, el, reduced, { offset: -96 });
           setActiveSectionId(hash);
         }
       }
@@ -56,7 +58,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
     handleHash();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
-  }, [sections]);
+  }, [sections, lenis, reduced]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
@@ -92,23 +94,26 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   }, [sections]);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        setShowBackToTop(window.scrollY > 400);
+        rafId = 0;
+      });
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleSelectSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      el.scrollIntoView({
-        behavior: prefersReduced ? "auto" : "smooth",
-        block: "start",
-      });
+      scrollWindowToElement(lenis, el, reduced, { offset: -96 });
       setActiveSectionId(id);
       setIsMobileTocExpanded(false);
       if (window.history.pushState) {
@@ -118,13 +123,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   };
 
   const scrollToTop = () => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReduced ? "auto" : "smooth",
-    });
+    scrollWindowToTop(lenis, reduced, false);
   };
 
   return (

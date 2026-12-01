@@ -226,7 +226,7 @@ export function ScrollScaleImage({
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div style={{ scale, y }} className="w-full h-full will-change-transform">
+      <motion.div style={{ scale, y }} className="w-full h-full">
         {children}
       </motion.div>
     </div>

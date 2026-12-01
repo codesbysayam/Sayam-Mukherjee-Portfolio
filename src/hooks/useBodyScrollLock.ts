@@ -1,27 +1,42 @@
 import { useEffect } from "react";
+import { acquireLenisPause, releaseLenisPause } from "../motion/SmoothScrollProvider";
+
+let bodyLockCount = 0;
+let savedOverflow = "";
+let savedPaddingRight = "";
 
 /**
  * Custom hook to lock body scrolling when a modal/overlay is open.
- * - Saves previous overflow and paddingRight values.
+ * - Reference-counted across simultaneous modals/drawers.
+ * - Saves previous overflow and paddingRight values before the first lock.
  * - Prevents layout jump by compensating for the scrollbar width.
- * - Cleans up reliably on close, unmount, or route change.
+ * - Pauses/resumes the global Lenis smooth-scroll engine cleanly.
  */
 export function useBodyScrollLock(isLocked: boolean): void {
   useEffect(() => {
     if (!isLocked || typeof document === "undefined") return;
 
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const originalOverflow = document.body.style.overflow;
-    const originalPaddingRight = document.body.style.paddingRight;
+    if (bodyLockCount === 0) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      savedOverflow = document.body.style.overflow;
+      savedPaddingRight = document.body.style.paddingRight;
 
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      document.body.style.overflow = "hidden";
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
     }
 
+    bodyLockCount += 1;
+    acquireLenisPause();
+
     return () => {
-      document.body.style.overflow = originalOverflow;
-      document.body.style.paddingRight = originalPaddingRight;
+      bodyLockCount = Math.max(0, bodyLockCount - 1);
+      if (bodyLockCount === 0) {
+        document.body.style.overflow = savedOverflow;
+        document.body.style.paddingRight = savedPaddingRight;
+      }
+      releaseLenisPause();
     };
   }, [isLocked]);
 }

@@ -5,6 +5,7 @@ import { SOCIAL_LINKS } from "../data/siteContent";
 import ClosingFluidCanvas from "./motion/ClosingFluidCanvas";
 import { EditorialReveal, LineReveal } from "../motion/Reveal";
 import { usePrefersReducedMotion } from "../motion/tokens";
+import { scrollWindowToTop, useSmoothScroll } from "../motion/SmoothScrollProvider";
 
 export interface SiteFooterProps {
   onNavigateTab: (
@@ -33,6 +34,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   toggleTheme,
 }) => {
   const reduced = usePrefersReducedMotion();
+  const lenis = useSmoothScroll();
   const currentYear = new Date().getFullYear();
 
   const handleLinkClick = (
@@ -55,7 +57,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    scrollWindowToTop(lenis, reduced, false);
   };
 
   return (
