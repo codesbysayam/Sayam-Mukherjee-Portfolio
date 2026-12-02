@@ -143,6 +143,7 @@ export const EXTENDED_DATA = {
       category: "AI / ML",
       imageUrl: "",
       githubUrl: "https://github.com/codesbysayam/SightForge",
+      liveUrl: "https://sightforge-yolov8.vercel.app/",
       featured: true
     }
   ] as ExtendedProject[],
