@@ -295,7 +295,7 @@ export const portfolioKnowledge: PortfolioKnowledge = {
       title: "SightForge | Dual-Service YOLOv8 Pose & ByteTrack Edge CV Platform",
       category: "Computer Vision & Edge AI",
       description:
-        "Real-time computer vision platform pairing a Next.js 15 / React 19 16:9 HTML5 Canvas client with a FastAPI backend running YOLOv8 person detection (COCO Class ID 0), 17-keypoint pose estimation, IoU 0.45 NMS, ByteTrack tracking, and PostgreSQL persistence (local/self-hosted).",
+        "Real-time computer vision platform pairing a Next.js 15 / React 19 16:9 HTML5 Canvas client with a FastAPI backend running YOLOv8 person detection (COCO Class ID 0), 17-keypoint pose estimation, IoU 0.45 NMS, ByteTrack tracking, and PostgreSQL persistence, with a deployed live interface available for review.",
       technologies: [
         "Next.js 15",
         "React 19",
@@ -309,6 +309,7 @@ export const portfolioKnowledge: PortfolioKnowledge = {
       role: "Computer Vision & Full-Stack Systems Engineer",
       links: {
         github: "https://github.com/codesbysayam/SightForge",
+        demo: "https://sightforge-yolov8.vercel.app/",
       },
     },
     {
