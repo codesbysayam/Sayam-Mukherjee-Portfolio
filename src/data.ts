@@ -118,10 +118,11 @@ export const SAYAM_DATA = {
       id: 'sightforge',
       title: 'SIGHTFORGE',
       description: 'Dual-service Next.js 15 / React 19 Canvas client + FastAPI YOLOv8 COCO-0, 17-keypoint pose, ByteTrack & PostgreSQL pipeline.',
-      longDescription: 'Local/self-hosted dual-service computer vision workbench using atomic CVFrame replacement without a public cloud live URL.',
+      longDescription: 'Dual-service computer vision workbench using atomic CVFrame replacement, with a live deployed interface for exploring the project.',
       tags: ['Next.js 15', 'React 19', 'FastAPI', 'YOLOv8', 'ByteTrack', 'PostgreSQL'],
       category: 'ai_ml',
       githubUrl: 'https://github.com/codesbysayam/SightForge',
+      liveUrl: 'https://sightforge-yolov8.vercel.app/',
       imageUrl: '',
       featured: true
     }
