@@ -30,6 +30,7 @@ export const LINKS = {
     operon: "https://github.com/codesbysayam/Operon",
     mausam: "https://github.com/codesbysayam/mausam_sample",
     sightforge: "https://github.com/codesbysayam/SightForge",
+    sightforgeLive: "https://sightforge-yolov8.vercel.app/",
     memoryInMotion: "https://github.com/codesbysayam/Memory-in-Motion",
     axiom: "https://github.com/codesbysayam/AXIOM",
     inkloom: "https://github.com/codesbysayam/inkloom",
