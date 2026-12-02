@@ -258,7 +258,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     shortDescription:
       "Real-time computer vision platform pairing a Next.js 15 / React 19 16:9 Canvas client with FastAPI YOLOv8 person detection, 17-keypoint pose, and ByteTrack.",
     description:
-      "SightForge pairs a Next.js 15 / React 19 16:9 HTML5 Canvas client with a FastAPI YOLOv8 inference service performing COCO Class ID 0 person detection, 17-keypoint skeletal pose estimation, Non-Max Suppression (IoU 0.45), ByteTrack tracking, and PostgreSQL telemetry persistence (local/self-hosted, no public live URL).",
+      "SightForge pairs a Next.js 15 / React 19 16:9 HTML5 Canvas client with a FastAPI YOLOv8 inference service performing COCO Class ID 0 person detection, 17-keypoint skeletal pose estimation, Non-Max Suppression (IoU 0.45), ByteTrack tracking, and PostgreSQL telemetry persistence.",
     whyItExists:
       "Real-time spatial analytics need deterministic frame-to-overlay synchronization alongside persistent pose and identity tracking without cloud lock-in.",
     whatIBuilt:
@@ -274,6 +274,7 @@ export const PROJECTS: readonly ProjectContent[] = [
     repository: "SightForge",
     githubRepoName: "SightForge",
     githubUrl: "https://github.com/codesbysayam/SightForge",
+    liveUrl: "https://sightforge-yolov8.vercel.app/",
     featured: true,
     highlights: [
       "YOLOv8 person detection (COCO Class ID 0) + IoU 0.45 Non-Max Suppression",
