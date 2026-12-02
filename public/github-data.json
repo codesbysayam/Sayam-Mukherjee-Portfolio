@@ -25,6 +25,36 @@
   "totalForks": 0,
   "repositories": [
     {
+      "id": 1406277351,
+      "name": "SightForge",
+      "full_name": "codesbysayam/SightForge",
+      "fullName": "codesbysayam/SightForge",
+      "html_url": "https://github.com/codesbysayam/SightForge",
+      "url": "https://github.com/codesbysayam/SightForge",
+      "description": "YOLOv8 Edge CV Pipeline",
+      "homepage": "https://sightforge-yolov8.vercel.app/",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "stars": 1,
+      "forks_count": 0,
+      "forks": 0,
+      "watchers_count": 1,
+      "watchers": 1,
+      "fork": false,
+      "isFork": false,
+      "archived": false,
+      "isArchived": false,
+      "open_issues_count": 0,
+      "default_branch": "main",
+      "created_at": "2026-10-05T19:18:39Z",
+      "createdAt": "2026-10-05T19:18:39Z",
+      "updated_at": "2026-12-02T07:23:07Z",
+      "updatedAt": "2026-12-02T07:23:07Z",
+      "pushed_at": "2026-10-25T09:11:24Z",
+      "pushedAt": "2026-10-25T09:11:24Z",
+      "topics": []
+    },
+    {
       "id": 1358811826,
       "name": "sayam-solves",
       "full_name": "codesbysayam/sayam-solves",
@@ -249,36 +279,6 @@
       "topics": []
     },
     {
-      "id": 1406277351,
-      "name": "SightForge",
-      "full_name": "codesbysayam/SightForge",
-      "fullName": "codesbysayam/SightForge",
-      "html_url": "https://github.com/codesbysayam/SightForge",
-      "url": "https://github.com/codesbysayam/SightForge",
-      "description": "YOLOv8 Edge CV Pipeline",
-      "homepage": "",
-      "language": "TypeScript",
-      "stargazers_count": 1,
-      "stars": 1,
-      "forks_count": 0,
-      "forks": 0,
-      "watchers_count": 1,
-      "watchers": 1,
-      "fork": false,
-      "isFork": false,
-      "archived": false,
-      "isArchived": false,
-      "open_issues_count": 0,
-      "default_branch": "main",
-      "created_at": "2026-10-05T19:18:39Z",
-      "createdAt": "2026-10-05T19:18:39Z",
-      "updated_at": "2026-11-23T17:52:21Z",
-      "updatedAt": "2026-11-23T17:52:21Z",
-      "pushed_at": "2026-10-25T09:11:24Z",
-      "pushedAt": "2026-10-25T09:11:24Z",
-      "topics": []
-    },
-    {
       "id": 1361090226,
       "name": "Memory-in-Motion",
       "full_name": "codesbysayam/Memory-in-Motion",
@@ -334,8 +334,8 @@
       "createdAt": "2026-09-13T09:39:25Z",
       "updated_at": "2026-11-23T17:52:18Z",
       "updatedAt": "2026-11-23T17:52:18Z",
-      "pushed_at": "2026-11-30T13:30:50Z",
-      "pushedAt": "2026-11-30T13:30:50Z",
+      "pushed_at": "2026-12-01T20:56:54Z",
+      "pushedAt": "2026-12-01T20:56:54Z",
       "topics": [
         "artificial-intelligence",
         "computer-science",
@@ -383,8 +383,8 @@
       "createdAt": "2026-11-17T17:31:45Z",
       "updated_at": "2026-11-23T17:52:16Z",
       "updatedAt": "2026-11-23T17:52:16Z",
-      "pushed_at": "2026-11-30T20:00:15Z",
-      "pushedAt": "2026-11-30T20:00:15Z",
+      "pushed_at": "2026-12-01T20:25:07Z",
+      "pushedAt": "2026-12-01T20:25:07Z",
       "topics": []
     },
     {
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-11-30T21:07:35Z",
-      "pushedAt": "2026-11-30T21:07:35Z",
+      "pushed_at": "2026-12-02T07:24:44Z",
+      "pushedAt": "2026-12-02T07:24:44Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,20 @@
     }
   ],
   "events": [
+    {
+      "id": "28888962932",
+      "type": "PushEvent",
+      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
+      "created_at": "2026-12-01T19:36:20Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1355576736,
+        "push_id": 52700372458,
+        "ref": "refs/heads/main",
+        "head": "43ff9637d109fbfd6dac90356426125e32c621e3",
+        "before": "bb56975bc222e7e20aa3188cc4b9f67232bd65df"
+      }
+    },
     {
       "id": "28767151228",
       "type": "PushEvent",
@@ -804,23 +818,23 @@
         "head": "6561a677804af48835181b8a16721c66eac674a3",
         "before": "e120f4756c28416a326858616368ac338075cdba"
       }
-    },
-    {
-      "id": "28045641418",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-11-21T14:39:05Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 51279224738,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "168cecd58789bc94a1e07d3f719e23e8b55c0662",
-        "before": "e0c8f2457ca39792020b0bb1a1257d07c48a1cb1"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "28888962932",
+      "type": "PushEvent",
+      "createdAt": "2026-12-01T19:36:20Z",
+      "created_at": "2026-12-01T19:36:20Z",
+      "repoName": "Sayam-Mukherjee-Portfolio",
+      "repo": {
+        "id": 1355576736,
+        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
+        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
     {
       "id": "28767151228",
       "type": "PushEvent",
@@ -1226,23 +1240,17 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "28045641418",
-      "type": "PushEvent",
-      "createdAt": "2026-11-21T14:39:05Z",
-      "created_at": "2026-11-21T14:39:05Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
+    "codesbysayam/SightForge": {
+      "TypeScript": 252115,
+      "Python": 149645,
+      "CSS": 4674,
+      "Makefile": 2484,
+      "JavaScript": 2251,
+      "Shell": 569
+    },
     "codesbysayam/sayam-solves": {
       "C++": 2037
     },
@@ -1273,14 +1281,6 @@
       "CSS": 61244,
       "HTML": 1774
     },
-    "codesbysayam/SightForge": {
-      "TypeScript": 252115,
-      "Python": 149645,
-      "CSS": 4674,
-      "Makefile": 2484,
-      "JavaScript": 2251,
-      "Shell": 569
-    },
     "codesbysayam/Memory-in-Motion": {
       "TypeScript": 1819940,
       "CSS": 91594,
@@ -1289,7 +1289,7 @@
     },
     "codesbysayam/codesbysayam": {},
     "codesbysayam/mausam_sih-26": {
-      "TypeScript": 6436910,
+      "TypeScript": 6546109,
       "Python": 118579,
       "CSS": 115046,
       "JavaScript": 65917,
@@ -1300,8 +1300,8 @@
       "Makefile": 1358
     },
     "codesbysayam/Sayam-Mukherjee-Portfolio": {
-      "TypeScript": 2219895,
-      "CSS": 48177,
+      "TypeScript": 2233704,
+      "CSS": 48429,
       "JavaScript": 38874,
       "Python": 8166,
       "C": 7035,
@@ -1310,33 +1310,28 @@
     }
   },
   "languageCounts": {
-    "C++": 1,
-    "TypeScript": 8
+    "TypeScript": 8,
+    "C++": 1
   },
   "languageBytes": {
-    "C++": 2037,
-    "TypeScript": 17808119,
-    "CSS": 389288,
-    "HTML": 86935,
-    "JavaScript": 173077,
+    "TypeScript": 17931127,
     "Python": 407336,
+    "CSS": 389540,
+    "Makefile": 5200,
+    "JavaScript": 173077,
+    "Shell": 569,
+    "C++": 2037,
+    "HTML": 86935,
     "C": 69249,
     "Jupyter Notebook": 33736,
-    "PLpgSQL": 6114,
-    "Makefile": 5200,
-    "Shell": 569
+    "PLpgSQL": 6114
   },
-  "latestPush": "2026-11-30T21:07:35Z",
+  "latestPush": "2026-12-02T07:24:44Z",
   "contributionCalendar": {
-    "totalContributions": 305,
+    "totalContributions": 316,
     "weeks": [
       {
         "contributionDays": [
-          {
-            "date": "2025-12-01",
-            "count": 0,
-            "color": "#ebedf0"
-          },
           {
             "date": "2025-12-02",
             "count": 0,
@@ -3367,14 +3362,19 @@
           },
           {
             "date": "2026-12-01",
-            "count": 3,
+            "count": 4,
             "color": "#9be9a8"
+          },
+          {
+            "date": "2026-12-02",
+            "count": 10,
+            "color": "#40c463"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2026-12-01T10:36:09.144Z",
-  "syncedAt": "2026-12-01T10:36:09.144Z",
+  "fetchedAt": "2026-12-02T08:41:33.956Z",
+  "syncedAt": "2026-12-02T08:41:33.956Z",
   "status": "ok"
 }
