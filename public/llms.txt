@@ -37,9 +37,10 @@
    - Live Demo: https://mausamgovt.vercel.app
 
 3. SightForge
-   - Purpose: Dual-service real-time computer vision platform pairing a Next.js 15 / React 19 16:9 HTML5 Canvas client with FastAPI YOLOv8 person detection (COCO Class ID 0), 17-keypoint pose estimation, IoU 0.45 NMS, ByteTrack tracking, and PostgreSQL persistence (self-hosted local runtime).
+   - Purpose: Dual-service real-time computer vision platform pairing a Next.js 15 / React 19 16:9 HTML5 Canvas client with FastAPI YOLOv8 person detection (COCO Class ID 0), 17-keypoint pose estimation, IoU 0.45 NMS, ByteTrack tracking, and PostgreSQL persistence.
    - Stack: Next.js 15, React 19, TypeScript, FastAPI, Python, YOLOv8, ByteTrack, PostgreSQL.
    - Repository: https://github.com/codesbysayam/SightForge
+   - Live Demo: https://sightforge-yolov8.vercel.app/
 
 4. Memory in Motion
    - Purpose: Interactive mechanistic interpretability lab built for DataForge 2026 (IIT Kharagpur) contrasting O(1) fixed-size recurrent state and Hebbian fast weights (including Dragon Hatchling / BDH) against O(T) KV caches.
