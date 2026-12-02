@@ -52,7 +52,8 @@
       "category": "ai_ml",
       "imageUrl": "",
       "featured": true,
-      "githubUrl": "https://github.com/codesbysayam/SightForge"
+      "githubUrl": "https://github.com/codesbysayam/SightForge",
+      "liveUrl": "https://sightforge-yolov8.vercel.app/"
     },
     {
       "id": "memory-in-motion",
