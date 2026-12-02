@@ -127,6 +127,57 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
             </EditorialReveal>
           </div>
         </div>
+
+        {/* High-Contrast Dual-Discipline Ink Band */}
+        <EditorialReveal delay={0.1} distance={14}>
+          <div className="mt-10 sm:mt-12 rounded-[12px] border border-[#41443A] bg-[#151713] text-[#F2F1E9] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-[#41443A]">
+            <div className="space-y-3 md:pr-4">
+              <span className="editorial-overline text-[#C7E34A] block">
+                01A · Applied Systems
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F2F1E9]">
+                Software &amp;{" "}
+                <span className="font-serif-editorial italic font-normal text-[#C7E34A]">
+                  ML Engineering
+                </span>
+              </h3>
+              <p className="text-xs sm:text-sm text-[#C1C4B8] leading-relaxed max-w-[48ch]">
+                Full-stack TypeScript applications, human-in-the-loop agent state machines, FastAPI inference pipelines, and telemetry normalization.
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigateTab("projects")}
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#C7E34A] hover:underline cursor-pointer group pt-1"
+              >
+                <span>Open Project Case Studies</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+            </div>
+
+            <div className="space-y-3 pt-6 md:pt-0 md:pl-8">
+              <span className="editorial-overline text-[#C7E34A] block">
+                01B · Core Practice
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F2F1E9]">
+                Algorithms &amp;{" "}
+                <span className="font-serif-editorial italic font-normal text-[#C7E34A]">
+                  Technical Clarity
+                </span>
+              </h3>
+              <p className="text-xs sm:text-sm text-[#C1C4B8] leading-relaxed max-w-[48ch]">
+                Structured C++20 problem solving, clear engineering documentation, and long-form reflections written from first-hand builds.
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigateTab("skills")}
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#C7E34A] hover:underline cursor-pointer group pt-1"
+              >
+                <span>Inspect Capability Index</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+            </div>
+          </div>
+        </EditorialReveal>
       </section>
 
       {/* 02. EDITORIAL PUBLICATION INDEX (CLEAN SECTION NAVIGATION) */}
@@ -151,7 +202,7 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab(item.tab)}
-                className="w-full min-h-[44px] py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 text-left group cursor-pointer transition-colors hover:bg-[var(--surface)]/60 px-2.5 sm:px-3 rounded-[6px]"
+                className="w-full min-h-[44px] py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 text-left group cursor-pointer transition-colors hover:bg-[var(--surface)]/75 px-2.5 sm:px-3.5 rounded-[6px]"
               >
                 <div className="flex items-baseline gap-4 min-w-0">
                   <span className="font-mono text-xs text-[var(--accent)] font-semibold tabular-nums shrink-0">

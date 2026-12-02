@@ -43,7 +43,9 @@ export function createApp() {
   app.use(createTelemetryRouter());
 
   // Knowledge-Grounded Portfolio Guide & YouTube Channels
+  app.post("/api/assistant/chat", assistantHandler);
   app.post("/api/assistant", assistantHandler);
+  app.post("/api/gemini/chat", assistantHandler);
   app.get("/api/youtube/channels", getAllChannelsHandler);
 
   // Unmatched API endpoint 404 handler (prevents falling through to SPA HTML)

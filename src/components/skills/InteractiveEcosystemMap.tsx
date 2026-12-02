@@ -54,7 +54,7 @@ const ECOSYSTEM_CHAINS: EcoNode[] = [
     projectName: "SIGHTFORGE",
     repoName: "codesbysayam/SightForge",
     repoUrl: "https://github.com/codesbysayam/SightForge",
-    evidence: "Next.js 15 / React 19 Canvas + FastAPI YOLOv8 COCO-0, 17-keypoint pose & ByteTrack (self-hosted)."
+    evidence: "Next.js 15 / React 19 Canvas + FastAPI YOLOv8 COCO-0, 17-keypoint pose & ByteTrack (live on Vercel)."
   },
   {
     id: "memory-in-motion-chain",

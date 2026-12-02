@@ -39,22 +39,22 @@ export function SectionHeading({
   const dividerColor = darkSurface ? "!bg-[#41443A]" : "";
 
   return (
-    <div className={`space-y-6 ${className}`}>
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className={`space-y-5 ${className}`}>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <EditorialReveal immediate={immediate} className="space-y-3 max-w-3xl">
-          <div className={`flex items-center gap-2.5 editorial-overline ${accentColor}`}>
+          <div className={`flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${accentColor}`}>
             {index && <span className="tabular-nums">{index}</span>}
-            {index && <span aria-hidden="true">/</span>}
+            {index && <span aria-hidden="true">·</span>}
             <span>{eyebrow}</span>
           </div>
 
           <HeadingTag
-            className={`font-display font-extrabold tracking-[-0.03em] leading-[0.98] text-balance ${textColor}`}
+            className={`font-display font-extrabold tracking-[-0.03em] leading-[1.03] text-balance ${textColor}`}
             style={{
               fontSize:
                 level === "h1"
-                  ? "clamp(2.2rem, 5.2vw, 4.4rem)"
-                  : "clamp(1.75rem, 3.6vw, 3.1rem)",
+                  ? "clamp(2.1rem, 4.6vw, 3.85rem)"
+                  : "clamp(1.6rem, 3.1vw, 2.65rem)",
             }}
           >
             {title}
@@ -69,7 +69,7 @@ export function SectionHeading({
           </HeadingTag>
 
           {description && (
-            <p className={`text-sm sm:text-base leading-relaxed max-w-2xl font-sans ${secondaryColor}`}>
+            <p className={`text-sm sm:text-base leading-relaxed max-w-[64ch] font-sans ${secondaryColor}`}>
               {description}
             </p>
           )}

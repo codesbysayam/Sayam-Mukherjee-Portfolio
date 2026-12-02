@@ -20,7 +20,7 @@ export interface StreamAssistantOptions {
 }
 
 /**
- * Streams response from /api/assistant using Server-Sent Events (SSE).
+ * Streams response from /api/assistant/chat using Server-Sent Events (SSE).
  * Calls onChunk progressively as tokens arrive from the server.
  * Gracefully falls back to client-side portfolio knowledge engine if network fails.
  */
@@ -33,7 +33,7 @@ export async function streamAssistantMessage({
   const recentHistory = history.slice(-12);
 
   try {
-    const response = await fetch("/api/assistant", {
+    const response = await fetch("/api/assistant/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -141,7 +141,7 @@ export async function sendAssistantMessage(
   signal?: AbortSignal
 ): Promise<{ text: string }> {
   try {
-    const response = await fetch("/api/assistant", {
+    const response = await fetch("/api/assistant/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

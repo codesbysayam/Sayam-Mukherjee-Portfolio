@@ -257,9 +257,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         </EditorialReveal>
 
         {/* BOTTOM LINE */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#B5B8AA]">
-          <span>© {currentYear} Sayam Mukherjee.</span>
-          <span>sayammukherjee.in</span>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#B5B8AA] tabular-nums">
+          <span>© {currentYear} Sayam Mukherjee · Built with clarity.</span>
+          <span className="tracking-wider">sayammukherjee.in</span>
         </div>
       </div>
 

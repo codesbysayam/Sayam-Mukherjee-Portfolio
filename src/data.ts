@@ -10,6 +10,7 @@ export interface Project {
   tags: string[];
   category: 'ai_ml' | 'full_stack' | 'design_media' | 'finance';
   demoUrl?: string;
+  liveUrl?: string;
   githubUrl?: string;
   imageUrl: string;
   featured: boolean;
@@ -118,11 +119,12 @@ export const SAYAM_DATA = {
       id: 'sightforge',
       title: 'SIGHTFORGE',
       description: 'Dual-service Next.js 15 / React 19 Canvas client + FastAPI YOLOv8 COCO-0, 17-keypoint pose, ByteTrack & PostgreSQL pipeline.',
-      longDescription: 'Dual-service computer vision workbench using atomic CVFrame replacement, with a live deployed interface for exploring the project.',
+      longDescription: 'Dual-service computer vision workbench using atomic CVFrame replacement, deployed live on Vercel alongside full Next.js 15 + FastAPI source code.',
       tags: ['Next.js 15', 'React 19', 'FastAPI', 'YOLOv8', 'ByteTrack', 'PostgreSQL'],
       category: 'ai_ml',
       githubUrl: 'https://github.com/codesbysayam/SightForge',
       liveUrl: 'https://sightforge-yolov8.vercel.app/',
+      demoUrl: 'https://sightforge-yolov8.vercel.app/',
       imageUrl: '',
       featured: true
     }

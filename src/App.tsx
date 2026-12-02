@@ -512,14 +512,14 @@ function AppContent() {
 
         {/* STICKY EDITORIAL TOP NAVIGATION */}
         <header
-          className={`sticky top-0 w-full z-50 border-b transition-colors duration-200 backdrop-blur-sm ${
+          className={`sticky top-0 w-full z-50 border-b transition-colors duration-200 backdrop-blur-md ${
             isScrolled
-              ? "bg-[var(--bg)]/95 border-[var(--border-strong)]"
+              ? "bg-[var(--bg)]/95 border-[var(--border-strong)] shadow-[0_6px_24px_rgba(21,23,19,0.06)]"
               : "bg-[var(--bg)]/92 border-[var(--border)]"
           }`}
         >
           <div
-            className="header-inner w-full flex items-center justify-between gap-3 sm:gap-4 min-h-[60px] sm:min-h-[72px]"
+            className="header-inner w-full flex items-center justify-between gap-3 sm:gap-4 min-h-[62px] sm:min-h-[72px]"
             style={{
               width: "min(100%, var(--content-max, 1440px))",
               marginInline: "auto",
@@ -530,10 +530,10 @@ function AppContent() {
             <button
               type="button"
               onClick={() => navigateToTab("home")}
-              className="flex items-center gap-2 sm:gap-2.5 text-left min-w-0 shrink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] py-1 min-h-[44px] active:opacity-80 active:scale-[0.98] transition-all"
+              className="flex items-center gap-2.5 text-left min-w-0 shrink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] py-1 min-h-[44px] active:opacity-80 active:scale-[0.98] transition-all group"
               aria-label="Sayam Mukherjee Home"
             >
-              <span className="w-8 h-8 rounded-[6px] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-display font-extrabold text-xs flex items-center justify-center tracking-tight shrink-0">
+              <span className="w-8 h-8 rounded-[6px] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-display font-extrabold text-xs flex items-center justify-center tracking-tight shrink-0 transition-transform duration-200 group-hover:scale-105">
                 SM
               </span>
               <span className="hidden md:inline lg:hidden font-display text-sm font-extrabold tracking-[0.04em] uppercase text-[var(--text)] leading-none">

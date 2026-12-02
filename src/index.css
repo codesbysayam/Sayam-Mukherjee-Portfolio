@@ -527,6 +527,23 @@ a.card:active,
   border-color: #41443A;
 }
 
+.editorial-overline {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
 .hairline-row {
   border-bottom: 1px solid var(--border);
   transition: border-color 180ms ease, background-color 180ms ease;

@@ -452,5 +452,5 @@ The portfolio-wide animation and interaction blueprint is maintained in [DESIGN.
 ## Motion implementation guides
 
 - [DESIGN.md](./DESIGN.md) — portfolio-wide motion direction and architecture.
-- [AI Studio execution guide](./docs/AI_STUDIO_EXECUTION.md) — phased prompts to implement and validate one stage at a time.
+- [Implementation playbook](./docs/IMPLEMENTATION_PLAYBOOK.md) — phased instructions to implement and validate each slice cleanly.
 - [Motion code recipes](./docs/MOTION_CODE_RECIPES.md) — detailed React, GSAP ScrollTrigger and Three.js integration patterns.

@@ -144,6 +144,7 @@ export const EXTENDED_DATA = {
       imageUrl: "",
       githubUrl: "https://github.com/codesbysayam/SightForge",
       liveUrl: "https://sightforge-yolov8.vercel.app/",
+      demoUrl: "https://sightforge-yolov8.vercel.app/",
       featured: true
     }
   ] as ExtendedProject[],

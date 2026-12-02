@@ -1,7 +1,7 @@
 {
   "appName": "Sayam Mukherjee | Engineering Portfolio & Ecosystem",
   "version": "0.0.0",
-  "generatedAt": "2026-12-01T19:25:13.453Z",
+  "generatedAt": "2026-12-02T07:43:10.108Z",
   "environment": "development",
   "storageBackend": "firestore",
   "projectCount": 8,
@@ -28,7 +28,7 @@
       "category": "Edge Computer Vision & Tracking",
       "tagsCount": 6,
       "hasGithub": true,
-      "hasLive": false
+      "hasLive": true
     },
     {
       "id": "memory-in-motion",

@@ -354,4 +354,31 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(liveSummary.body.sourceChart).toEqual([{ name: "GitHub", value: 1 }]);
     });
   });
+
+  describe("Provider-Neutral Portfolio Assistant Boundary (/api/assistant/chat & Aliases)", () => {
+    it("responds cleanly on POST /api/assistant/chat as well as compatibility aliases /api/assistant and /api/gemini/chat", async () => {
+      const endpoints = ["/api/assistant/chat", "/api/assistant", "/api/gemini/chat"];
+      for (const endpoint of endpoints) {
+        const res = await request(app)
+          .post(endpoint)
+          .send({ message: "Tell me about OPERON", stream: false });
+        expect(res.status, `POST ${endpoint}`).toBe(200);
+        expect(typeof res.body.text).toBe("string");
+        expect(res.body.text.length).toBeGreaterThan(20);
+        expect(res.body.provider).toBe("portfolio-knowledge-engine");
+      }
+    });
+
+    it("rejects empty messages (400) and oversized messages (413) on /api/assistant/chat", async () => {
+      const emptyRes = await request(app)
+        .post("/api/assistant/chat")
+        .send({ message: "   ", stream: false });
+      expect(emptyRes.status).toBe(400);
+
+      const longRes = await request(app)
+        .post("/api/assistant/chat")
+        .send({ message: "A".repeat(4001), stream: false });
+      expect(longRes.status).toBe(413);
+    });
+  });
 });

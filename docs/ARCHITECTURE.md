@@ -18,7 +18,7 @@ The portfolio is architected as a modern, high-performance web application utili
        ├─── API Calls (/api/*) ───────────► [ Express Server / Serverless Endpoints ]
        │       ├── /api/contact                 ├── In-Memory Rate Limiting
        │       ├── /api/admin/auth              ├── Timing-Safe Passkey Verification
-       │       ├── /api/gemini/chat             ├── Server-Side Gemini API Proxy
+       │       ├── /api/assistant/chat          ├── Provider-Neutral Language-Model Boundary
        │       └── /api/certificates            └── HttpOnly Cookie Validation (vault_session)
 ```
 
@@ -47,9 +47,9 @@ The portfolio is architected as a modern, high-performance web application utili
 
 ## 3. GitHub Snapshot Architecture
 To eliminate browser rate-limiting, eliminate personal GitHub token exposure, and maximize performance:
-1. **GitHub Actions Workflow** (`.github/workflows/sync-github-data.yml`):
+1. **GitHub Actions Workflow** (`.github/workflows/sync-github.yml`):
    - Runs on schedule and pushes.
-   - Executes `scripts/sync-github-data.mjs` using repo-level `${{ secrets.GITHUB_TOKEN }}`.
+   - Executes `scripts/sync-github.mjs` using repo-level `${{ secrets.GITHUB_TOKEN }}`.
    - Fetches repository data, recent commits, and language distributions.
    - Outputs verified snapshot to `public/data/github.json`.
 2. **Frontend Ingestion** (`src/services/github.ts` & `src/services/githubSnapshot.ts`):
@@ -96,8 +96,8 @@ To eliminate browser rate-limiting, eliminate personal GitHub token exposure, an
 
 ## 7. Component Architecture & Core Modules
 - **Layout & Navigation**:
-  - `src/App.tsx`: Central state-driven router, theme switcher, command palette coordinator, floating actions.
-  - `src/components/SiteHeader.tsx`: Responsive navigation header with active indicator.
+  - `src/App.tsx`: Central state-driven router, sticky top navigation, theme switcher, command palette coordinator, floating actions.
+  - `src/components/layout/FullScreenMenu.tsx`: Accessible full-screen editorial navigation overlay.
   - `src/components/SiteFooter.tsx`: Streamlined footer with brand identity, contact, legal links.
   - `src/components/CommandMenu.tsx`: Keyboard-driven (`Cmd+K` / `Ctrl+K`) command palette.
 - **Content Sections**:

@@ -1,5 +1,6 @@
 import React from "react";
 import { Home, Mail, Layers } from "lucide-react";
+import { ContourBackground } from "../components/motion/ContourBackground";
 
 interface NotFoundProps {
   onNavigateTab?: (tab: string) => void;
@@ -17,9 +18,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigateTab }) => {
   return (
     <div
       role="main"
-      className="w-full min-h-[70vh] flex items-center justify-center py-12 sm:py-20 px-4 sm:px-6 select-text"
+      className="relative w-full min-h-[70vh] flex items-center justify-center py-12 sm:py-20 px-4 sm:px-6 select-text overflow-hidden"
     >
-      <div className="card w-full max-w-lg mx-auto text-center p-6 sm:p-10">
+      <ContourBackground density="subtle" />
+      <div className="relative z-10 card w-full max-w-lg mx-auto text-center p-6 sm:p-10">
         <div className="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[var(--accent)] font-semibold mb-5">
           <span>Error 404</span>
           <span className="text-[var(--text-faint)] select-none" aria-hidden="true">/</span>

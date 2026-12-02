@@ -56,7 +56,7 @@ export function generatePortfolioAnswer(query: string, liveGitHubStats?: any): s
       return `**सायम मुखर्जी के ८ सत्यापित प्रोजेक्ट्स (Verified Projects):**\n\n` +
         `१. **[OPERON](https://github.com/codesbysayam/Operon)**: मानव-नियंत्रित मल्टी-एजेंट बिजनेस प्रोसेस ऑटोमेशन प्लेटफॉर्म (GDG on Campus KIIT हॅकाथॉन)।\n` +
         `२. **[MAUSAM](https://github.com/codesbysayam/mausam_sih-26)**: स्मार्ट इंडिया हैकथॉन (SIH 2026) मौसम और Doppler रडार टेलीमेट्री प्लेटफॉर्म (Team ALGNITE)।\n` +
-        `३. **[SightForge](https://github.com/codesbysayam/SightForge)**: Next.js 15 + FastAPI YOLOv8, 17-कीपॉइंट पोज़ और ByteTrack कंप्यूटर विज़न पाइपलाइन।\n` +
+        `३. **[SightForge](https://github.com/codesbysayam/SightForge)**: Next.js 15 + FastAPI YOLOv8, 17-कीपॉइंट पोज़ और ByteTrack कंप्यूटर विज़न पाइपलाइन ([sightforge-yolov8.vercel.app](https://sightforge-yolov8.vercel.app/))।\n` +
         `४. **[Memory in Motion](https://github.com/codesbysayam/Memory-in-Motion)**: DataForge 2026 (IIT Kharagpur) के लिए O(1) रिकरंट मेमोरी और Hebbian फास्ट-वेट्स रिसर्च लैब।\n` +
         `५. **[AXIOM](https://github.com/codesbysayam/AXIOM)**: WCC Launchpad 30 (36h) में निर्मित ऑटोनॉमस ऑपरेशंस कंट्रोल प्लेन।\n` +
         `६. **[INKLOOM](https://github.com/codesbysayam/inkloom)**: कंस्ट्रक्टेड AI लोगो डिज़ाइन वर्कस्पेस (पब्लिक फोर्क, \`master\` ब्रांच)।\n` +
@@ -110,7 +110,7 @@ export function generatePortfolioAnswer(query: string, liveGitHubStats?: any): s
       return `**সায়ম মুখার্জির ৮টি যাচাইকৃত প্রজেক্ট (Verified Projects):**\n\n` +
         `১. **[OPERON](https://github.com/codesbysayam/Operon)** - মানব-নিয়ন্ত্রিত মাল্টি-এজেন্ট বিজনেস অটোমেশন প্ল্যাটফর্ম (GDG on Campus KIIT)।\n` +
         `২. **[MAUSAM](https://github.com/codesbysayam/mausam_sih-26)** - স্মার্ট ইন্ডিয়া হ্যাকাথন (SIH 2026) আবহাওয়া ও Doppler রাডার প্ল্যাটফর্ম (Team ALGNITE)।\n` +
-        `৩. **[SightForge](https://github.com/codesbysayam/SightForge)** - Next.js 15 + FastAPI YOLOv8 ও ByteTrack কম্পিউটার ভিশন সিস্টেম।\n` +
+        `৩. **[SightForge](https://github.com/codesbysayam/SightForge)** - Next.js 15 + FastAPI YOLOv8 ও ByteTrack কম্পিউটার ভিশন সিস্টেম ([sightforge-yolov8.vercel.app](https://sightforge-yolov8.vercel.app/))।\n` +
         `৪. **[Memory in Motion](https://github.com/codesbysayam/Memory-in-Motion)** - IIT Kharagpur DataForge 2026-এর O(1) রিকারেন্ট মেমরি রিসার্চ ল্যাব।\n` +
         `৫. **[AXIOM](https://github.com/codesbysayam/AXIOM)** - WCC Launchpad 30 (৩৬ ঘণ্টা) হ্যাকাথনে তৈরি অটোনমাস অপারেশনস কন্ট্রোল প্লেন।\n` +
         `৬. **[INKLOOM](https://github.com/codesbysayam/inkloom)** - AI লোগো ডিজাইন ওয়ার্কস্পেস (পাবলিক ফর্ক, \`master\` ব্রাঞ্চ)।\n` +
@@ -235,8 +235,8 @@ export function generatePortfolioAnswer(query: string, liveGitHubStats?: any): s
     return `**SightForge | Dual-Service YOLOv8 Pose & ByteTrack Edge CV Platform:**\n\n` +
       `• **What it is:** Real-time computer vision platform pairing a Next.js 15 / React 19 16:9 HTML5 Canvas client with a FastAPI Python backend.\n` +
       `• **Pipeline Details:** YOLOv8 Person Detection (COCO Class ID 0), 17 COCO body keypoints pose estimation, Non-Max Suppression (IoU 0.45), ByteTrack persistent ID tracking, and PostgreSQL telemetry storage.\n` +
-      `• **Hosting Disclosure:** Self-hosted dual-service repository orchestrated via Makefile (no public cloud host URL).\n` +
-      `• [GitHub Repository](https://github.com/codesbysayam/SightForge)`;
+      `• **Hosting & Runtime:** Deployed live on Vercel alongside full dual-service FastAPI + Makefile support.\n` +
+      `• [Live Deployment](https://sightforge-yolov8.vercel.app/) · [GitHub Repository](https://github.com/codesbysayam/SightForge)`;
   }
 
   if (q.includes("sayamsolves") || q.includes("sayam-solves") || (q.includes("leetcode") && !q.includes("profile") && !q.includes("link"))) {
@@ -251,7 +251,7 @@ export function generatePortfolioAnswer(query: string, liveGitHubStats?: any): s
     return `**Recently Built & Updated by Sayam Mukherjee:**\n\n` +
       `1. **[Memory in Motion](https://github.com/codesbysayam/Memory-in-Motion)**: Mechanistic interpretability lab for DataForge 2026 (IIT Kharagpur) at [memoryinmotion.vercel.app](https://memoryinmotion.vercel.app).\n` +
       `2. **[MAUSAM](https://github.com/codesbysayam/mausam_sih-26)**: SIH 2026 atmospheric telemetry & Doppler radar platform at [mausamgovt.vercel.app](https://mausamgovt.vercel.app).\n` +
-      `3. **[SightForge](https://github.com/codesbysayam/SightForge)**: Next.js 15 + FastAPI YOLOv8 person/pose & ByteTrack edge computer vision workbench.\n` +
+      `3. **[SightForge](https://github.com/codesbysayam/SightForge)**: Next.js 15 + FastAPI YOLOv8 person/pose & ByteTrack edge computer vision workbench at [sightforge-yolov8.vercel.app](https://sightforge-yolov8.vercel.app/).\n` +
       `4. **[Interactive Portfolio](https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio)**: Editorial developer portfolio with pre-rendered 11-repo GitHub telemetry.\n` +
       `5. **[AXIOM](https://github.com/codesbysayam/AXIOM)**: Autonomous operations control plane built in 36h for WCC Launchpad 30.`;
   }
@@ -266,7 +266,7 @@ export function generatePortfolioAnswer(query: string, liveGitHubStats?: any): s
     return `**Sayam's 8 Verified Flagship Projects:**\n\n` +
       `1. **[OPERON](https://github.com/codesbysayam/Operon)**: Multi-agent operations platform with human-in-the-loop approval gates ([operonpro.vercel.app](https://operonpro.vercel.app)).\n` +
       `2. **[MAUSAM](https://github.com/codesbysayam/mausam_sih-26)**: SIH 2026 weather & Doppler nowcasting platform ([mausamgovt.vercel.app](https://mausamgovt.vercel.app)).\n` +
-      `3. **[SightForge](https://github.com/codesbysayam/SightForge)**: Dual-service Next.js 15 + FastAPI YOLOv8 pose & ByteTrack CV platform (local self-hosted).\n` +
+      `3. **[SightForge](https://github.com/codesbysayam/SightForge)**: Dual-service Next.js 15 + FastAPI YOLOv8 pose & ByteTrack CV platform ([sightforge-yolov8.vercel.app](https://sightforge-yolov8.vercel.app/)).\n` +
       `4. **[Memory in Motion](https://github.com/codesbysayam/Memory-in-Motion)**: DataForge 2026 mechanistic lab contrasting O(1) recurrent memory vs O(T) KV caches ([memoryinmotion.vercel.app](https://memoryinmotion.vercel.app)).\n` +
       `5. **[AXIOM](https://github.com/codesbysayam/AXIOM)**: 36h WCC Launchpad 30 control plane with policy gates & audit chains ([axiomwcc.vercel.app](https://axiomwcc.vercel.app)).\n` +
       `6. **[INKLOOM](https://github.com/codesbysayam/inkloom)**: Public fork (\`master\` branch, \`isFork: true\`) for constructed AI logo systems ([inkloom.art](https://inkloom.art), models under construction).\n` +

@@ -366,8 +366,21 @@ export function ArcCardCarousel({
             className="btn btn-secondary !min-h-[44px] sm:!min-h-[40px] !py-1.5 !px-3 !text-xs"
           >
             <Github className="w-3.5 h-3.5" />
-            <span>GitHub</span>
+            <span>GitHub ↗</span>
           </a>
+
+          {activeProject.liveUrl && (
+            <a
+              href={activeProject.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary !min-h-[44px] sm:!min-h-[40px] !py-1.5 !px-3 !text-xs"
+              title="Open Live Deployment"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5" />
+              <span>Live ↗</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

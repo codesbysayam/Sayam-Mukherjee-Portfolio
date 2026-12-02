@@ -106,7 +106,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     categoryLabel: "Projects & Engineering",
     question: "What are the primary software projects featured in the portfolio?",
     plainTextAnswer:
-      "The portfolio features eight verified GitHub projects across @codesbysayam (11 public repos total including meta/snapshot repos): OPERON (multi-agent HITL workflow engine), MAUSAM (SIH 2026 platform in codesbysayam/mausam_sih-26 alongside baseline snapshot mausam_sample), SightForge (dual-service Next.js 15 + FastAPI YOLOv8/ByteTrack pipeline with a live deployment at https://sightforge-yolov8.vercel.app/), Memory in Motion (IIT KGP DataForge O(1) vs O(T) lab), AXIOM (WCC Launchpad 30 control plane), Inkloom (public fork on master branch, early access at inkloom.art while logo models are under R&D), CampusConnect (Next.js event platform with Vitest and seeded in-memory storage), and SayamSolves (C++ LeetHub V2 archive with 3 repo files in stats.json and 4 LC baseline).",
+      "The portfolio features eight verified GitHub projects across @codesbysayam (11 public repos total including meta/snapshot repos): OPERON (multi-agent HITL workflow engine), MAUSAM (SIH 2026 platform in codesbysayam/mausam_sih-26 alongside baseline snapshot mausam_sample), SightForge (dual-service Next.js 15 + FastAPI YOLOv8/ByteTrack pipeline at sightforge-yolov8.vercel.app), Memory in Motion (IIT KGP DataForge O(1) vs O(T) lab), AXIOM (WCC Launchpad 30 control plane), Inkloom (public fork on master branch, early access at inkloom.art while logo models are under R&D), CampusConnect (Next.js event platform with Vitest and seeded in-memory storage), and SayamSolves (C++ LeetHub V2 archive with 3 repo files in stats.json and 4 LC baseline).",
     keywords: [
       "projects",
       "OPERON",
@@ -144,7 +144,7 @@ export const FAQ_ITEMS: FAQItem[] = [
               03 · SightForge &amp; Memory in Motion
             </div>
             <p className="text-xs text-[var(--text-muted)] mt-1">
-              Local dual-service Next.js 15 + FastAPI YOLOv8 COCO-0/17-keypoint pose/ByteTrack pipeline and IIT KGP DataForge 2026 interactive O(1) vs O(T) lab.
+              Live dual-service Next.js 15 + FastAPI YOLOv8 COCO-0/17-keypoint pose/ByteTrack pipeline and IIT KGP DataForge 2026 interactive O(1) vs O(T) lab.
             </p>
           </div>
           <div className="p-3 rounded-[8px] bg-[var(--surface)] border border-[var(--border)]">
@@ -190,7 +190,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     categoryLabel: "Projects & Engineering",
     question: "How are the applications structured, tested, and deployed?",
     plainTextAnswer:
-      "Applications use modular TypeScript (React 19, Next.js 15, Vite) and Python (FastAPI) codebases, validated with TypeScript strict checking (tsc --noEmit), Vitest suites (CampusConnect), Makefile workflows (SightForge), and Vite/Next production builds deployed across Vercel and local dual-service runtimes.",
+      "Applications use modular TypeScript (React 19, Next.js 15, Vite) and Python (FastAPI) codebases, validated with TypeScript strict checking (tsc --noEmit), Vitest suites (CampusConnect), Makefile workflows (SightForge), and Vite/Next production builds deployed across Vercel and dual-service runtimes.",
     keywords: ["structure", "testing", "deployment", "Vitest", "TypeScript", "build", "Vite", "Vercel"],
     answer: (
       <div className="space-y-2.5 text-[var(--text-secondary)]">
@@ -201,7 +201,7 @@ export const FAQ_ITEMS: FAQItem[] = [
           <strong>Testing &amp; Validation:</strong> Builds are checked with TypeScript (<code>tsc --noEmit</code>), automated unit/integration tests with <strong>Vitest</strong> (e.g., CampusConnect), and production Vite / Next.js bundling, plus <code>esbuild</code> compilation for this portfolio&apos;s Express API server.
         </p>
         <p>
-          <strong>Deployment &amp; Hosting:</strong> Six live web apps run on Vercel / edge hosting (OPERON, MAUSAM, Memory in Motion, AXIOM, Inkloom early access, CampusConnect), while dual-service SightForge runs locally/self-hosted via Makefile and SayamSolves syncs on GitHub via LeetHub V2.
+          <strong>Deployment &amp; Hosting:</strong> Seven live web apps run on Vercel / edge hosting (OPERON, MAUSAM, SightForge, Memory in Motion, AXIOM, Inkloom early access, CampusConnect), with SightForge also supporting local dual-service execution via Makefile and SayamSolves syncing on GitHub via LeetHub V2.
         </p>
       </div>
     ),

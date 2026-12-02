@@ -1,6 +1,6 @@
 # Motion Code Recipes — React + GSAP
 
-These recipes are implementation references for the phased prompts in docs/AI_STUDIO_EXECUTION.md. They assume Phase 1 has installed GSAP and created src/motion/gsap.ts.
+These recipes are implementation references for the phased guide in `docs/IMPLEMENTATION_PLAYBOOK.md`. They assume GSAP is registered in `src/motion/gsapRegistry.ts`.
 
 Do not copy a recipe into a section until its DOM structure and layout have been inspected. Keep selectors scoped to the component root.
 

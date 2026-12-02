@@ -1,6 +1,6 @@
 # Portfolio Source Audit & Authenticity Verification
 
-**Author:** AI Studio Engineering  
+**Author:** Portfolio Engineering  
 **Subject:** Sayam Mukherjee Portfolio Repository  
 **Audit Date:** October 2026  
 **Status:** COMPLETED & VERIFIED  

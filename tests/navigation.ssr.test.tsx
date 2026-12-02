@@ -31,11 +31,16 @@ import ResumeModal from "../src/components/ResumeModal.tsx";
 import { AssistantHeader } from "../src/components/assistant/AssistantHeader.tsx";
 import { AssistantComposer } from "../src/components/assistant/AssistantComposer.tsx";
 import { PROFILE_DATA } from "../src/data/profile.ts";
-import { CONTACT_INFO, ABOUT_CONTENT } from "../src/data/siteContent.ts";
+import { CONTACT_INFO, ABOUT_CONTENT, PROJECTS as SITE_PROJECTS } from "../src/data/siteContent.ts";
 import { universityEducation } from "../src/data/education.ts";
 import { portfolioKnowledge } from "../src/data/portfolioKnowledge.ts";
 import { SAYAM_DATA } from "../src/data.ts";
+import { EXTENDED_DATA } from "../src/data/extendedData.ts";
+import { LINKS } from "../src/config/links.ts";
 import { generatePortfolioAnswer } from "../src/utils/portfolioAssistantEngine.ts";
+import { FeaturedProject } from "../src/components/projects/FeaturedProject.tsx";
+import { ProjectCaseStudyModal } from "../src/components/projects/ProjectCaseStudyModal.tsx";
+import { SkillProjectEvidence } from "../src/components/skills/SkillProjectEvidence.tsx";
 import AchievementCard from "../src/components/certificates/AchievementCard.tsx";
 import {
   INITIAL_CERTIFICATES,
@@ -67,6 +72,8 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     );
     expect(html).toContain("SAYAM");
     expect(html).toContain("MUKHERJEE");
+    expect(html).toContain("Engineering with intent.");
+    expect(html).toContain("Scroll to Explore");
   });
 
   it("renders HomeEditorialChapters with concise perspective and section index without project dumps", () => {
@@ -74,6 +81,7 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
       <HomeEditorialChapters onNavigateTab={() => {}} />
     );
     expect(html).toContain("first principles.");
+    expect(html).toContain("01A · Applied Systems");
     expect(html).toContain("Selected Projects");
     expect(html).not.toContain("Interactive Evidence Matrix");
   });
@@ -527,6 +535,75 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
       />
     );
     expect(fullMenuHtml).toContain("data-lenis-prevent");
+  });
+
+  it("syncs SightForge live deployment URL across all project registries, assistant responses, and UI components without duplicate entries", () => {
+    const expectedLiveUrl = "https://sightforge-yolov8.vercel.app/";
+    const expectedGithubUrl = "https://github.com/codesbysayam/SightForge";
+
+    const mainEntries = PROJECTS.filter((p) => p.id === "sightforge");
+    expect(mainEntries).toHaveLength(1);
+    expect(mainEntries[0].liveUrl).toBe(expectedLiveUrl);
+    expect(mainEntries[0].demoUrl).toBe(expectedLiveUrl);
+    expect(mainEntries[0].githubUrl).toBe(expectedGithubUrl);
+    expect(mainEntries[0].statusType).toBe("live");
+
+    const siteEntries = SITE_PROJECTS.filter((p) => p.id === "sightforge");
+    expect(siteEntries).toHaveLength(1);
+    expect(siteEntries[0].liveUrl).toBe(expectedLiveUrl);
+    expect(siteEntries[0].githubUrl).toBe(expectedGithubUrl);
+
+    const legacyEntry = SAYAM_DATA.projects.find((p) => p.id === "sightforge");
+    expect(legacyEntry?.liveUrl).toBe(expectedLiveUrl);
+    expect(legacyEntry?.demoUrl).toBe(expectedLiveUrl);
+    expect(legacyEntry?.githubUrl).toBe(expectedGithubUrl);
+
+    const extEntry = EXTENDED_DATA.projects.find((p) => p.id === "sightforge");
+    expect(extEntry?.liveUrl).toBe(expectedLiveUrl);
+    expect(extEntry?.githubUrl).toBe(expectedGithubUrl);
+
+    const knowledgeEntry = portfolioKnowledge.projects.find((p) => p.id === "sightforge");
+    expect(knowledgeEntry?.links.demo).toBe(expectedLiveUrl);
+    expect(knowledgeEntry?.links.github).toBe(expectedGithubUrl);
+
+    expect(LINKS.projects.sightforge).toBe(expectedGithubUrl);
+    expect(LINKS.projects.sightforgeLive).toBe(expectedLiveUrl);
+
+    const rootDir = path.resolve(import.meta.dirname, "..");
+    const dataStore = JSON.parse(fs.readFileSync(path.join(rootDir, "data_store.json"), "utf8"));
+    const dsSightForge = dataStore.projects.find((p: { id: string }) => p.id === "sightforge");
+    expect(dsSightForge.liveUrl).toBe(expectedLiveUrl);
+    expect(dsSightForge.githubUrl).toBe(expectedGithubUrl);
+
+    const llmsTxt = fs.readFileSync(path.join(rootDir, "public", "llms.txt"), "utf8");
+    expect(llmsTxt).toContain(expectedLiveUrl);
+    expect(llmsTxt).not.toContain("self-hosted local runtime");
+
+    const showcaseHtml = renderWithProviders(<ProjectsShowcase />);
+    expect(showcaseHtml).toContain(expectedLiveUrl);
+    expect(showcaseHtml.match(/id="sightforge"|SIGHTFORGE<\/h3>/g)?.length ?? 0).toBeLessThanOrEqual(2);
+
+    const featuredHtml = renderWithProviders(
+      <FeaturedProject project={mainEntries[0]} repo={null} onSelectCaseStudy={() => {}} />
+    );
+    expect(featuredHtml).toContain(expectedLiveUrl);
+    expect(featuredHtml).toContain(expectedGithubUrl);
+
+    const modalHtml = renderWithProviders(
+      <ProjectCaseStudyModal project={mainEntries[0]} repo={null} onClose={() => {}} />
+    );
+    expect(modalHtml).toContain(expectedLiveUrl);
+    expect(modalHtml).toContain("Open Live Project");
+    expect(modalHtml).not.toContain("without a public live URL");
+
+    const evidenceHtml = renderWithProviders(<SkillProjectEvidence />);
+    expect(evidenceHtml).toContain(expectedLiveUrl);
+    expect(evidenceHtml).not.toContain("no public live URL");
+
+    const assistantAns = generatePortfolioAnswer("Tell me about SightForge");
+    expect(assistantAns).toContain(expectedLiveUrl);
+    expect(assistantAns).toContain(expectedGithubUrl);
+    expect(assistantAns).not.toContain("no public cloud host URL");
   });
 });
 

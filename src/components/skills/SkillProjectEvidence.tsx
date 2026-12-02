@@ -41,9 +41,10 @@ const PROJECT_EVIDENCE_DATA: EvidenceRow[] = [
     projectTitle: "SIGHTFORGE",
     projectSubtitle: "Dual-Service YOLOv8 & ByteTrack CV",
     skills: ["Next.js 15", "React 19", "TypeScript", "FastAPI", "Python", "YOLOv8", "ByteTrack", "PostgreSQL"],
-    evidence: "Dual-service CV platform pairing a 16:9 HTML5 Canvas client with FastAPI YOLOv8 COCO Class ID 0, 17-keypoint pose, IoU 0.45 NMS, ByteTrack, and PostgreSQL (self-hosted, no public live URL).",
+    evidence: "Dual-service CV platform pairing a 16:9 HTML5 Canvas client with FastAPI YOLOv8 COCO Class ID 0, 17-keypoint pose, IoU 0.45 NMS, ByteTrack, and PostgreSQL telemetry persistence.",
     githubUrl: "https://github.com/codesbysayam/SightForge",
-    statusBadge: "Open Source · Dual-Service"
+    liveUrl: "https://sightforge-yolov8.vercel.app/",
+    statusBadge: "Live · Dual-Service"
   },
   {
     id: "memory-in-motion",

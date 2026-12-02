@@ -69,7 +69,7 @@ function ChronologicalTimeline({ items }: { items: JourneyMilestone[] }) {
           >
             <div className="relative group">
               <div
-                className={`absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-full border-2 transition-colors ${
+                className={`absolute -left-[31px] sm:-left-[39px] top-4 w-3.5 h-3.5 rounded-[3px] border-2 transition-colors ${
                   isCurrent
                     ? "bg-[var(--accent-fill)] border-[var(--bg)]"
                     : isFuture

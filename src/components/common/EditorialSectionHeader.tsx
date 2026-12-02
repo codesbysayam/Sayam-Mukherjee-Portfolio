@@ -26,12 +26,12 @@ export function EditorialSectionHeader({
 
   return (
     <div
-      className={`space-y-3 ${
+      className={`space-y-3.5 ${
         isCentered ? "text-center mx-auto max-w-3xl" : "text-left"
       } ${className}`}
     >
       {eyebrow && (
-        <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+        <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)] tabular-nums">
           {eyebrow}
         </span>
       )}
@@ -43,14 +43,14 @@ export function EditorialSectionHeader({
             : "md:flex-row md:items-end md:justify-between"
         }`}
       >
-        <div className={`space-y-2.5 ${isCentered ? "max-w-2xl" : "max-w-3xl"}`}>
+        <div className={`space-y-3 ${isCentered ? "max-w-2xl" : "max-w-3xl"}`}>
           <HeadingTag
-            className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-[var(--text)] text-balance"
+            className="font-display font-extrabold tracking-[-0.03em] leading-[1.03] text-[var(--text)] text-balance"
             style={{
               fontSize:
                 level === "h1"
-                  ? "clamp(2rem, 4.4vw, 3.6rem)"
-                  : "clamp(1.5rem, 3vw, 2.5rem)",
+                  ? "clamp(2.1rem, 4.6vw, 3.85rem)"
+                  : "clamp(1.6rem, 3.1vw, 2.65rem)",
             }}
           >
             {title}
@@ -67,7 +67,7 @@ export function EditorialSectionHeader({
           {description && (
             <p
               className={`text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] font-sans ${
-                isCentered ? "mx-auto max-w-[60ch]" : "max-w-[62ch]"
+                isCentered ? "mx-auto max-w-[60ch]" : "max-w-[64ch]"
               }`}
             >
               {description}
@@ -75,7 +75,7 @@ export function EditorialSectionHeader({
           )}
         </div>
 
-        {children && <div className="shrink-0">{children}</div>}
+        {children && <div className="shrink-0 self-start md:self-end">{children}</div>}
       </div>
     </div>
   );

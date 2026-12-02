@@ -120,7 +120,7 @@ function HeroSectionComponent({
       id="hero"
       ref={heroSectionRef}
       aria-label="Hero Introduction"
-      className="full-screen-hero relative w-full min-h-0 lg:min-h-[calc(100svh-8rem)] flex flex-col justify-between overflow-x-clip bg-[var(--bg)] py-4 sm:py-8 lg:py-10"
+      className="full-screen-hero relative w-full min-h-0 lg:min-h-[calc(100svh-8rem)] flex flex-col justify-between overflow-x-clip bg-[var(--bg)] py-3 sm:py-6 lg:py-8"
     >
       {/* Background Plane: Topographic Contours */}
       <div
@@ -130,6 +130,21 @@ function HeroSectionComponent({
       >
         <ContourBackground density="subtle" tone="adaptive" />
       </div>
+
+      {/* Top Editorial Index Strip (Zero Pill Borders) */}
+      <motion.div
+        initial={reduced ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: MOTION_DURATION.normal, ease: MOTION_EASE.out }}
+        className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-4 border-b border-[var(--border)] mb-4 sm:mb-6"
+      >
+        <span className="editorial-overline text-[var(--text)]">
+          SAYAM MUKHERJEE <span className="text-[var(--accent)]">/</span> 2026
+        </span>
+        <span className="editorial-overline text-[var(--accent)]">
+          COMPUTER SCIENCE · AI &amp; ML · AVAILABLE FOR OPPORTUNITIES
+        </span>
+      </motion.div>
 
       <div className="hero-landscape-grid relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start md:items-center my-auto py-1 sm:py-2">
         {/* Editorial Intro Column */}
@@ -141,14 +156,14 @@ function HeroSectionComponent({
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.normal, ease: MOTION_EASE.out }}
-            className="editorial-overline text-[var(--accent)] mb-3 sm:mb-5"
+            className="editorial-overline text-[var(--text-muted)] mb-3 sm:mb-4"
           >
-            COMPUTER SCIENCE · AI &amp; ML · KIIT UNIVERSITY
+            KIIT UNIVERSITY · BHUBANESWAR · HOOGHLY
           </motion.p>
 
           <h1
             className="editorial-display-xl text-[var(--text)]"
-            style={{ fontSize: "clamp(1.95rem, 5.1vw, 5.4rem)" }}
+            style={{ fontSize: "clamp(2.1rem, 5.5vw, 5.6rem)" }}
           >
             <TextMaskReveal immediate delay={0.04}>SAYAM</TextMaskReveal>
             <br />
@@ -163,12 +178,12 @@ function HeroSectionComponent({
               delay: 0.22,
               ease: MOTION_EASE.out,
             }}
-            className="mt-5 sm:mt-6 max-w-2xl text-lg sm:text-2xl lg:text-[1.85rem] leading-[1.24] text-[var(--text)] font-medium"
+            className="mt-5 sm:mt-6 max-w-2xl text-xl sm:text-2xl lg:text-[1.95rem] leading-[1.22] text-[var(--text)] font-semibold tracking-tight"
           >
-            <span className="font-serif-editorial italic font-normal text-[var(--accent)]">
-              Designing software systems,
+            <span className="font-serif-editorial italic font-normal text-[var(--accent)] text-[1.08em]">
+              Engineering with intent.
             </span>{" "}
-            full-stack interfaces, and machine learning pipelines built for clarity under real constraints.
+            Full-stack interfaces, machine learning workflows, and resilient software systems.
           </motion.p>
 
           <motion.p
@@ -184,7 +199,7 @@ function HeroSectionComponent({
             {siteContent.hero.description}
           </motion.p>
 
-          {/* Focused CTA Cluster: 1 Primary CTA + 1 Secondary Contact Link */}
+          {/* Focused CTA Cluster */}
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -193,7 +208,7 @@ function HeroSectionComponent({
               delay: 0.34,
               ease: MOTION_EASE.out,
             }}
-            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4"
+            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5"
           >
             <MagneticAction strength={5}>
               <button
@@ -248,7 +263,7 @@ function HeroSectionComponent({
               <div className="w-full min-w-0 max-w-[440px] mx-auto md:mx-0 md:ml-auto space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                   <span className="text-[var(--text-muted)] uppercase tracking-[0.12em]">
-                    {stageMode === "portrait" ? "Portrait" : "3D Orbital Core"}
+                    {stageMode === "portrait" ? "Portrait · Study" : "3D Orbital Core"}
                   </span>
 
                   <div className="flex items-center gap-1 rounded-[6px] border border-[var(--border)] bg-[var(--surface)] p-0.5">
@@ -282,7 +297,7 @@ function HeroSectionComponent({
                 </div>
 
                 <PointerReactiveVisual maxTiltDeg={4} className="w-full">
-                  <div className="hero-stage-frame relative aspect-[4/4.4] w-full overflow-hidden rounded-[8px] bg-[#151713]">
+                  <div className="hero-stage-frame relative aspect-[4/4.4] w-full overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[#151713] shadow-[var(--shadow-elevated)]">
                     {stageMode === "portrait" ? (
                       portraitFailed ? (
                         <div className="flex h-full w-full flex-col items-center justify-center bg-[#151713] p-6 text-center text-[#F4F4ED]">
@@ -325,8 +340,8 @@ function HeroSectionComponent({
 
                     {stageMode === "portrait" && (
                       <>
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#151713]/85 via-[#151713]/30 to-transparent" />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3 text-[#F4F4ED]">
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#151713]/90 via-[#151713]/35 to-transparent" />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3.5 text-[#F4F4ED]">
                           <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.1em]">
                             <span className="font-semibold">Sayam Mukherjee</span>
                             <span className="text-[#C7E34A]">Bhubaneswar · Hooghly</span>
@@ -342,12 +357,12 @@ function HeroSectionComponent({
         </div>
       </div>
 
-      {/* Understated Editorial Bottom Strip */}
+      {/* Editorial Footer Strip & Scroll Cue */}
       <div className="relative z-10 mt-6">
-        <LineReveal immediate delay={0.34} className="mb-4" />
+        <LineReveal immediate delay={0.34} className="mb-3.5" />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
-            <span>KIIT University · B.Tech CSE (AI &amp; ML)</span>
+            <span>Computer Science · AI &amp; ML · Full-Stack Engineering</span>
             <span className="hidden sm:inline" aria-hidden="true">·</span>
             <a
               href={SOCIAL_LINKS.github}
@@ -362,9 +377,9 @@ function HeroSectionComponent({
           <button
             type="button"
             onClick={scrollToOverview}
-            className="inline-flex items-center gap-1.5 min-h-[44px] font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded px-2 py-1"
+            className="inline-flex items-center gap-2 min-h-[44px] font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded px-2 py-1"
           >
-            <span>Overview</span>
+            <span>Scroll to Explore</span>
             <ArrowDown className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
           </button>
         </div>

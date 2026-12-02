@@ -122,7 +122,7 @@ export const PROJECTS: ProjectItem[] = [
     difficulty: "Advanced",
     status: "Live · Deploy or Die",
     statusType: "live",
-    technologies: ["TypeScript", "React", "Node.js", "Express", "Multi-Agent AI", "Gemini API", "Tailwind CSS", "Vite", "Vercel"],
+    technologies: ["TypeScript", "React", "Node.js", "Express", "Multi-Agent AI", "LLM APIs", "Tailwind CSS", "Vite", "Vercel"],
     techStack: ["TypeScript", "React", "Node.js", "Express", "Multi-Agent AI", "Tailwind CSS"],
     tech: ["TypeScript", "React", "Node.js", "Express", "Multi-Agent AI"],
     tags: ["Multi-Agent Systems", "Human-in-the-Loop", "Workflow Automation", "Team NEXUS"],
@@ -261,7 +261,7 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Engineered an atomic CVFrame state replacement contract in a 16:9 HTML5 Canvas renderer backed by FastAPI + YOLOv8 + ByteTrack multi-frame identity tracking and PostgreSQL event storage.",
     whyItExists:
-      "Real-time surveillance and spatial analytics need deterministic frame-to-overlay synchronization alongside persistent pose and identity tracking—all runnable cleanly without third-party cloud lock-in.",
+      "Real-time surveillance and spatial analytics need deterministic frame-to-overlay synchronization alongside persistent pose and identity tracking across both cloud demos and local dual-service runtimes.",
     whatIBuilt:
       "Implemented the dual-service architecture uniting the Next.js 15 / React 19 / TypeScript HTML5 Canvas overlay viewer with the FastAPI YOLOv8 detection/pose + ByteTrack backend, Makefile workflows, and PostgreSQL persistence.",
     implementation:
@@ -275,24 +275,24 @@ export const PROJECTS: ProjectItem[] = [
     ],
     engineeringDecisions: [
       "Used atomic CVFrame object replacement rather than partial box mutation so Canvas overlays and video frames remain strictly synchronized.",
-      "Filtered detection head to COCO Class ID 0 with IoU 0.45 NMS before pose estimation to keep per-frame inference predictable on local hardware.",
+      "Filtered detection head to COCO Class ID 0 with IoU 0.45 NMS before pose estimation to keep per-frame inference predictable.",
     ],
     resultsAndStatus:
-      "Full-stack dual-service implementation verified in public repository codesbysayam/SightForge. Designed for local/self-hosted execution via Makefile (no public cloud host URL).",
+      "Deployed live at sightforge-yolov8.vercel.app with full-stack dual-service implementation verified in public repository codesbysayam/SightForge (local FastAPI + Makefile execution also supported).",
     verifiedFacts: [
       "Repository: codesbysayam/SightForge (branch: main)",
+      "Deployment: https://sightforge-yolov8.vercel.app/",
       "Pipeline Spec: YOLOv8 Person (COCO Class ID 0), YOLOv8 Pose (17 COCO keypoints), NMS IoU 0.45, ByteTrack",
       "Stack: TypeScript / Next.js 15 / React 19 (252.1 KB) + Python / FastAPI (149.6 KB) + PostgreSQL",
-      "Hosting Disclosure: Local/self-hosted dual-service repo without a public live URL",
     ],
     category: "Edge Computer Vision & Tracking",
     categoryLabel: "Computer Vision & AI",
     categoryFilter: "AI / ML",
     secondaryCategories: ["SYSTEMS", "FULL-STACK"],
     difficulty: "Advanced",
-    status: "Open Source · Dual-Service",
-    statusType: "opensource",
-    technologies: ["Next.js 15", "React 19", "TypeScript", "FastAPI", "Python", "YOLOv8", "ByteTrack", "PostgreSQL"],
+    status: "Live · Dual-Service",
+    statusType: "live",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "FastAPI", "Python", "YOLOv8", "ByteTrack", "PostgreSQL", "Vercel"],
     techStack: ["Next.js 15", "React 19", "TypeScript", "FastAPI", "YOLOv8", "ByteTrack", "PostgreSQL"],
     tech: ["Next.js 15", "FastAPI", "YOLOv8", "ByteTrack", "PostgreSQL"],
     tags: ["YOLOv8", "17 COCO Keypoints", "ByteTrack", "FastAPI", "Next.js 15", "HTML5 Canvas"],
@@ -302,7 +302,9 @@ export const PROJECTS: ProjectItem[] = [
     defaultBranch: "main",
     isFork: false,
     verificationNote:
-      "Verified in codesbysayam/SightForge; local/self-hosted dual Next.js + FastAPI architecture (replaces earlier generic YOLO placeholder).",
+      "Verified in codesbysayam/SightForge with live Vercel deployment at sightforge-yolov8.vercel.app alongside dual Next.js 15 + FastAPI architecture.",
+    liveUrl: "https://sightforge-yolov8.vercel.app/",
+    demoUrl: "https://sightforge-yolov8.vercel.app/",
     featured: true,
     metrics: {
       developmentTime: "Dual-Service Architecture",

@@ -18,6 +18,7 @@ import {
   Compass,
   ArrowRight,
   ArrowLeft,
+  BarChart3,
 } from "lucide-react";
 
 interface ContentCreatorSectionProps {
@@ -325,11 +326,8 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
           style={{ borderColor: "var(--border)" }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: "var(--accent)" }}
-              />
+            <div className="flex items-center gap-2 text-[var(--accent)]">
+              <BarChart3 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="text-[11px] text-[var(--text-muted)] font-mono tracking-widest uppercase">
                 HISTORICAL STUDIO AUDIT
               </span>

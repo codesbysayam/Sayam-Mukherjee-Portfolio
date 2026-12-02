@@ -2,9 +2,9 @@
 
 **Repository:** https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio  
 **Website:** https://sayammukherjee.in  
-**Execution guide:** [docs/AI_STUDIO_EXECUTION.md](./docs/AI_STUDIO_EXECUTION.md)
+**Execution guide:** [docs/IMPLEMENTATION_PLAYBOOK.md](./docs/IMPLEMENTATION_PLAYBOOK.md)
 
-This document defines the visual and technical target. The phased, copy-paste implementation prompts and code contracts live in docs/AI_STUDIO_EXECUTION.md. That file supersedes any older one-shot prompt or incomplete code example.
+This document defines the visual and technical target. The phased implementation guide and code contracts live in `docs/IMPLEMENTATION_PLAYBOOK.md`. That file supersedes any older one-shot prompt or incomplete code example.
 
 ## 1. Existing architecture — preserve it
 
