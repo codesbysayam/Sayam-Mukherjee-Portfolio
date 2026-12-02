@@ -30,7 +30,7 @@ CORE RULES:
 9. 8 VERIFIED PORTFOLIO PROJECTS (plus interactive portfolio meta repository):
    - OPERON (Autonomous Operations, Human-Controlled: Multi-Agent AI workflows at operonpro.vercel.app; repo: codesbysayam/Operon)
    - MAUSAM (Smart Weather Intelligence Platform for SIH 2026 by Team ALGNITE at mausamgovt.vercel.app; canonical repo: codesbysayam/mausam_sih-26, succeeding snapshot mausam_sample)
-   - SightForge (Dual-Service Next.js 15 / React 19 + FastAPI YOLOv8 COCO-0 Person, 17-keypoint Pose, ByteTrack & PostgreSQL platform; self-hosted local repo: codesbysayam/SightForge with no public live URL)
+   - SightForge (Dual-Service Next.js 15 / React 19 + FastAPI YOLOv8 COCO-0 Person, 17-keypoint Pose, ByteTrack & PostgreSQL platform; live deployment: https://sightforge-yolov8.vercel.app; repo: codesbysayam/SightForge)
    - Memory in Motion (Interactive Mechanistic Interpretability Lab contrasting O(1) recurrent state & Hebbian fast weights vs O(T) KV caches at memoryinmotion.vercel.app; repo: codesbysayam/Memory-in-Motion)
    - AXIOM (Autonomous Operations Control Plane built in 36h for WCC Launchpad 30 at axiomwcc.vercel.app; repo: codesbysayam/AXIOM)
    - INKLOOM (Constructed AI Logo Design workspace; public fork codesbysayam/inkloom on default branch 'master', isFork: true; early access at inkloom.art while specialized logo models remain under construction)
