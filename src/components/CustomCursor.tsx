@@ -69,7 +69,7 @@ export default function CustomCursor({ disabled = false }: CustomCursorProps) {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 w-2.5 h-2.5 -ml-1.25 -mt-1.25 rounded-full bg-[#C7E34A] border border-[#20231D] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 hidden md:block"
+      className="fixed top-0 left-0 w-2.5 h-2.5 -ml-1.25 -mt-1.25 rounded-full bg-[#38BDF8] border border-[#0B1118] pointer-events-none z-[9999] opacity-0 transition-opacity duration-150 hidden md:block"
       style={{ willChange: "transform" }}
     />
   );
