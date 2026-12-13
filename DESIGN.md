@@ -24,9 +24,9 @@ The repository contains both bun.lock and package-lock.json. Inspect CI and proj
 
 ## 2. Visual direction
 
-The portfolio should feel like a carefully art-directed creative engineering experience: editorial typography, architectural depth, deliberate movement and precise interactions.
+The portfolio should feel like a carefully art-directed creative engineering experience: editorial typography, midnight-navy surfaces, cool blue borders, electric-cyan accents, architectural depth, deliberate movement and precise interactions.
 
-Preserve the established deep-olive, warm-paper and signal-lime visual identity. Use semantic theme variables rather than introducing a separate colour system.
+Use the established midnight-navy, deep-blue surface and electric-cyan visual identity from the academic profile dashboard. The dark theme is the primary presentation; the light theme uses cool ice-blue paper and deep navy text. Use semantic theme variables rather than introducing separate colour systems.
 
 Motion should support hierarchy and storytelling. Avoid random floating objects, excessive cursor effects, perpetual animation, generic fade-up on every card, fake statistics and autoplay.
 
