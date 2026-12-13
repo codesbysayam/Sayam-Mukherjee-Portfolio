@@ -81,7 +81,7 @@ export function SkillsFilterSearch({
               onClick={() => setActiveFilter?.(tab.key)}
               className={`px-3 py-1.5 rounded-[6px] whitespace-nowrap shrink-0 transition-colors cursor-pointer font-medium border ${
                 isActive
-                  ? "bg-[#C7E34A] text-[#20231D] border-[#A9C52F] font-semibold"
+                  ? "bg-[#38BDF8] text-[#0B1118] border-[#A9C52F] font-semibold"
                   : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)]"
               }`}
             >
