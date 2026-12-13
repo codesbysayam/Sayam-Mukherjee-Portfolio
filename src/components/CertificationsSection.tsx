@@ -152,13 +152,13 @@ export default function CertificationsSection({ onNavigateToCertificates }: Cert
           <button
             type="button"
             onClick={handleNavigate}
-            className="w-full text-left p-6 rounded-[12px] bg-[#20231D] text-[#F4F4ED] border border-[#41443A] hover:border-[#C7E34A] transition-all cursor-pointer space-y-3 group"
+            className="w-full text-left p-6 rounded-[12px] bg-[#0B1118] text-[#EAF4FC] border border-[#294154] hover:border-[#38BDF8] transition-all cursor-pointer space-y-3 group"
           >
             <div className="flex items-center justify-between">
-              <Award className="w-6 h-6 text-[#C7E34A]" aria-hidden="true" />
-              <ArrowRight className="w-4 h-4 text-[#C7E34A] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <Award className="w-6 h-6 text-[#38BDF8]" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#38BDF8] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </div>
-            <h4 className="text-sm font-bold text-[#F4F4ED] font-display">
+            <h4 className="text-sm font-bold text-[#EAF4FC] font-display">
               Explore the Credential Vault
             </h4>
             <p className="text-xs text-[#EAEAE1]/80 leading-relaxed">
