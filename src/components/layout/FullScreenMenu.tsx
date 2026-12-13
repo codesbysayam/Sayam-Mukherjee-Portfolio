@@ -223,13 +223,13 @@ export function FullScreenMenu({
           exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: reduced ? 0.12 : 0.44, ease: MOTION_EASE.inOut }}
           data-lenis-prevent
-          className="fixed inset-0 z-[90] bg-[#1D201A] text-[#F4F4ED] flex flex-col justify-between overflow-y-auto overscroll-contain"
+          className="fixed inset-0 z-[90] bg-[#1D201A] text-[#EAF4FC] flex flex-col justify-between overflow-y-auto overscroll-contain"
         >
           <ContourBackground density="medium" tone="lime-on-dark" />
 
           {/* Top Bar */}
           <div
-            className="relative z-10 w-full flex items-center justify-between gap-2 sm:gap-4 py-4 sm:py-5 border-b border-[#41443A]/70 shrink-0"
+            className="relative z-10 w-full flex items-center justify-between gap-2 sm:gap-4 py-4 sm:py-5 border-b border-[#294154]/70 shrink-0"
             style={{
               width: "min(100%, var(--content-max, 1440px))",
               marginInline: "auto",
@@ -239,13 +239,13 @@ export function FullScreenMenu({
             <button
               type="button"
               onClick={() => handleSelectRoute("home")}
-              className="min-h-[44px] min-w-0 flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7E34A] rounded-[4px]"
+              className="min-h-[44px] min-w-0 flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-[4px]"
             >
-              <span className="w-9 h-9 rounded-[6px] bg-[#C7E34A] text-[#151713] font-display font-extrabold text-sm flex items-center justify-center tracking-tight shrink-0">
+              <span className="w-9 h-9 rounded-[6px] bg-[#38BDF8] text-[#0D1723] font-display font-extrabold text-sm flex items-center justify-center tracking-tight shrink-0">
                 SM
               </span>
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-sm sm:text-base font-extrabold tracking-[0.04em] uppercase text-[#F4F4ED] leading-none truncate">
+                <span className="font-display text-sm sm:text-base font-extrabold tracking-[0.04em] uppercase text-[#EAF4FC] leading-none truncate">
                   Sayam Mukherjee
                 </span>
                 <span className="hidden min-[380px]:block font-mono text-[11px] uppercase tracking-[0.12em] text-[#B5B8AA] mt-1 truncate">
@@ -261,7 +261,7 @@ export function FullScreenMenu({
                   onClose();
                   onOpenSearch();
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[6px] border border-[#41443A] bg-[#151713]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#C7E34A] hover:text-[#C7E34A] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[6px] border border-[#294154] bg-[#0D1723]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors cursor-pointer"
                 aria-label="Open command palette search"
               >
                 <Search className="w-3.5 h-3.5" />
@@ -271,17 +271,17 @@ export function FullScreenMenu({
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-[6px] border border-[#41443A] bg-[#151713]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#C7E34A] hover:text-[#C7E34A] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-[6px] border border-[#294154] bg-[#0D1723]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 aria-label={theme === "dark" ? "Switch to Paper light mode" : "Switch to Ink dark mode"}
               >
                 {theme === "dark" ? (
                   <>
-                    <Sun className="w-3.5 h-3.5 text-[#C7E34A]" />
+                    <Sun className="w-3.5 h-3.5 text-[#38BDF8]" />
                     <span className="hidden md:inline">Paper</span>
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-[#C7E34A]" />
+                    <Moon className="w-3.5 h-3.5 text-[#38BDF8]" />
                     <span className="hidden md:inline">Ink</span>
                   </>
                 )}
@@ -293,7 +293,7 @@ export function FullScreenMenu({
                   onClose();
                   onOpenResume();
                 }}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-3.5 rounded-[6px] bg-[#C7E34A] text-[#151713] hover:bg-[#A9C52F] text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-3.5 rounded-[6px] bg-[#38BDF8] text-[#0D1723] hover:bg-[#A9C52F] text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5 shrink-0" />
                 <span>Résumé</span>
@@ -303,7 +303,7 @@ export function FullScreenMenu({
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleClose}
-                className="w-[44px] h-[44px] rounded-[6px] bg-[#F4F4ED] text-[#151713] hover:bg-[#C7E34A] active:scale-[0.95] flex items-center justify-center transition-all cursor-pointer shrink-0"
+                className="w-[44px] h-[44px] rounded-[6px] bg-[#EAF4FC] text-[#0D1723] hover:bg-[#38BDF8] active:scale-[0.95] flex items-center justify-center transition-all cursor-pointer shrink-0"
                 aria-label="Close navigation overlay"
                 title="Close menu (Esc)"
               >
@@ -333,7 +333,7 @@ export function FullScreenMenu({
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -10 }}
                         transition={{ duration: reduced ? 0 : MOTION_DURATION.normal, ease: MOTION_EASE.out }}
-                        className="relative rounded-[10px] overflow-hidden border border-[#41443A] bg-[#151713]"
+                        className="relative rounded-[10px] overflow-hidden border border-[#294154] bg-[#0D1723]"
                       >
                         <div className={isPortraitPreview ? "aspect-[4/4.2]" : "aspect-[16/10]"}>
                           <img
@@ -347,13 +347,13 @@ export function FullScreenMenu({
                             }`}
                           />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#151713] via-[#151713]/20 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1723] via-[#0D1723]/20 to-transparent pointer-events-none" />
                         <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
                           <div className="min-w-0">
-                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C7E34A] block">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#38BDF8] block">
                               {activePreview.eyebrow}
                             </span>
-                            <p className="font-display text-lg font-extrabold text-[#F4F4ED] tracking-tight truncate">
+                            <p className="font-display text-lg font-extrabold text-[#EAF4FC] tracking-tight truncate">
                               {activePreview.headline}
                             </p>
                           </div>
@@ -367,7 +367,7 @@ export function FullScreenMenu({
 
                   {/* Secondary Accent Stack */}
                   <div className="col-span-4 space-y-4">
-                    <div className="rounded-[8px] overflow-hidden border border-[#41443A] bg-[#151713] aspect-[16/10]">
+                    <div className="rounded-[8px] overflow-hidden border border-[#294154] bg-[#0D1723] aspect-[16/10]">
                       <img
                         src={operonImg}
                         alt="OPERON multi-agent platform"
@@ -375,7 +375,7 @@ export function FullScreenMenu({
                         className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="rounded-[8px] overflow-hidden border border-[#41443A] bg-[#151713] aspect-[16/10]">
+                    <div className="rounded-[8px] overflow-hidden border border-[#294154] bg-[#0D1723] aspect-[16/10]">
                       <img
                         src={mausamImg}
                         alt="MAUSAM weather intelligence platform"
@@ -393,7 +393,7 @@ export function FullScreenMenu({
                     animate={{ opacity: 1 }}
                     exit={reduced ? undefined : { opacity: 0 }}
                     transition={{ duration: reduced ? 0 : 0.16 }}
-                    className="text-sm text-[#B5B8AA] max-w-lg leading-relaxed border-t border-[#41443A]/70 pt-3"
+                    className="text-sm text-[#B5B8AA] max-w-lg leading-relaxed border-t border-[#294154]/70 pt-3"
                   >
                     {activePreview.caption}
                   </motion.p>
@@ -402,7 +402,7 @@ export function FullScreenMenu({
 
               {/* RIGHT OVERSIZED STAGGERED ROUTE LINKS */}
               <div className="lg:col-span-6 flex flex-col justify-center lg:pl-6">
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C7E34A] mb-4">
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#38BDF8] mb-4">
                   Directory Index · 01 — 08
                 </div>
 
@@ -424,17 +424,17 @@ export function FullScreenMenu({
                           onFocus={() => setHoveredRoute(item.id)}
                           onClick={() => handleSelectRoute(item.id as FullScreenMenuTab)}
                           aria-current={isActive ? "page" : undefined}
-                          className="group relative w-full text-left flex items-baseline justify-between gap-4 py-1.5 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:text-[#C7E34A]"
+                          className="group relative w-full text-left flex items-baseline justify-between gap-4 py-1.5 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:text-[#38BDF8]"
                         >
                           <div className="relative inline-flex items-baseline gap-3 sm:gap-4">
-                            <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#C7E34A] tabular-nums transition-colors">
+                            <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#38BDF8] tabular-nums transition-colors">
                               0{idx + 1}
                             </span>
                             <span
                               className={`relative font-display font-extrabold uppercase tracking-[-0.03em] leading-[0.98] transition-colors ${
                                 isActive
-                                  ? "text-[#F4F4ED]/65"
-                                  : "text-[#F4F4ED] group-hover:text-[#C7E34A]"
+                                  ? "text-[#EAF4FC]/65"
+                                  : "text-[#EAF4FC] group-hover:text-[#38BDF8]"
                               }`}
                               style={{ fontSize: "clamp(1.65rem, 3.8vw, 3.35rem)" }}
                             >
@@ -444,7 +444,7 @@ export function FullScreenMenu({
                                   aria-hidden="true"
                                   viewBox="0 0 220 18"
                                   preserveAspectRatio="none"
-                                  className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-4 text-[#C7E34A]"
+                                  className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 w-full h-4 text-[#38BDF8]"
                                 >
                                   <path
                                     d="M2 10 Q 40 2, 74 10 T 146 10 T 218 9"
@@ -458,7 +458,7 @@ export function FullScreenMenu({
                             </span>
                           </div>
 
-                          <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#C7E34A] transition-colors inline-flex items-center gap-1.5 shrink-0">
+                          <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#38BDF8] transition-colors inline-flex items-center gap-1.5 shrink-0">
                             <span className="hidden sm:inline opacity-60">[{item.shortcut}]</span>
                             <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                           </span>
@@ -469,7 +469,7 @@ export function FullScreenMenu({
                 </nav>
 
                 {/* Quick Extra Routes */}
-                <div className="mt-6 pt-5 border-t border-[#41443A]/70 flex flex-wrap items-center gap-3 text-xs font-mono">
+                <div className="mt-6 pt-5 border-t border-[#294154]/70 flex flex-wrap items-center gap-3 text-xs font-mono">
                   <button
                     type="button"
                     onMouseEnter={() => setHoveredRoute("github")}
@@ -477,8 +477,8 @@ export function FullScreenMenu({
                     onClick={() => handleSelectRoute("github")}
                     className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-[4px] border transition-colors cursor-pointer ${
                       activeTab === "github"
-                        ? "border-[#C7E34A] text-[#151713] bg-[#C7E34A] font-bold"
-                        : "border-[#41443A] text-[#D4D6CA] hover:border-[#C7E34A] hover:text-[#C7E34A]"
+                        ? "border-[#38BDF8] text-[#0D1723] bg-[#38BDF8] font-bold"
+                        : "border-[#294154] text-[#D4D6CA] hover:border-[#38BDF8] hover:text-[#38BDF8]"
                     }`}
                   >
                     Live GitHub Inventory ↗
@@ -490,8 +490,8 @@ export function FullScreenMenu({
                     onClick={() => handleSelectRoute("showcase")}
                     className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-[4px] border transition-colors cursor-pointer ${
                       activeTab === "showcase"
-                        ? "border-[#C7E34A] text-[#151713] bg-[#C7E34A] font-bold"
-                        : "border-[#41443A] text-[#D4D6CA] hover:border-[#C7E34A] hover:text-[#C7E34A]"
+                        ? "border-[#38BDF8] text-[#0D1723] bg-[#38BDF8] font-bold"
+                        : "border-[#294154] text-[#D4D6CA] hover:border-[#38BDF8] hover:text-[#38BDF8]"
                     }`}
                   >
                     YouTube Video Showcase ↗
@@ -503,7 +503,7 @@ export function FullScreenMenu({
 
           {/* Bottom Metadata & Socials Bar */}
           <div
-            className="relative z-10 w-full border-t border-[#41443A]/70 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-[#B5B8AA] shrink-0"
+            className="relative z-10 w-full border-t border-[#294154]/70 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-[#B5B8AA] shrink-0"
             style={{
               width: "min(100%, var(--content-max, 1440px))",
               marginInline: "auto",
@@ -511,11 +511,11 @@ export function FullScreenMenu({
             }}
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[#F4F4ED] font-semibold">INQUIRIES</span>
+              <span className="text-[#EAF4FC] font-semibold">INQUIRIES</span>
               <span aria-hidden="true">·</span>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
-                className="text-[#C7E34A] hover:underline inline-flex items-center min-h-[44px] sm:min-h-[36px]"
+                className="text-[#38BDF8] hover:underline inline-flex items-center min-h-[44px] sm:min-h-[36px]"
               >
                 {CONTACT_INFO.email}
               </a>
@@ -535,7 +535,7 @@ export function FullScreenMenu({
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] transition-colors inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px]"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] transition-colors inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px]"
                 >
                   <span>{social.label}</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" />
