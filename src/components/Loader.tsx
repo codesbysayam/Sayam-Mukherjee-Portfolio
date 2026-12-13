@@ -50,7 +50,7 @@ export default function Loader({ onComplete }: LoaderProps) {
                 initial={{ left: "-100%" }}
                 animate={{ left: "100%" }}
                 transition={{ duration: 0.9, ease: "easeInOut", repeat: 0 }}
-                className="absolute top-0 bottom-0 w-1/2 bg-[#C7E34A]"
+                className="absolute top-0 bottom-0 w-1/2 bg-[#38BDF8]"
               />
             </div>
           </motion.div>
