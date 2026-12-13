@@ -121,7 +121,7 @@ export function SkillsOverview({ onSelectSkill }: SkillsOverviewProps) {
                     key={skill}
                     type="button"
                     onClick={() => onSelectSkill?.(skill)}
-                    className="px-2.5 py-1 rounded-[6px] text-[11px] font-mono bg-[var(--surface)] hover:bg-[#C7E34A] text-[var(--text-secondary)] hover:text-[#20231D] border border-[var(--border)] hover:border-[#A9C52F] transition-colors cursor-pointer text-left whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1 rounded-[6px] text-[11px] font-mono bg-[var(--surface)] hover:bg-[#38BDF8] text-[var(--text-secondary)] hover:text-[#0B1118] border border-[var(--border)] hover:border-[#A9C52F] transition-colors cursor-pointer text-left whitespace-nowrap shrink-0"
                     title={`Inspect evidence for ${skill}`}
                   >
                     {skill}
