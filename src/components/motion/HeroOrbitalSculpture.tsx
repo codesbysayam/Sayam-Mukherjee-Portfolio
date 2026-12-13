@@ -42,7 +42,7 @@ function createContactShadowTexture(): THREE.CanvasTexture {
 function StaticSculptureFallback() {
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#151713] text-[#F4F4ED]"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0D1723] text-[#EAF4FC]"
       aria-label="Machined Logic Core architectural emblem"
     >
       <svg
@@ -51,11 +51,11 @@ function StaticSculptureFallback() {
         className="h-4/5 w-4/5 max-h-[200px] max-w-[200px]"
         aria-hidden="true"
       >
-        <circle cx="120" cy="120" r="82" stroke="#41443A" strokeWidth="1.25" strokeDasharray="4 4" />
-        <ellipse cx="120" cy="120" rx="68" ry="30" transform="rotate(-24 120 120)" stroke="#69734A" strokeWidth="1.5" />
-        <ellipse cx="120" cy="120" rx="68" ry="30" transform="rotate(28 120 120)" stroke="#C7E34A" strokeWidth="1.5" />
-        <polygon points="120,76 154,100 142,148 98,148 86,100" stroke="#F4F4ED" strokeWidth="1.4" fill="#20231D" />
-        <circle cx="120" cy="120" r="8" fill="#C7E34A" />
+        <circle cx="120" cy="120" r="82" stroke="#294154" strokeWidth="1.25" strokeDasharray="4 4" />
+        <ellipse cx="120" cy="120" rx="68" ry="30" transform="rotate(-24 120 120)" stroke="#0EA5E9" strokeWidth="1.5" />
+        <ellipse cx="120" cy="120" rx="68" ry="30" transform="rotate(28 120 120)" stroke="#38BDF8" strokeWidth="1.5" />
+        <polygon points="120,76 154,100 142,148 98,148 86,100" stroke="#EAF4FC" strokeWidth="1.4" fill="#0B1118" />
+        <circle cx="120" cy="120" r="8" fill="#38BDF8" />
       </svg>
     </div>
   );
@@ -204,8 +204,8 @@ export default function HeroOrbitalSculpture({
     // 3. Signal Lime precision inner collar ring
     const accentGeo = new THREE.TorusGeometry(0.84, 0.028, 12, 64);
     const accentMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#C7E34A"),
-      emissive: new THREE.Color("#69734A"),
+      color: new THREE.Color("#38BDF8"),
+      emissive: new THREE.Color("#0EA5E9"),
       emissiveIntensity: 0.35,
       metalness: 0.45,
       roughness: 0.28,
@@ -233,7 +233,7 @@ export default function HeroOrbitalSculpture({
     const pinGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.26, 10);
     const tipGeo = new THREE.ConeGeometry(0.048, 0.11, 10);
     const pinMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#C7E34A"),
+      color: new THREE.Color("#38BDF8"),
       metalness: 0.55,
       roughness: 0.35,
     });
@@ -279,8 +279,8 @@ export default function HeroOrbitalSculpture({
     const particleCount = capability === "high" ? 96 : 56;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const cLime = new THREE.Color("#C7E34A");
-    const cMoss = new THREE.Color("#69734A");
+    const cLime = new THREE.Color("#38BDF8");
+    const cMoss = new THREE.Color("#0EA5E9");
     const cPaper = new THREE.Color("#D4D6CA");
 
     for (let i = 0; i < particleCount; i++) {
@@ -578,7 +578,7 @@ export default function HeroOrbitalSculpture({
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full min-h-[160px] sm:min-h-[210px] overflow-hidden bg-[#151713] select-none touch-pan-y"
+      className="relative h-full w-full min-h-[160px] sm:min-h-[210px] overflow-hidden bg-[#0D1723] select-none touch-pan-y"
       aria-label="Interactive 3D Machined Logic Core sculpture"
     >
       {shouldUseStatic ? (
@@ -588,9 +588,9 @@ export default function HeroOrbitalSculpture({
       )}
 
       {/* Subtle corner technical caption — unobstructed center */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-3 py-2 bg-gradient-to-t from-[#151713]/90 to-transparent text-[11px] font-mono uppercase tracking-[0.1em] text-[#B5B8AA]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-3 py-2 bg-gradient-to-t from-[#0D1723]/90 to-transparent text-[11px] font-mono uppercase tracking-[0.1em] text-[#B5B8AA]">
         <span>Logic Core · Three.js</span>
-        <span className="text-[#C7E34A]">
+        <span className="text-[#38BDF8]">
           {shouldUseStatic ? "Static Mode" : "Drag / Hover"}
         </span>
       </div>
