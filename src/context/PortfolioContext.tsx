@@ -260,7 +260,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
     if (metaThemeColor) {
       metaThemeColor.setAttribute(
         "content",
-        t === "light" ? "#F2F1E9" : "#1F241D"
+        t === "light" ? "#F3F8FC" : "#0B1118"
       );
     }
   };
