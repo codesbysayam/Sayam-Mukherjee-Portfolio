@@ -128,7 +128,7 @@ export default function AdminDashboard() {
   };
 
   // RECHARTS PIE CHART COLORS
-  const COLORS = ["#69734A", "#C7E34A", "#4E5834", "#A16207", "#B91C1C"];
+  const COLORS = ["#0EA5E9", "#38BDF8", "#4E5834", "#A16207", "#B91C1C"];
 
   // EXPORT UTILS
   const exportToCSV = (data: any[], filename: string) => {
@@ -541,7 +541,7 @@ export default function AdminDashboard() {
                 <span>{tb.label}</span>
               </div>
               {tb.count !== undefined && tb.count > 0 && (
-                <span className="bg-[#C7E34A] text-[#20231D] font-bold font-mono text-[10px] px-2 py-0.5 rounded-[4px] tabular-nums">{tb.count}</span>
+                <span className="bg-[#38BDF8] text-[#0B1118] font-bold font-mono text-[10px] px-2 py-0.5 rounded-[4px] tabular-nums">{tb.count}</span>
               )}
             </button>
           ))}
@@ -600,14 +600,14 @@ export default function AdminDashboard() {
                         <AreaChart data={analyticsData.timelineChart}>
                           <defs>
                             <linearGradient id="colorVisits" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#69734A" stopOpacity={0.28} />
-                              <stop offset="95%" stopColor="#69734A" stopOpacity={0} />
+                              <stop offset="5%" stopColor="#0EA5E9" stopOpacity={0.28} />
+                              <stop offset="95%" stopColor="#0EA5E9" stopOpacity={0} />
                             </linearGradient>
                           </defs>
                           <XAxis dataKey="date" stroke="var(--chart-axis)" tick={{ fontSize: 9, fontFamily: "monospace" }} />
                           <YAxis stroke="var(--chart-axis)" tick={{ fontSize: 9, fontFamily: "monospace" }} allowDecimals={false} />
                           <ChartTooltip contentStyle={{ background: "var(--chart-tooltip-bg)", border: "1px solid var(--chart-tooltip-border)", color: "var(--chart-tooltip-text)", fontSize: 10, borderRadius: 6 }} />
-                          <Area type="monotone" dataKey="Visitors" stroke="#69734A" fillOpacity={1} fill="url(#colorVisits)" strokeWidth={2} />
+                          <Area type="monotone" dataKey="Visitors" stroke="#0EA5E9" fillOpacity={1} fill="url(#colorVisits)" strokeWidth={2} />
                         </AreaChart>
                       </ResponsiveContainer>
                     ) : (
@@ -630,7 +630,7 @@ export default function AdminDashboard() {
                           <XAxis dataKey="name" stroke="var(--chart-axis)" fontSize={9} />
                           <YAxis stroke="var(--chart-axis)" fontSize={9} allowDecimals={false} />
                           <ChartTooltip contentStyle={{ background: "var(--chart-tooltip-bg)", border: "1px solid var(--chart-tooltip-border)", color: "var(--chart-tooltip-text)", fontSize: 10, borderRadius: 6 }} />
-                          <Bar dataKey="value" fill="#C7E34A" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="value" fill="#38BDF8" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     ) : (
@@ -854,7 +854,7 @@ export default function AdminDashboard() {
                           id="feat-chk"
                           checked={editingProject.featured || false}
                           onChange={(e) => setEditingProject({ ...editingProject, featured: e.target.checked })}
-                          className="w-4 h-4 accent-[#69734A] rounded-[4px]"
+                          className="w-4 h-4 accent-[#0EA5E9] rounded-[4px]"
                         />
                         <label htmlFor="feat-chk" className="text-[10px] uppercase font-mono text-[var(--text-muted)] cursor-pointer">Feature on main hero reel</label>
                       </div>
@@ -1346,7 +1346,7 @@ export default function AdminDashboard() {
                           max="100"
                           value={item.progress}
                           onChange={(e) => handleUpdateLearningProgress(idx, parseInt(e.target.value))}
-                          className="flex-1 bg-[var(--surface-3)] h-1.5 rounded-[4px] appearance-none cursor-pointer accent-[#69734A]"
+                          className="flex-1 bg-[var(--surface-3)] h-1.5 rounded-[4px] appearance-none cursor-pointer accent-[#0EA5E9]"
                         />
                       </div>
                     </div>
@@ -1501,7 +1501,7 @@ export default function AdminDashboard() {
                           id="cert-feat-chk"
                           checked={Boolean(editingCert.featured)}
                           onChange={(e) => setEditingCert({ ...editingCert, featured: e.target.checked })}
-                          className="w-4 h-4 accent-[#69734A] rounded-[4px]"
+                          className="w-4 h-4 accent-[#0EA5E9] rounded-[4px]"
                         />
                         <label htmlFor="cert-feat-chk" className="text-[10px] uppercase font-mono text-[var(--text-muted)] cursor-pointer">Featured Credential</label>
                       </div>
@@ -1600,7 +1600,7 @@ export default function AdminDashboard() {
                       }`}
                     >
                       {msg.status === "unread" && (
-                        <span className="absolute top-4 right-4 bg-[#C7E34A] text-[#20231D] font-mono font-bold text-[9px] px-2 py-0.5 rounded-[4px] uppercase">UNREAD</span>
+                        <span className="absolute top-4 right-4 bg-[#38BDF8] text-[#0B1118] font-mono font-bold text-[9px] px-2 py-0.5 rounded-[4px] uppercase">UNREAD</span>
                       )}
 
                       <div className="space-y-1">
