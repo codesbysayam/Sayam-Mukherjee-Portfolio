@@ -717,18 +717,18 @@ export default function CommandMenu({
       case "channel":
         return "border-red-500/40 bg-red-500/10 text-red-400";
       case "project":
-        return "border-[#C7E34A]/60 bg-[#C7E34A]/15 text-[#C7E34A]";
+        return "border-[#38BDF8]/60 bg-[#38BDF8]/15 text-[#38BDF8]";
       case "achievement":
         return "border-amber-500/40 bg-amber-500/10 text-amber-300";
       case "skill":
         return "border-emerald-500/40 bg-emerald-500/10 text-emerald-300";
       case "article":
-        return "border-[#69734A]/60 bg-[#69734A]/20 text-[#F4F4ED]";
+        return "border-[#0EA5E9]/60 bg-[#0EA5E9]/20 text-[#EAF4FC]";
       case "bookmark":
-        return "border-[#B5B8AA]/40 bg-[#41443A]/40 text-[#F4F4ED]";
+        return "border-[#B7CAD9]/40 bg-[#294154]/40 text-[#EAF4FC]";
       case "command":
       default:
-        return "border-[#41443A] bg-[#151713] text-[#B5B8AA]";
+        return "border-[#294154] bg-[#0D1723] text-[#B7CAD9]";
     }
   };
 
@@ -746,7 +746,7 @@ export default function CommandMenu({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#151713]/80 backdrop-blur-md"
+            className="fixed inset-0 bg-[#0D1723]/80 backdrop-blur-md"
           />
 
           <motion.div
@@ -754,11 +754,11 @@ export default function CommandMenu({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-xl bg-[#20231D] text-[#F4F4ED] border border-[#41443A] rounded-[10px] overflow-hidden shadow-2xl flex flex-col max-h-[min(520px,calc(100dvh-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-2rem))]"
+            className="relative w-full max-w-xl bg-[#0B1118] text-[#EAF4FC] border border-[#294154] rounded-[10px] overflow-hidden shadow-2xl flex flex-col max-h-[min(520px,calc(100dvh-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-2rem))]"
           >
             {/* Input Bar */}
-            <div className="flex items-center gap-3 px-4 border-b border-[#41443A] py-3.5 bg-[#151713]">
-              <Search className="w-4 h-4 text-[#B5B8AA] shrink-0" />
+            <div className="flex items-center gap-3 px-4 border-b border-[#294154] py-3.5 bg-[#0D1723]">
+              <Search className="w-4 h-4 text-[#B7CAD9] shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -777,20 +777,20 @@ export default function CommandMenu({
                             ? "Search competitions and credentials..."
                             : "Search saved reading list..."
                 }
-                className="w-full bg-transparent text-base sm:text-sm text-[#F4F4ED] placeholder-[#B5B8AA] outline-none border-none p-0 focus:ring-0"
+                className="w-full bg-transparent text-base sm:text-sm text-[#EAF4FC] placeholder-[#B7CAD9] outline-none border-none p-0 focus:ring-0"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="text-[11px] font-mono text-[#B5B8AA] hover:text-[#F4F4ED] bg-[#20231D] border border-[#41443A] hover:border-[#C7E34A] px-2.5 min-h-[34px] [@media(pointer:coarse)]:min-h-[44px] rounded-[4px] uppercase shrink-0 cursor-pointer transition-colors"
+                className="text-[11px] font-mono text-[#B7CAD9] hover:text-[#EAF4FC] bg-[#0B1118] border border-[#294154] hover:border-[#38BDF8] px-2.5 min-h-[34px] [@media(pointer:coarse)]:min-h-[44px] rounded-[4px] uppercase shrink-0 cursor-pointer transition-colors"
               >
                 ESC
               </button>
             </div>
 
             {/* Tabs Navigation */}
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-3 py-2 border-b border-[#41443A] bg-[#151713]/80 text-xs">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none px-3 py-2 border-b border-[#294154] bg-[#0D1723]/80 text-xs">
               {(
                 [
                   ["all", "ALL"],
@@ -807,8 +807,8 @@ export default function CommandMenu({
                   onClick={() => setActiveMenuTab(tabKey)}
                   className={`min-h-[44px] sm:min-h-[36px] py-1.5 px-2.5 text-[11px] font-mono rounded-[4px] transition-all shrink-0 cursor-pointer border active:scale-[0.96] ${
                     activeMenuTab === tabKey
-                      ? "bg-[#C7E34A] border-[#C7E34A] text-[#20231D] font-bold"
-                      : "bg-transparent border-transparent text-[#B5B8AA] hover:text-[#F4F4ED] hover:bg-[#20231D] active:bg-[#262922]"
+                      ? "bg-[#38BDF8] border-[#38BDF8] text-[#0B1118] font-bold"
+                      : "bg-transparent border-transparent text-[#B7CAD9] hover:text-[#EAF4FC] hover:bg-[#0B1118] active:bg-[#262922]"
                   }`}
                 >
                   {label}
@@ -827,7 +827,7 @@ export default function CommandMenu({
                   {Array.from(new Set(filteredItems.map((item) => item.category))).map(
                     (category) => (
                       <div key={category} className="space-y-1 mb-3">
-                        <div className="text-[11px] font-mono text-[#B5B8AA] px-3 tracking-wider uppercase font-semibold mt-1">
+                        <div className="text-[11px] font-mono text-[#B7CAD9] px-3 tracking-wider uppercase font-semibold mt-1">
                           {category}
                         </div>
                         {filteredItems
@@ -849,23 +849,23 @@ export default function CommandMenu({
                                 onMouseEnter={() => setSelectedIndex(globalIdx)}
                                 className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-[6px] text-left transition-all cursor-pointer border active:scale-[0.985] active:bg-[#262922] ${
                                   isSelected
-                                    ? "bg-[#151713] border-[#C7E34A]/60 text-[#F4F4ED]"
-                                    : "bg-transparent text-[#D4D6CA] hover:text-[#F4F4ED] border-transparent"
+                                    ? "bg-[#0D1723] border-[#38BDF8]/60 text-[#EAF4FC]"
+                                    : "bg-transparent text-[#D4D6CA] hover:text-[#EAF4FC] border-transparent"
                                 }`}
                               >
                                 <div className="flex items-center gap-3 min-w-0 pr-2">
                                   <div
                                     className={`p-1.5 rounded-[4px] border shrink-0 ${
                                       isSelected
-                                        ? "bg-[#C7E34A] border-[#C7E34A] text-[#20231D]"
-                                        : "bg-[#151713] border-[#41443A] text-[#B5B8AA]"
+                                        ? "bg-[#38BDF8] border-[#38BDF8] text-[#0B1118]"
+                                        : "bg-[#0D1723] border-[#294154] text-[#B7CAD9]"
                                     }`}
                                   >
                                     <Icon className="w-3.5 h-3.5" />
                                   </div>
                                   <div className="min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                      <span className="text-xs font-semibold text-[#F4F4ED] truncate">
+                                      <span className="text-xs font-semibold text-[#EAF4FC] truncate">
                                         {item.title}
                                       </span>
                                       <span
@@ -877,7 +877,7 @@ export default function CommandMenu({
                                       </span>
                                     </div>
                                     {item.subtitle && (
-                                      <span className="text-[11px] text-[#B5B8AA] block truncate font-sans">
+                                      <span className="text-[11px] text-[#B7CAD9] block truncate font-sans">
                                         {item.subtitle}
                                       </span>
                                     )}
@@ -886,16 +886,16 @@ export default function CommandMenu({
 
                                 <div className="flex items-center gap-2 shrink-0">
                                   {item.externalUrl && (
-                                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#B5B8AA]">
+                                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#B7CAD9]">
                                       Visit ↗
                                     </span>
                                   )}
                                   {isSelected && (
                                     <div className="flex items-center gap-1">
-                                      <span className="text-[10px] text-[#B5B8AA] font-mono bg-[#20231D] border border-[#41443A] px-1.5 py-0.5 rounded">
+                                      <span className="text-[10px] text-[#B7CAD9] font-mono bg-[#0B1118] border border-[#294154] px-1.5 py-0.5 rounded">
                                         ENTER
                                       </span>
-                                      <ArrowRight className="w-3 h-3 text-[#C7E34A]" />
+                                      <ArrowRight className="w-3 h-3 text-[#38BDF8]" />
                                     </div>
                                   )}
                                 </div>
@@ -907,15 +907,15 @@ export default function CommandMenu({
                   )}
                 </div>
               ) : (
-                <div className="py-8 text-center text-[#B5B8AA] space-y-3">
-                  <Terminal className="w-6 h-6 text-[#69734A] mx-auto" />
+                <div className="py-8 text-center text-[#B7CAD9] space-y-3">
+                  <Terminal className="w-6 h-6 text-[#0EA5E9] mx-auto" />
                   <p className="text-xs font-mono">{emptyStateMessage}</p>
 
                   {crossTabMatches.length > 0 && (
-                    <div className="mt-3 p-3 rounded-[6px] border border-[#41443A] bg-[#151713] max-w-sm mx-auto text-left space-y-2">
+                    <div className="mt-3 p-3 rounded-[6px] border border-[#294154] bg-[#0D1723] max-w-sm mx-auto text-left space-y-2">
                       <p className="text-[11px] text-[#D4D6CA] font-sans">
                         Found{" "}
-                        <span className="text-[#C7E34A] font-semibold">
+                        <span className="text-[#38BDF8] font-semibold">
                           {crossTabMatches.length}
                         </span>{" "}
                         matching result{crossTabMatches.length > 1 ? "s" : ""} in other categories:
@@ -928,7 +928,7 @@ export default function CommandMenu({
                               setActiveMenuTab("channels");
                               setSelectedIndex(0);
                             }}
-                            className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] border border-[#41443A] text-[#F4F4ED] hover:border-[#C7E34A] active:scale-[0.96] active:border-[#C7E34A] transition-all cursor-pointer flex items-center gap-1.5"
+                            className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] border border-[#294154] text-[#EAF4FC] hover:border-[#38BDF8] active:scale-[0.96] active:border-[#38BDF8] transition-all cursor-pointer flex items-center gap-1.5"
                           >
                             <Youtube className="w-3.5 h-3.5 text-red-400" />
                             <span>Channels ({crossTabChannels.length})</span>
@@ -940,7 +940,7 @@ export default function CommandMenu({
                             setActiveMenuTab("all");
                             setSelectedIndex(0);
                           }}
-                          className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] bg-[#C7E34A] text-[#20231D] font-bold active:scale-[0.96] active:bg-[#9BB827] transition-all cursor-pointer"
+                          className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] bg-[#38BDF8] text-[#0B1118] font-bold active:scale-[0.96] active:bg-[#9BB827] transition-all cursor-pointer"
                         >
                           Search Across All
                         </button>
@@ -952,20 +952,20 @@ export default function CommandMenu({
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-2.5 border-t border-[#41443A] bg-[#151713] flex items-center justify-between text-[11px] font-mono text-[#B5B8AA] [@media(max-height:420px)]:hidden">
+            <div className="px-4 py-2.5 border-t border-[#294154] bg-[#0D1723] flex items-center justify-between text-[11px] font-mono text-[#B7CAD9] [@media(max-height:420px)]:hidden">
               <span className="truncate pr-2">
                 Sayam Mukherjee · Command Hub
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 <span>
                   Select:{" "}
-                  <kbd className="bg-[#20231D] px-1.5 py-0.5 rounded border border-[#41443A]">
+                  <kbd className="bg-[#0B1118] px-1.5 py-0.5 rounded border border-[#294154]">
                     ↓↑
                   </kbd>
                 </span>
                 <span>
                   Execute:{" "}
-                  <kbd className="bg-[#20231D] px-1.5 py-0.5 rounded border border-[#41443A]">
+                  <kbd className="bg-[#0B1118] px-1.5 py-0.5 rounded border border-[#294154]">
                     Enter
                   </kbd>
                 </span>
