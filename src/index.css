@@ -13,7 +13,7 @@
 
 /* ==========================================================================
    DESIGN.md EDITORIAL DESIGN SYSTEM TOKENS
-   Deep Olive Ink (#122334 / #151713) + Warm Paper (#EAF4FC) + Signal Lime (#38BDF8)
+   Deep Olive Ink (#122334 / #0D1723) + Warm Paper (#EAF4FC) + Signal Lime (#38BDF8)
    ========================================================================== */
 
 :root,
@@ -28,7 +28,7 @@ html[data-theme="light"] {
   --color-moss: #075985;
 
   --bg: #F3F8FC;
-  --surface: #FAF9F3;
+  --surface: #F8FBFE;
   --surface-2: #FFFFFF;
   --surface-3: #E5EEF5;
 
@@ -39,12 +39,12 @@ html[data-theme="light"] {
 
   --border: #CBD8E3;
   --border-strong: #AFC1D1;
-  --border-subtle: rgba(32, 35, 29, 0.09);
+  --border-subtle: rgba(18, 35, 52, 0.10);
 
   --accent: #075985;
   --accent-fill: #38BDF8;
   --accent-strong: #0284C7;
-  --accent-contrast: #171B12;
+  --accent-contrast: #082F49;
   --accent-signal: #38BDF8;
   --accent-2: #075985;
   --success: #0F766E;
@@ -72,8 +72,8 @@ html[data-theme="light"] {
   --section-gap: clamp(44px, 7vw, 112px);
   --section-space: clamp(3.5rem, 6vw, 6.5rem);
 
-  --shadow: 0 8px 24px rgba(32, 35, 29, 0.06);
-  --shadow-elevated: 0 18px 40px rgba(32, 35, 29, 0.1);
+  --shadow: 0 8px 24px rgba(11, 17, 24, 0.06);
+  --shadow-elevated: 0 18px 40px rgba(11, 17, 24, 0.10);
 
   --motion-instant: 100ms;
   --motion-fast: 160ms;
@@ -114,7 +114,7 @@ html[data-theme="light"] {
   --text-primary: var(--text);
   --border-medium: var(--border);
 
-  --chart-grid: rgba(32, 35, 29, 0.09);
+  --chart-grid: rgba(18, 35, 52, 0.10);
   --chart-axis: #61778A;
   --chart-tooltip-bg: #122334;
   --chart-tooltip-border: #294154;
@@ -143,7 +143,7 @@ html[data-theme="dark"] {
 
   --border: #294154;
   --border-strong: #36566B;
-  --border-subtle: rgba(220, 225, 190, 0.16);
+  --border-subtle: rgba(148, 200, 230, 0.16);
 
   --accent: #38BDF8;
   --accent-fill: #38BDF8;
@@ -178,9 +178,9 @@ html[data-theme="dark"] {
   --text-primary: var(--text);
   --border-medium: var(--border);
 
-  --chart-grid: rgba(244, 244, 237, 0.08);
-  --chart-axis: #B5B8AA;
-  --chart-tooltip-bg: #151713;
+  --chart-grid: rgba(234, 244, 252, 0.08);
+  --chart-axis: #B7CAD9;
+  --chart-tooltip-bg: #0D1723;
   --chart-tooltip-border: #294154;
   --chart-tooltip-text: #EAF4FC;
 }
@@ -516,7 +516,7 @@ a.card:active,
 }
 
 .editorial-ink-band {
-  background-color: #151713;
+  background-color: #0D1723;
   color: #EAF4FC;
   border-color: #363930;
 }
