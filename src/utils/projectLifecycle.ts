@@ -31,7 +31,7 @@ export function computeProjectLifecycle(
       pushedLabel: "Repository archived on GitHub",
       title: "Lifecycle: Archived — read-only repository snapshot",
       badgeClass:
-        "bg-[#151713]/92 text-[#D4D6CA] border border-[#565A4E] backdrop-blur-sm",
+        "bg-[#0D1723]/92 text-[#D4D6CA] border border-[#565A4E] backdrop-blur-sm",
     };
   }
 
@@ -54,7 +54,7 @@ export function computeProjectLifecycle(
         pushedLabel: `Updated ${pushedDate}`,
         title: `Lifecycle: Active — pushed within ${daysSincePush === 0 ? "the last day" : `${daysSincePush} days`}`,
         badgeClass:
-          "bg-[#C7E34A] text-[#20231D] border border-[#A9C52F] shadow-sm",
+          "bg-[#38BDF8] text-[#0B1118] border border-[#0284C7] shadow-sm",
       };
     }
 
@@ -64,7 +64,7 @@ export function computeProjectLifecycle(
       pushedLabel: `Last push ${pushedDate}`,
       title: `Lifecycle: Maintenance — last pushed ${daysSincePush} days ago`,
       badgeClass:
-        "bg-[#20231D]/92 text-[#F4F4ED] border border-[#565A4E] backdrop-blur-sm",
+        "bg-[#0B1118]/92 text-[#EAF4FC] border border-[#565A4E] backdrop-blur-sm",
     };
   }
 
@@ -76,7 +76,7 @@ export function computeProjectLifecycle(
       pushedLabel: "Active codebase",
       title: "Lifecycle: Active development",
       badgeClass:
-        "bg-[#C7E34A] text-[#20231D] border border-[#A9C52F] shadow-sm",
+        "bg-[#38BDF8] text-[#0B1118] border border-[#0284C7] shadow-sm",
     };
   }
 
@@ -86,6 +86,6 @@ export function computeProjectLifecycle(
     pushedLabel: "Stable release",
     title: "Lifecycle: Maintenance — stable public release",
     badgeClass:
-      "bg-[#20231D]/92 text-[#F4F4ED] border border-[#565A4E] backdrop-blur-sm",
+      "bg-[#0B1118]/92 text-[#EAF4FC] border border-[#565A4E] backdrop-blur-sm",
   };
 }
