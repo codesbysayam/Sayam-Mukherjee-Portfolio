@@ -41,15 +41,15 @@ export function ContourBackground({
   const strokeClass =
     tone === "lime-on-dark"
       ? density === "medium"
-        ? "stroke-[#C7E34A]/[0.18]"
-        : "stroke-[#C7E34A]/[0.11]"
+        ? "stroke-[#38BDF8]/[0.18]"
+        : "stroke-[#38BDF8]/[0.11]"
       : density === "medium"
-        ? "stroke-[#69734A]/[0.16] dark:stroke-[#C7E34A]/[0.16]"
-        : "stroke-[#69734A]/[0.10] dark:stroke-[#C7E34A]/[0.11]";
+        ? "stroke-[#0EA5E9]/[0.16] dark:stroke-[#38BDF8]/[0.16]"
+        : "stroke-[#0EA5E9]/[0.10] dark:stroke-[#38BDF8]/[0.11]";
 
   const secondaryStrokeClass =
     tone === "lime-on-dark"
-      ? "stroke-[#F4F4ED]/[0.07]"
+      ? "stroke-[#EAF4FC]/[0.07]"
       : "stroke-[var(--text)]/[0.06]";
 
   return (
