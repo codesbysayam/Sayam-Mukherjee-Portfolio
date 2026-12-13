@@ -111,7 +111,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                     type="button"
                     onClick={toggleTheme}
                     className="min-h-[44px] px-3.5 rounded-[6px] border border-[#294154] bg-[#0B1118] text-[#EAF4FC] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
-                    title={theme === "dark" ? "Switch to Paper theme" : "Switch to Ink theme"}
+                    title={theme === "dark" ? "Switch to Light theme" : "Switch to Midnight theme"}
                     aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
                   >
                     {theme === "dark" ? (
