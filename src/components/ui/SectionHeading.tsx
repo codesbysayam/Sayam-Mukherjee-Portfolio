@@ -33,10 +33,10 @@ export function SectionHeading({
   withDivider = true,
 }: SectionHeadingProps) {
   const HeadingTag = level;
-  const textColor = darkSurface ? "text-[#F4F4ED]" : "text-[var(--text)]";
+  const textColor = darkSurface ? "text-[#EAF4FC]" : "text-[var(--text)]";
   const secondaryColor = darkSurface ? "text-[#B5B8AA]" : "text-[var(--text-secondary)]";
-  const accentColor = darkSurface ? "text-[#C7E34A]" : "text-[var(--accent)]";
-  const dividerColor = darkSurface ? "!bg-[#41443A]" : "";
+  const accentColor = darkSurface ? "text-[#38BDF8]" : "text-[var(--accent)]";
+  const dividerColor = darkSurface ? "!bg-[#294154]" : "";
 
   return (
     <div className={`space-y-5 ${className}`}>
