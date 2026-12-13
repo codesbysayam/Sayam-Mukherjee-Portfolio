@@ -63,7 +63,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   return (
     <footer
       id="site-footer"
-      className="relative overflow-hidden w-full bg-[#151713] text-[#F4F4ED] border-t border-[#41443A] font-sans pb-[calc(76px+env(safe-area-inset-bottom,0px))] md:pb-[max(2.5rem,env(safe-area-inset-bottom,2.5rem))]"
+      className="relative overflow-hidden w-full bg-[#0D1723] text-[#EAF4FC] border-t border-[#294154] font-sans pb-[calc(76px+env(safe-area-inset-bottom,0px))] md:pb-[max(2.5rem,env(safe-area-inset-bottom,2.5rem))]"
       style={{
         paddingTop: "clamp(2.75rem, 5vw, 4.5rem)",
       }}
@@ -80,12 +80,12 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         <EditorialReveal distance={12}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 items-end">
             <div className="lg:col-span-7 space-y-2.5">
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#C7E34A] font-semibold block">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#38BDF8] font-semibold block">
                 Sayam Mukherjee · Bhubaneswar &amp; Hooghly
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.14] text-[#F4F4ED]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.14] text-[#EAF4FC]">
                 Thoughtful software systems,{" "}
-                <span className="font-serif-editorial italic font-normal text-[#C7E34A]">
+                <span className="font-serif-editorial italic font-normal text-[#38BDF8]">
                   built from fundamentals.
                 </span>
               </h2>
@@ -98,10 +98,10 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                 </div>
                 <a
                   href={`mailto:${SAYAM_DATA.socials.email}`}
-                  className="text-sm sm:text-base font-bold text-[#F4F4ED] hover:text-[#C7E34A] transition-colors inline-flex items-center gap-1.5 group break-all sm:break-normal max-w-full"
+                  className="text-sm sm:text-base font-bold text-[#EAF4FC] hover:text-[#38BDF8] transition-colors inline-flex items-center gap-1.5 group break-all sm:break-normal max-w-full"
                 >
                   <span>{SAYAM_DATA.socials.email}</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[#C7E34A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[#38BDF8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
 
@@ -110,18 +110,18 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="min-h-[44px] px-3.5 rounded-[6px] border border-[#41443A] bg-[#20231D] text-[#F4F4ED] hover:border-[#C7E34A] hover:text-[#C7E34A] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
+                    className="min-h-[44px] px-3.5 rounded-[6px] border border-[#294154] bg-[#0B1118] text-[#EAF4FC] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
                     title={theme === "dark" ? "Switch to Paper theme" : "Switch to Ink theme"}
                     aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
                   >
                     {theme === "dark" ? (
                       <>
-                        <Sun className="w-3.5 h-3.5 text-[#C7E34A]" />
+                        <Sun className="w-3.5 h-3.5 text-[#38BDF8]" />
                         <span>Paper Mode</span>
                       </>
                     ) : (
                       <>
-                        <Moon className="w-3.5 h-3.5 text-[#C7E34A]" />
+                        <Moon className="w-3.5 h-3.5 text-[#38BDF8]" />
                         <span>Ink Mode</span>
                       </>
                     )}
@@ -131,7 +131,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                 <button
                   type="button"
                   onClick={scrollToTop}
-                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#41443A] bg-transparent text-[#B5B8AA] hover:text-[#F4F4ED] hover:border-[#F4F4ED] transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs font-mono group"
+                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#294154] bg-transparent text-[#B5B8AA] hover:text-[#EAF4FC] hover:border-[#EAF4FC] transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs font-mono group"
                   aria-label="Back to top"
                 >
                   <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
@@ -140,17 +140,17 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               </div>
             </div>
           </div>
-          <LineReveal className="!bg-[#41443A]" />
+          <LineReveal className="!bg-[#294154]" />
         </EditorialReveal>
 
         {/* NAVIGATION & SOCIAL LINKS */}
         <EditorialReveal delay={0.06} distance={12}>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#41443A] text-sm">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#294154] text-sm">
             <div className="md:col-span-4 space-y-2">
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, "home")}
-                className="font-display font-extrabold text-base tracking-tight text-[#F4F4ED] hover:text-[#C7E34A] transition-colors inline-block"
+                className="font-display font-extrabold text-base tracking-tight text-[#EAF4FC] hover:text-[#38BDF8] transition-colors inline-block"
               >
                 SAYAM MUKHERJEE
               </a>
@@ -188,8 +188,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                     onClick={(e) => handleLinkClick(e, tab)}
                     className={`py-1 transition-colors ${
                       activeTab === tab
-                        ? "text-[#C7E34A] font-bold"
-                        : "text-[#D4D6CA] hover:text-[#C7E34A]"
+                        ? "text-[#38BDF8] font-bold"
+                        : "text-[#D4D6CA] hover:text-[#38BDF8]"
                     }`}
                   >
                     {label}
@@ -207,7 +207,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   GitHub ↗
                 </a>
@@ -215,7 +215,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   LinkedIn ↗
                 </a>
@@ -223,7 +223,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   LeetCode ↗
                 </a>
@@ -231,7 +231,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.codolio}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   Codolio ↗
                 </a>
@@ -239,7 +239,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   YouTube ↗
                 </a>
@@ -247,7 +247,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7E34A] py-1 transition-colors"
+                  className="text-[#D4D6CA] hover:text-[#38BDF8] py-1 transition-colors"
                 >
                   Instagram ↗
                 </a>
