@@ -427,10 +427,10 @@ export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProp
                     )}
 
                     {section.codeSnippet && (
-                      <div className="my-5 rounded-[8px] border border-[var(--border-strong)] bg-[#171B16] text-[#F2F1E9] overflow-hidden">
-                        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[#41483B] bg-[#1F241D] text-[11px] font-mono">
+                      <div className="my-5 rounded-[8px] border border-[var(--border-strong)] bg-[#171B16] text-[#F3F8FC] overflow-hidden">
+                        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[#294154] bg-[#1F241D] text-[11px] font-mono">
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-[#C7E34A] font-bold uppercase">
+                            <span className="text-[#38BDF8] font-bold uppercase">
                               {section.codeSnippet.language}
                             </span>
                             <span className="text-[#92988A]" aria-hidden="true">·</span>
@@ -441,13 +441,13 @@ export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProp
                           <button
                             type="button"
                             onClick={() => handleCopyCode(section.codeSnippet!.code, idx)}
-                            className="inline-flex items-center gap-1 min-h-[36px] [@media(pointer:coarse)]:min-h-[44px] px-2.5 py-1 rounded-[4px] border border-[#41483B] hover:border-[#C7E34A] text-[#EAE9DF] hover:text-[#C7E34A] transition-colors cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 min-h-[36px] [@media(pointer:coarse)]:min-h-[44px] px-2.5 py-1 rounded-[4px] border border-[#294154] hover:border-[#38BDF8] text-[#EAE9DF] hover:text-[#38BDF8] transition-colors cursor-pointer shrink-0"
                             aria-label={`Copy ${section.codeSnippet.title} snippet`}
                           >
                             {copiedCodeIdx === idx ? (
                               <>
-                                <Check className="w-3 h-3 text-[#C7E34A]" aria-hidden="true" />
-                                <span className="text-[#C7E34A]">Copied</span>
+                                <Check className="w-3 h-3 text-[#38BDF8]" aria-hidden="true" />
+                                <span className="text-[#38BDF8]">Copied</span>
                               </>
                             ) : (
                               <>
