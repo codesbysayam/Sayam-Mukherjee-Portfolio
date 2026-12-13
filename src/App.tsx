@@ -475,7 +475,7 @@ function AppContent() {
         particleCount: 80,
         spread: 65,
         origin: { y: 0.8 },
-        colors: ["#C7E34A", "#69734A", "#20231D", "#F4F4ED"],
+        colors: ["#38BDF8", "#0EA5E9", "#0B1118", "#EAF4FC"],
       });
     } catch {
       // Confetti fallback for constrained frames
