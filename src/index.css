@@ -1662,3 +1662,38 @@ html[data-theme="light"] .skill-graph {
     display: none !important;
   }
 }
+
+
+/* ==========================================================================
+   GLOBAL LEGACY UTILITY COLOUR BRIDGE
+   Keeps older component-level utility classes aligned with the active theme.
+   ========================================================================== */
+:root [class*="bg-[#20231D]"],
+:root [class*="bg-[#252B23]"] {
+  background-color: var(--surface-2) !important;
+}
+:root [class*="bg-[#151713]"],
+:root [class*="bg-[#171B16]"] {
+  background-color: var(--bg) !important;
+}
+:root [class*="bg-[#C7E34A]"] {
+  background-color: var(--accent-fill) !important;
+}
+:root [class*="text-[#C7E34A]"],
+:root [class*="text-[#D5F35A]"] {
+  color: var(--accent) !important;
+}
+:root [class*="text-[#F4F4ED]"],
+:root [class*="text-[#F2F1E9]"] {
+  color: var(--text) !important;
+}
+:root [class*="text-[#20231D]"] {
+  color: var(--accent-contrast) !important;
+}
+:root [class*="border-[#41443A]"],
+:root [class*="border-[#41483B]"] {
+  border-color: var(--border) !important;
+}
+:root [class*="hover:border-[#C7E34A]"]:hover {
+  border-color: var(--accent) !important;
+}
