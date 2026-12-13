@@ -206,10 +206,10 @@ export function PortfolioAssistant() {
             exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={() => setIsOpen(true)}
-            className="floating-dock-right fixed z-40 bottom-[calc(64px+env(safe-area-inset-bottom,0px)+0.5rem)] right-[max(0.75rem,calc(env(safe-area-inset-right,0px)+0.5rem))] sm:right-5 md:bottom-6 md:right-6 flex items-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-[6px] bg-[#20231D] text-[#F4F4ED] border border-[#41443A] shadow-lg hover:bg-[#151713] hover:border-[#C7E34A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="floating-dock-right fixed z-40 bottom-[calc(64px+env(safe-area-inset-bottom,0px)+0.5rem)] right-[max(0.75rem,calc(env(safe-area-inset-right,0px)+0.5rem))] sm:right-5 md:bottom-6 md:right-6 flex items-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-[6px] bg-[#0B1118] text-[#EAF4FC] border border-[#294154] shadow-lg hover:bg-[#0D1723] hover:border-[#38BDF8] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             aria-label="Open Portfolio Guide"
           >
-            <Compass className="w-4 h-4 text-[#C7E34A] shrink-0" />
+            <Compass className="w-4 h-4 text-[#38BDF8] shrink-0" />
             <span className="text-xs font-bold font-display tracking-tight">
               <span className="hidden sm:inline">Portfolio Guide</span>
               <span className="sm:hidden">Guide</span>
