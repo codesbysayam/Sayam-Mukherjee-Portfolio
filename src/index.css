@@ -13,41 +13,41 @@
 
 /* ==========================================================================
    DESIGN.md EDITORIAL DESIGN SYSTEM TOKENS
-   Deep Olive Ink (#20231D / #151713) + Warm Paper (#F4F4ED) + Signal Lime (#C7E34A)
+   Deep Olive Ink (#122334 / #151713) + Warm Paper (#EAF4FC) + Signal Lime (#38BDF8)
    ========================================================================== */
 
 :root,
 html.light,
 html[data-theme="light"] {
-  --color-ink: #20231D;
-  --color-ink-deep: #171B16;
-  --color-paper: #F2F1E9;
-  --color-paper-soft: #EAE9DF;
-  --color-signal: #4D5E10;
-  --color-signal-deep: #8EA82A;
-  --color-moss: #4D5E10;
+  --color-ink: #122334;
+  --color-ink-deep: #0D1723;
+  --color-paper: #F3F8FC;
+  --color-paper-soft: #E5EEF5;
+  --color-signal: #075985;
+  --color-signal-deep: #0284C7;
+  --color-moss: #075985;
 
-  --bg: #F2F1E9;
+  --bg: #F3F8FC;
   --surface: #FAF9F3;
   --surface-2: #FFFFFF;
-  --surface-3: #EAE9DF;
+  --surface-3: #E5EEF5;
 
-  --text: #20231D;
-  --text-secondary: #51564A;
-  --text-muted: #6E7466;
-  --text-faint: #767C6E;
+  --text: #122334;
+  --text-secondary: #3E5366;
+  --text-muted: #61778A;
+  --text-faint: #71869A;
 
-  --border: #D4D4C7;
-  --border-strong: #B8B9AA;
+  --border: #CBD8E3;
+  --border-strong: #AFC1D1;
   --border-subtle: rgba(32, 35, 29, 0.09);
 
-  --accent: #4D5E10;
-  --accent-fill: #A4BE32;
-  --accent-strong: #8EA82A;
+  --accent: #075985;
+  --accent-fill: #38BDF8;
+  --accent-strong: #0284C7;
   --accent-contrast: #171B12;
-  --accent-signal: #A4BE32;
-  --accent-2: #3F4E0D;
-  --success: #3F6212;
+  --accent-signal: #38BDF8;
+  --accent-2: #075985;
+  --success: #0F766E;
   --warning: #92400E;
   --danger: #B91C1C;
 
@@ -115,43 +115,43 @@ html[data-theme="light"] {
   --border-medium: var(--border);
 
   --chart-grid: rgba(32, 35, 29, 0.09);
-  --chart-axis: #6E7466;
-  --chart-tooltip-bg: #20231D;
-  --chart-tooltip-border: #41483B;
-  --chart-tooltip-text: #F2F1E9;
+  --chart-axis: #61778A;
+  --chart-tooltip-bg: #122334;
+  --chart-tooltip-border: #294154;
+  --chart-tooltip-text: #F3F8FC;
 }
 
 html.dark,
 html[data-theme="dark"] {
-  --color-ink: #1F241D;
-  --color-ink-deep: #171B16;
-  --color-paper: #F2F1E9;
-  --color-paper-soft: #EAE9DF;
-  --color-signal: #C7E34A;
-  --color-signal-deep: #A9C52F;
-  --color-moss: #69734A;
+  --color-ink: #0B1118;
+  --color-ink-deep: #0D1723;
+  --color-paper: #F3F8FC;
+  --color-paper-soft: #E5EEF5;
+  --color-signal: #38BDF8;
+  --color-signal-deep: #0EA5E9;
+  --color-moss: #0EA5E9;
 
-  --bg: #1F241D;
-  --surface: #171B16;
-  --surface-2: #252B23;
-  --surface-3: #2B3228;
+  --bg: #0B1118;
+  --surface: #0D1723;
+  --surface-2: #111D2A;
+  --surface-3: #172638;
 
-  --text: #F2F1E9;
-  --text-secondary: #C1C4B8;
-  --text-muted: #92988A;
-  --text-faint: #7F8578;
+  --text: #F3F8FC;
+  --text-secondary: #B7CAD9;
+  --text-muted: #8BA2B5;
+  --text-faint: #6E879B;
 
-  --border: #41483B;
-  --border-strong: #5A6250;
+  --border: #294154;
+  --border-strong: #36566B;
   --border-subtle: rgba(220, 225, 190, 0.16);
 
-  --accent: #C7E34A;
-  --accent-fill: #C7E34A;
-  --accent-strong: #D5F35A;
-  --accent-contrast: #151910;
-  --accent-signal: #C7E34A;
-  --accent-2: #A9C52F;
-  --success: #A3E635;
+  --accent: #38BDF8;
+  --accent-fill: #38BDF8;
+  --accent-strong: #7DD3FC;
+  --accent-contrast: #06131E;
+  --accent-signal: #38BDF8;
+  --accent-2: #0EA5E9;
+  --success: #34D399;
   --warning: #FBBF24;
   --danger: #F87171;
 
@@ -181,8 +181,8 @@ html[data-theme="dark"] {
   --chart-grid: rgba(244, 244, 237, 0.08);
   --chart-axis: #B5B8AA;
   --chart-tooltip-bg: #151713;
-  --chart-tooltip-border: #41443A;
-  --chart-tooltip-text: #F4F4ED;
+  --chart-tooltip-border: #294154;
+  --chart-tooltip-text: #EAF4FC;
 }
 
 /* ==========================================================================
@@ -422,23 +422,23 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 .editorial-chapter-paper {
-  background-color: #F2F1E9;
-  color: #20231D;
+  background-color: #F3F8FC;
+  color: #122334;
 }
 
 .editorial-chapter-paper-soft {
-  background-color: #EAE9DF;
-  color: #20231D;
+  background-color: #E5EEF5;
+  color: #122334;
 }
 
 .editorial-chapter-ink {
-  background-color: #1F241D;
-  color: #F2F1E9;
+  background-color: #0B1118;
+  color: #F3F8FC;
 }
 
 .editorial-chapter-ink-deep {
-  background-color: #171B16;
-  color: #F2F1E9;
+  background-color: #0D1723;
+  color: #F3F8FC;
 }
 
 .card,
@@ -517,14 +517,14 @@ a.card:active,
 
 .editorial-ink-band {
   background-color: #151713;
-  color: #F4F4ED;
+  color: #EAF4FC;
   border-color: #363930;
 }
 
 .editorial-moss-band {
-  background-color: #20231D;
-  color: #F4F4ED;
-  border-color: #41443A;
+  background-color: #122334;
+  color: #EAF4FC;
+  border-color: #294154;
 }
 
 .editorial-overline {
