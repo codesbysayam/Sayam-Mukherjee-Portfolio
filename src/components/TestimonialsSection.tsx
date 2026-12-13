@@ -154,7 +154,7 @@ export default function TestimonialsSection() {
                 style={{
                   width: currentIndex === idx ? "24px" : "8px",
                   backgroundColor:
-                    currentIndex === idx ? "#C7E34A" : "var(--border-strong)",
+                    currentIndex === idx ? "#38BDF8" : "var(--border-strong)",
                 }}
               />
             ))}
