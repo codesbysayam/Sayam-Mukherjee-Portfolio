@@ -130,14 +130,14 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
 
         {/* High-Contrast Dual-Discipline Ink Band */}
         <EditorialReveal delay={0.1} distance={14}>
-          <div className="mt-10 sm:mt-12 rounded-[12px] border border-[#41443A] bg-[#151713] text-[#F2F1E9] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-[#41443A]">
+          <div className="mt-10 sm:mt-12 rounded-[12px] border border-[#294154] bg-[#0D1723] text-[#F3F8FC] p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 divide-y md:divide-y-0 md:divide-x divide-[#294154]">
             <div className="space-y-3 md:pr-4">
-              <span className="editorial-overline text-[#C7E34A] block">
+              <span className="editorial-overline text-[#38BDF8] block">
                 01A · Applied Systems
               </span>
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F2F1E9]">
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F3F8FC]">
                 Software &amp;{" "}
-                <span className="font-serif-editorial italic font-normal text-[#C7E34A]">
+                <span className="font-serif-editorial italic font-normal text-[#38BDF8]">
                   ML Engineering
                 </span>
               </h3>
@@ -147,7 +147,7 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab("projects")}
-                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#C7E34A] hover:underline cursor-pointer group pt-1"
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#38BDF8] hover:underline cursor-pointer group pt-1"
               >
                 <span>Open Project Case Studies</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -155,12 +155,12 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
             </div>
 
             <div className="space-y-3 pt-6 md:pt-0 md:pl-8">
-              <span className="editorial-overline text-[#C7E34A] block">
+              <span className="editorial-overline text-[#38BDF8] block">
                 01B · Core Practice
               </span>
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F2F1E9]">
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F3F8FC]">
                 Algorithms &amp;{" "}
-                <span className="font-serif-editorial italic font-normal text-[#C7E34A]">
+                <span className="font-serif-editorial italic font-normal text-[#38BDF8]">
                   Technical Clarity
                 </span>
               </h3>
@@ -170,7 +170,7 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab("skills")}
-                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#C7E34A] hover:underline cursor-pointer group pt-1"
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-bold uppercase tracking-wider text-[#38BDF8] hover:underline cursor-pointer group pt-1"
               >
                 <span>Inspect Capability Index</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
