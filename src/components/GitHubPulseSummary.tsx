@@ -14,13 +14,13 @@ const LANGUAGE_COLORS: Record<string, string> = {
   JavaScript: "#d4b429",
   Python: "#3572A5",
   HTML: "#d65d3b",
-  CSS: "#69734A",
+  CSS: "#0EA5E9",
   Java: "#9a6621",
   "C++": "#b94a48",
   C: "#585B52",
   Go: "#2b8a9c",
   Rust: "#c47d58",
-  Shell: "#A9C52F",
+  Shell: "#0284C7",
 };
 
 function GitHubPulseSummaryComponent({
@@ -29,8 +29,8 @@ function GitHubPulseSummaryComponent({
   className = "",
 }: GitHubPulseSummaryProps) {
   const getLanguageColor = (lang?: string) => {
-    if (!lang) return "#69734A";
-    return LANGUAGE_COLORS[lang] || "#69734A";
+    if (!lang) return "#0EA5E9";
+    return LANGUAGE_COLORS[lang] || "#0EA5E9";
   };
 
   const velocityBars = useMemo(
@@ -189,7 +189,7 @@ function GitHubPulseSummaryComponent({
                 </span>
                 <span
                   className="absolute -top-7 opacity-0 group-hover/bar:opacity-100 transition-opacity text-[11px] font-mono px-1.5 py-0.5 rounded-[4px] pointer-events-none whitespace-nowrap z-20"
-                  style={{ backgroundColor: "#20231D", color: "#F4F4ED" }}
+                  style={{ backgroundColor: "#0B1118", color: "#EAF4FC" }}
                 >
                   {bar.fullDay}: {bar.count} commits
                 </span>
