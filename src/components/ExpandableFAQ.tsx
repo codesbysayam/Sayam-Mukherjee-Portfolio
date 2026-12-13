@@ -182,7 +182,7 @@ export const ExpandableFAQ: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search questions by topic, technology, or system (e.g., OPERON, CGPA, GitHub, KIIT)..."
-            className="w-full rounded-[6px] pl-10 pr-11 py-3 text-base sm:text-sm font-sans bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--text)] focus:ring-2 focus:ring-[#C7E34A]/50 transition-colors"
+            className="w-full rounded-[6px] pl-10 pr-11 py-3 text-base sm:text-sm font-sans bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--text)] focus:ring-2 focus:ring-[#38BDF8]/50 transition-colors"
           />
           {searchQuery && (
             <button
@@ -214,7 +214,7 @@ export const ExpandableFAQ: React.FC = () => {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`inline-flex items-center gap-1.5 min-h-[40px] sm:min-h-[36px] py-1.5 px-3 rounded-[6px] text-xs font-mono transition-all shrink-0 cursor-pointer border active:scale-[0.96] ${
                   isSelected
-                    ? "bg-[#C7E34A] border-[#C7E34A] text-[#20231D] font-bold"
+                    ? "bg-[#38BDF8] border-[#38BDF8] text-[#0B1118] font-bold"
                     : "bg-transparent hover:bg-[var(--surface)] active:bg-[var(--surface-3)] text-[var(--text-muted)] hover:text-[var(--text)] border-[var(--border)]"
                 }`}
               >
@@ -223,7 +223,7 @@ export const ExpandableFAQ: React.FC = () => {
                 <span
                   className={`text-[10px] font-mono tabular-nums px-1.5 py-0.5 rounded ${
                     isSelected
-                      ? "bg-[#20231D]/15 text-[#20231D]"
+                      ? "bg-[#0B1118]/15 text-[#0B1118]"
                       : "bg-[var(--surface)] text-[var(--text-faint)]"
                   }`}
                 >
@@ -246,7 +246,7 @@ export const ExpandableFAQ: React.FC = () => {
               <div className="flex items-center gap-2 flex-wrap text-[var(--text-secondary)]">
                 <span className="font-semibold text-[var(--text)]">Active filter:</span>
                 {selectedCategory !== "all" && (
-                  <span className="px-2 py-0.5 rounded bg-[#20231D] text-[#F4F4ED] dark:bg-[#C7E34A] dark:text-[#20231D] font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-[#0B1118] text-[#EAF4FC] dark:bg-[#38BDF8] dark:text-[#0B1118] font-semibold">
                     {FAQ_CATEGORIES.find((c) => c.id === selectedCategory)?.label}
                   </span>
                 )}
@@ -297,13 +297,13 @@ export const ExpandableFAQ: React.FC = () => {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggleItem(item.id)}
-                  className="w-full text-left min-h-[56px] p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7E34A] rounded-[10px] group transition-all active:bg-[var(--surface)] active:scale-[0.995]"
+                  className="w-full text-left min-h-[56px] p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-[10px] group transition-all active:bg-[var(--surface)] active:scale-[0.995]"
                 >
                   <div className="flex items-start sm:items-center gap-3.5 min-w-0">
                     <div
                       className={`w-8 h-8 rounded-[6px] flex items-center justify-center shrink-0 border transition-colors mt-0.5 sm:mt-0 ${
                         isOpen
-                          ? "bg-[#C7E34A] border-[#C7E34A] text-[#20231D]"
+                          ? "bg-[#38BDF8] border-[#38BDF8] text-[#0B1118]"
                           : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] group-hover:text-[var(--text)]"
                       }`}
                       aria-hidden="true"
@@ -330,7 +330,7 @@ export const ExpandableFAQ: React.FC = () => {
                     }
                     className={`w-8 h-8 rounded-[6px] flex items-center justify-center shrink-0 border transition-colors ${
                       isOpen
-                        ? "bg-[#20231D] border-[#20231D] text-[#F4F4ED] dark:bg-[#C7E34A] dark:border-[#C7E34A] dark:text-[#20231D]"
+                        ? "bg-[#0B1118] border-[#0B1118] text-[#EAF4FC] dark:bg-[#38BDF8] dark:border-[#38BDF8] dark:text-[#0B1118]"
                         : "bg-transparent border-[var(--border)] text-[var(--text-muted)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--text)]"
                     }`}
                     aria-hidden="true"
