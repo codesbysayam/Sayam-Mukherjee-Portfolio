@@ -9,11 +9,11 @@ interface ProjectMetricsSummaryProps {
 
 export function ProjectMetricsSummary({ metrics, projectName, darkSurface = false }: ProjectMetricsSummaryProps) {
   const outerClass = darkSurface
-    ? "p-4 rounded-[8px] bg-[#151713] border border-[#41443A] space-y-3"
+    ? "p-4 rounded-[8px] bg-[#0D1723] border border-[#294154] space-y-3"
     : "p-4 rounded-[8px] bg-[var(--surface)] border border-[var(--border)] space-y-3";
 
   const tileClass = darkSurface
-    ? "p-3 rounded-[6px] bg-[#20231D] border border-[#41443A] space-y-1"
+    ? "p-3 rounded-[6px] bg-[#0B1118] border border-[#294154] space-y-1"
     : "p-3 rounded-[6px] bg-[var(--surface-2)] border border-[var(--border)] space-y-1";
 
   const labelClass = darkSurface
@@ -21,10 +21,10 @@ export function ProjectMetricsSummary({ metrics, projectName, darkSurface = fals
     : "text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1";
 
   const valueClass = darkSurface
-    ? "text-sm font-bold text-[#F4F4ED] font-mono block tabular-nums"
+    ? "text-sm font-bold text-[#EAF4FC] font-mono block tabular-nums"
     : "text-sm font-bold text-[var(--text)] font-mono block tabular-nums";
 
-  const headingAccent = darkSurface ? "text-[#C7E34A]" : "text-[var(--accent)]";
+  const headingAccent = darkSurface ? "text-[#38BDF8]" : "text-[var(--accent)]";
 
   return (
     <div className={outerClass}>
