@@ -79,27 +79,27 @@ export function FocusFrame({
       ref={frameRef}
       data-focused={focused}
       className={`focus-frame-shell ${
-        darkSurface ? "!bg-[#151713] !border-[#41443A] text-[#F4F4ED]" : ""
+        darkSurface ? "!bg-[#0D1723] !border-[#294154] text-[#EAF4FC]" : ""
       } ${className}`}
     >
       <div
         className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b ${
           darkSurface
-            ? "border-[#41443A] bg-[#20231D]"
+            ? "border-[#294154] bg-[#0B1118]"
             : "border-[var(--border)] bg-[var(--surface)]"
         }`}
       >
         <div className="min-w-0 space-y-0.5">
           <span
             className={`font-mono text-[11px] font-semibold uppercase tracking-[0.12em] block ${
-              darkSurface ? "text-[#C7E34A]" : "text-[var(--accent)]"
+              darkSurface ? "text-[#38BDF8]" : "text-[var(--accent)]"
             }`}
           >
             {eyebrow}
           </span>
           <h3
             className={`font-display text-sm sm:text-base font-bold truncate ${
-              darkSurface ? "text-[#F4F4ED]" : "text-[var(--text)]"
+              darkSurface ? "text-[#EAF4FC]" : "text-[var(--text)]"
             }`}
           >
             {title}
@@ -114,21 +114,21 @@ export function FocusFrame({
           aria-controls={panelId}
           className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-[6px] border text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
             darkSurface
-              ? "border-[#41443A] bg-[#151713] hover:border-[#C7E34A] text-[#F4F4ED]"
+              ? "border-[#294154] bg-[#0D1723] hover:border-[#38BDF8] text-[#EAF4FC]"
               : "border-[var(--border-strong)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text)]"
           }`}
         >
           {focused ? (
             <>
               <Minimize2
-                className={`w-3.5 h-3.5 ${darkSurface ? "text-[#C7E34A]" : "text-[var(--accent)]"}`}
+                className={`w-3.5 h-3.5 ${darkSurface ? "text-[#38BDF8]" : "text-[var(--accent)]"}`}
               />
               <span>Exit Focus</span>
             </>
           ) : (
             <>
               <Maximize2
-                className={`w-3.5 h-3.5 ${darkSurface ? "text-[#C7E34A]" : "text-[var(--accent)]"}`}
+                className={`w-3.5 h-3.5 ${darkSurface ? "text-[#38BDF8]" : "text-[var(--accent)]"}`}
               />
               <span>Focus View</span>
             </>
@@ -143,7 +143,7 @@ export function FocusFrame({
           {focused && (expandedContent || summary) && (
             <div
               className={`pt-4 border-t space-y-3 ${
-                darkSurface ? "border-[#41443A]" : "border-[var(--border)]"
+                darkSurface ? "border-[#294154]" : "border-[var(--border)]"
               }`}
             >
               {summary && (
