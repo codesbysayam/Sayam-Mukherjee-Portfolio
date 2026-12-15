@@ -979,17 +979,17 @@ export const VERIFIED_GITHUB_FALLBACK: GitHubStatsData = {
     }
   ],
   languages: [
-    { name: "TypeScript", percent: 93.8, bytes: 16648487, color: "#0EA5E9" },
+    { name: "TypeScript", percent: 93.8, bytes: 16648487, color: "#A9C52F" },
     { name: "Python", percent: 2.3, bytes: 407336, color: "#3E4A35" },
     { name: "CSS", percent: 1.9, bytes: 337396, color: "#8D947E" },
-    { name: "JavaScript", percent: 0.9, bytes: 166714, color: "#0284C7" },
+    { name: "JavaScript", percent: 0.9, bytes: 166714, color: "#9DBB32" },
     { name: "HTML", percent: 0.5, bytes: 81176, color: "#585B52" },
     { name: "C", percent: 0.4, bytes: 69249, color: "#777A70" },
     { name: "Jupyter Notebook", percent: 0.2, bytes: 33736, color: "#B5B8AA" },
     { name: "PLpgSQL", percent: 0.03, bytes: 6114, color: "#4D5E10" },
     { name: "Makefile", percent: 0.03, bytes: 5200, color: "#51564A" },
-    { name: "C++", percent: 0.01, bytes: 2037, color: "#38BDF8" },
-    { name: "Shell", percent: 0.003, bytes: 569, color: "#0284C7" }
+    { name: "C++", percent: 0.01, bytes: 2037, color: "#C7F04A" },
+    { name: "Shell", percent: 0.003, bytes: 569, color: "#9DBB32" }
   ],
   contributionCalendar: [],
   isLive: true,
@@ -1031,7 +1031,7 @@ export async function fetchGitHubStats(force = false): Promise<GitHubStatsData> 
           name,
           bytes,
           percent: Number(rawPct.toFixed(precision)),
-          color: LANGUAGE_COLOR_MAP[name] || "#0EA5E9"
+          color: LANGUAGE_COLOR_MAP[name] || "#A9C52F"
         };
       })
       .sort((a, b) => b.bytes - a.bytes);
@@ -1140,7 +1140,7 @@ export async function fetchGitHubLanguages(force = false): Promise<GitHubLanguag
             language,
             bytes: value,
             percentage: Number(rawPct.toFixed(precision)),
-            color: LANGUAGE_COLOR_MAP[language] || "#0EA5E9"
+            color: LANGUAGE_COLOR_MAP[language] || "#A9C52F"
           };
         })
         .sort((a, b) => b.bytes - a.bytes);
@@ -1161,7 +1161,7 @@ export async function fetchGitHubLanguages(force = false): Promise<GitHubLanguag
       language: l.name,
       bytes: l.bytes,
       percentage: l.percent,
-      color: l.color || "#0EA5E9"
+      color: l.color || "#A9C52F"
     })),
     totalBytes: 17758014,
     source: "verified-baseline",
