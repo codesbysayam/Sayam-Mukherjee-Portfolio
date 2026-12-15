@@ -297,11 +297,11 @@ function HeroSectionComponent({
                 </div>
 
                 <PointerReactiveVisual maxTiltDeg={4} className="w-full">
-                  <div className="hero-stage-frame relative aspect-[4/4.4] w-full overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[#0D1723] shadow-[var(--shadow-elevated)]">
+                  <div className="hero-stage-frame relative aspect-[4/4.4] w-full overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[#171B14] shadow-[var(--shadow-elevated)]">
                     {stageMode === "portrait" ? (
                       portraitFailed ? (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-[#0D1723] p-6 text-center text-[#EAF4FC]">
-                          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-[#171B14] p-6 text-center text-[#F2F1E8]">
+                          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7F04A]">
                             SM · 2026
                           </span>
                           <span className="mt-2 font-display text-2xl font-bold tracking-tight">
@@ -325,10 +325,10 @@ function HeroSectionComponent({
                         </ImageCurtainReveal>
                       )
                     ) : (
-                      <div className="h-full w-full bg-[#0D1723]">
+                      <div className="h-full w-full bg-[#171B14]">
                         <Suspense
                           fallback={
-                            <div className="flex h-full w-full items-center justify-center bg-[#0D1723] font-mono text-xs uppercase tracking-wider text-[#B5B8AA]">
+                            <div className="flex h-full w-full items-center justify-center bg-[#171B14] font-mono text-xs uppercase tracking-wider text-[#B5B8AA]">
                               Loading 3D Core...
                             </div>
                           }
@@ -340,11 +340,11 @@ function HeroSectionComponent({
 
                     {stageMode === "portrait" && (
                       <>
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D1723]/90 via-[#0D1723]/35 to-transparent" />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3.5 text-[#EAF4FC]">
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#171B14]/90 via-[#171B14]/35 to-transparent" />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 py-3.5 text-[#F2F1E8]">
                           <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.1em]">
                             <span className="font-semibold">Sayam Mukherjee</span>
-                            <span className="text-[#38BDF8]">Bhubaneswar · Hooghly</span>
+                            <span className="text-[#C7F04A]">Bhubaneswar · Hooghly</span>
                           </div>
                         </div>
                       </>
