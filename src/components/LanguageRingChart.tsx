@@ -33,17 +33,17 @@ function LanguageRingChartComponent({
 
   const languagesData: LanguageDatum[] = useMemo(() => {
     const palette: Record<string, string> = {
-      TypeScript: "#0EA5E9",
+      TypeScript: "#A9C52F",
       Python: "#3E4A35",
       CSS: "#8D947E",
-      JavaScript: "#0284C7",
+      JavaScript: "#9DBB32",
       HTML: "#585B52",
       C: "#777A70",
       "Jupyter Notebook": "#B5B8AA",
       PLpgSQL: "#4D5E10",
       Makefile: "#51564A",
-      "C++": "#38BDF8",
-      Shell: "#0284C7",
+      "C++": "#C7F04A",
+      Shell: "#9DBB32",
     };
 
     const descriptions: Record<string, string> = {
@@ -68,7 +68,7 @@ function LanguageRingChartComponent({
         name: l.name,
         percentage: l.percentage,
         formattedPercentage: l.formattedPercentage || formatPercentage(l.percentage),
-        color: palette[l.name] || l.color || "#0EA5E9",
+        color: palette[l.name] || l.color || "#A9C52F",
         description:
           descriptions[l.name] ||
           `Verified across ${l.repoCount} public owned ${l.repoCount === 1 ? "repository" : "repositories"}.`,
@@ -80,7 +80,7 @@ function LanguageRingChartComponent({
         name: "TypeScript",
         percentage: 93.8,
         formattedPercentage: "93.8%",
-        color: "#0EA5E9",
+        color: "#A9C52F",
         description: descriptions.TypeScript,
       },
       {
@@ -135,8 +135,8 @@ function LanguageRingChartComponent({
       .attr("stroke", isDark ? "rgba(244, 244, 237, 0.06)" : "rgba(32, 35, 29, 0.08)")
       .attr("stroke-width", radius - innerRadius);
 
-    const segmentStroke = isDark ? "#0B1118" : "#FFFFFF";
-    const segmentHoverStroke = isDark ? "#38BDF8" : "#0B1118";
+    const segmentStroke = isDark ? "#1D201A" : "#FFFFFF";
+    const segmentHoverStroke = isDark ? "#C7F04A" : "#1D201A";
 
     const pathGroup = g
       .selectAll<SVGPathElement, d3.PieArcDatum<LanguageDatum>>(".arc-path")
