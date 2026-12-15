@@ -42,7 +42,7 @@ export function ProjectMedia({
   };
 
   const hasValidMedia = !imgError && !media.isMissing && Boolean(resolvedSrc);
-  const fitClass = media.objectFit === "contain" ? "!object-contain bg-[#0D1723]" : "object-cover";
+  const fitClass = media.objectFit === "contain" ? "!object-contain bg-[#171B14]" : "object-cover";
   const posClass =
     media.objectPosition ||
     (objectPosition === "top" ? "object-top" : "object-center");
@@ -58,14 +58,14 @@ export function ProjectMedia({
       className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${fitClass} ${posClass} ${imgClassName}`}
     />
   ) : (
-    <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-4 bg-[#0D1723] text-center">
-      <span className="font-mono text-xs font-semibold text-[#EAF4FC]">{project.title}</span>
+    <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-4 bg-[#171B14] text-center">
+      <span className="font-mono text-xs font-semibold text-[#F2F1E8]">{project.title}</span>
       <span className="font-mono text-[11px] text-[#8C8F82] uppercase tracking-wider">Preview Unavailable</span>
     </div>
   );
 
   return (
-    <div className={`project-media aspect-[16/10] border-b border-[var(--border)] bg-[#0D1723] ${className}`}>
+    <div className={`project-media aspect-[16/10] border-b border-[var(--border)] bg-[#171B14] ${className}`}>
       {onPreview ? (
         <button
           type="button"
@@ -76,7 +76,7 @@ export function ProjectMedia({
           {mediaVisual}
           <span
             aria-hidden="true"
-            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#38BDF8] text-[#171B12] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"
+            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#C7F04A] text-[#171B12] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"
           >
             <ArrowUpRight className="w-4 h-4" />
           </span>
