@@ -131,13 +131,13 @@ export function GitHubActivityHeatmapComponent({
       if (count === 0) return isDark ? "#262922" : "#EAEAE1";
       if (level === 1 || count <= 2) return isDark ? "#3B4229" : "#D2D7BD";
       if (level === 2 || count <= 5) return isDark ? "#5C683B" : "#9BA86F";
-      if (level === 3 || count <= 8) return isDark ? "#879E36" : "#0EA5E9";
-      return "#38BDF8";
+      if (level === 3 || count <= 8) return isDark ? "#879E36" : "#A9C52F";
+      return "#C7F04A";
     };
 
-    const emptyStroke = isDark ? "#294154" : "#D6D7CC";
-    const filledStroke = isDark ? "#0EA5E9" : "#0284C7";
-    const hoverStroke = isDark ? "#38BDF8" : "#0B1118";
+    const emptyStroke = isDark ? "#3A4031" : "#D6D7CC";
+    const filledStroke = isDark ? "#A9C52F" : "#9DBB32";
+    const hoverStroke = isDark ? "#C7F04A" : "#1D201A";
 
     calendarDays.forEach((day, index) => {
       const col = Math.floor(index / 7);
@@ -370,11 +370,11 @@ export function GitHubActivityHeatmapComponent({
             />
             <span
               className="w-2.5 h-2.5 rounded-[2px]"
-              style={{ backgroundColor: isDark ? "#879E36" : "#0EA5E9" }}
+              style={{ backgroundColor: isDark ? "#879E36" : "#A9C52F" }}
             />
             <span
               className="w-2.5 h-2.5 rounded-[2px]"
-              style={{ backgroundColor: "#38BDF8" }}
+              style={{ backgroundColor: "#C7F04A" }}
             />
           </div>
           <span>More</span>
@@ -453,7 +453,7 @@ export function MiniActivityHeatmap({
       </div>
       <div className="grid grid-cols-12 gap-1 py-1">
         {Array.from({ length: 48 }).map((_, i) => {
-          const shades = ["#EAEAE1", "#D2D7BD", "#0EA5E9", "#38BDF8"];
+          const shades = ["#EAEAE1", "#D2D7BD", "#A9C52F", "#C7F04A"];
           const level = i % 7 === 0 ? 3 : i % 3 === 0 ? 2 : i % 2 === 0 ? 1 : 0;
           return (
             <div
