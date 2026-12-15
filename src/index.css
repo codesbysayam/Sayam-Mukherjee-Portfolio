@@ -13,7 +13,7 @@
 
 /* ==========================================================================
    EDITORIAL DESIGN SYSTEM TOKENS
-   Deep Navy Ink (#1D201A / #171B14) + Cool Paper (#F2F1E8) + Signal Blue (#C7F04A)
+   Dark Olive (#1D201A / #171B14) + Warm Ivory (#F2F1E8) + Neon Lime (#C7F04A)
    ========================================================================== */
 
 :root,
@@ -39,7 +39,7 @@ html[data-theme="light"] {
 
   --border: #D6D9C9;
   --border-strong: #B8BEA7;
-  --border-subtle: rgba(18, 35, 52, 0.10);
+  --border-subtle: rgba(29, 32, 26, 0.10);
 
   --accent: #667A2B;
   --accent-fill: #C7F04A;
@@ -115,7 +115,7 @@ html[data-theme="light"] {
   --border-medium: var(--border);
 
   --chart-grid: rgba(18, 35, 52, 0.10);
-  --chart-axis: #61778A;
+  --chart-axis: #6C725F;
   --chart-tooltip-bg: #1D201A;
   --chart-tooltip-border: #3A4031;
   --chart-tooltip-text: #F2F1E8;
@@ -143,11 +143,11 @@ html[data-theme="dark"] {
 
   --border: #3A4031;
   --border-strong: #4A523D;
-  --border-subtle: rgba(148, 200, 230, 0.16);
+  --border-subtle: rgba(199, 240, 74, 0.14);
 
   --accent: #C7F04A;
   --accent-fill: #C7F04A;
-  --accent-strong: #7DD3FC;
+  --accent-strong: #A9C52F;
   --accent-contrast: #1D201A;
   --accent-signal: #C7F04A;
   --accent-2: #A9C52F;
@@ -178,7 +178,7 @@ html[data-theme="dark"] {
   --text-primary: var(--text);
   --border-medium: var(--border);
 
-  --chart-grid: rgba(234, 244, 252, 0.08);
+  --chart-grid: rgba(242, 241, 232, 0.08);
   --chart-axis: #C3C5B8;
   --chart-tooltip-bg: #171B14;
   --chart-tooltip-border: #3A4031;
