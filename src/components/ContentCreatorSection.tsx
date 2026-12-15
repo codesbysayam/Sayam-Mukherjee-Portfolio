@@ -149,18 +149,18 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
         <div
           className="lg:col-span-4 rounded-[10px] border p-6 flex flex-col justify-between"
           style={{
-            backgroundColor: "#0B1118",
-            borderColor: "#294154",
-            color: "#EAF4FC",
+            backgroundColor: "#1D201A",
+            borderColor: "#3A4031",
+            color: "#F2F1E8",
           }}
         >
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#38BDF8]">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#C7F04A]">
               <Compass className="w-4 h-4" />
               <span>DAILY DECIPHER PROMPT</span>
             </div>
 
-            <h3 className="text-lg font-bold text-[#EAF4FC] font-display tracking-tight">
+            <h3 className="text-lg font-bold text-[#F2F1E8] font-display tracking-tight">
               Exploring Travel &amp; Culture
             </h3>
             <p className="text-xs text-[#D4D6CA] leading-relaxed">
@@ -176,9 +176,9 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                   transition={{ duration: prefersReduced ? 0 : MOTION_DURATION.fast, ease: MOTION_EASE.out }}
                   className="rounded-[6px] border p-2.5 text-xs font-mono"
                   style={{
-                    backgroundColor: "#0D1723",
-                    borderColor: "#294154",
-                    color: "#38BDF8",
+                    backgroundColor: "#171B14",
+                    borderColor: "#3A4031",
+                    color: "#C7F04A",
                   }}
                 >
                   {decipherNotice}
@@ -249,7 +249,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
           >
             <div
               className="relative aspect-video w-full overflow-hidden"
-              style={{ backgroundColor: "#0D1723" }}
+              style={{ backgroundColor: "#171B14" }}
             >
               <img
                 src={video.thumbnailUrl}
@@ -259,26 +259,26 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1723]/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#171B14]/85 via-transparent to-transparent" />
 
               <span
                 className="absolute bottom-2.5 right-2.5 border text-[11px] font-mono px-1.5 py-0.5 rounded-[4px]"
                 style={{
-                  backgroundColor: "#0D1723",
-                  borderColor: "#294154",
-                  color: "#EAF4FC",
+                  backgroundColor: "#171B14",
+                  borderColor: "#3A4031",
+                  color: "#F2F1E8",
                 }}
               >
                 {video.duration}
               </span>
 
-              <div className="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 bg-[#0D1723]/45 md:bg-[#0D1723]/60 transition-opacity">
+              <div className="absolute inset-0 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 bg-[#171B14]/45 md:bg-[#171B14]/60 transition-opacity">
                 <a
                   href={video.watchUrl || LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Watch ${video.title} on YouTube`}
-                  className="w-12 h-12 rounded-full bg-[#38BDF8] text-[#0B1118] flex items-center justify-center hover:scale-105 active:scale-95 active:bg-[#0284C7] transition-transform cursor-pointer shadow-lg"
+                  className="w-12 h-12 rounded-full bg-[#C7F04A] text-[#1D201A] flex items-center justify-center hover:scale-105 active:scale-95 active:bg-[#9DBB32] transition-transform cursor-pointer shadow-lg"
                 >
                   <Play className="w-5 h-5 ml-0.5" />
                 </a>
