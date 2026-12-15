@@ -55,7 +55,7 @@ export default function RouteTransition({ routeKey, children }: RouteTransitionP
             ease: MOTION_EASE.out,
           }}
           style={{ originY: 0 }}
-          className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-28 bg-[#0D1723] dark:bg-[#0E100C]"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[65] h-28 bg-[#171B14] dark:bg-[#0E100C]"
         />
 
         {/* Signal Lime hairline rule */}
@@ -70,7 +70,7 @@ export default function RouteTransition({ routeKey, children }: RouteTransitionP
             ease: MOTION_EASE.inOut,
           }}
           style={{ originX: 0 }}
-          className="pointer-events-none fixed top-0 left-0 right-0 z-[70] h-[2px] bg-[#38BDF8]"
+          className="pointer-events-none fixed top-0 left-0 right-0 z-[70] h-[2px] bg-[#C7F04A]"
         />
         {children}
       </motion.div>
