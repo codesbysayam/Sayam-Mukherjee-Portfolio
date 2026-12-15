@@ -1336,7 +1336,7 @@ pre code {
   --graph-node-border: rgba(210, 225, 180, 0.24);
   --graph-node-text: #e7eadf;
   --graph-edge: rgba(190, 205, 150, 0.22);
-  --graph-edge-active: #c8e942;
+  --graph-edge-active: #38BDF8;
   --graph-active-fill: #d2ed49;
   --graph-active-text: #151a16;
 }
