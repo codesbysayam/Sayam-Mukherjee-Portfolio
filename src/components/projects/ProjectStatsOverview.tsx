@@ -167,9 +167,9 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
 
   const axisColor = isLight ? "#51564A" : "#B5B8AA";
   const gridColor = isLight ? "#CBD8E3" : "#41483B";
-  const primaryBarColor = isLight ? "#4D5E10" : "#38BDF8";
-  const secondaryBarColor = isLight ? "#8D947E" : "#0284C7";
-  const repoSizeColor = isLight ? "#0B1118" : "#7F8578";
+  const primaryBarColor = isLight ? "#4D5E10" : "#C7F04A";
+  const secondaryBarColor = isLight ? "#8D947E" : "#9DBB32";
+  const repoSizeColor = isLight ? "#1D201A" : "#7F8578";
 
   const languageRows = useMemo(() => {
     if (!telemetry?.languages) return [];
