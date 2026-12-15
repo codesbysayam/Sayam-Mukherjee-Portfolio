@@ -20,15 +20,15 @@ The design language combines the precision of high-end developer platforms (Line
   --surface: #EAEAE1;         /* Primary muted container surface */
   --surface-2: #FFFFFF;       /* Crisp elevated surface */
   --surface-3: #E3E3D9;       /* Inset surface */
-  --text: #20231D;            /* Deep Olive Charcoal ink (high contrast) */
+  --text: #20231D;            /* Deep Navy Charcoal ink (high contrast) */
   --text-secondary: #30332D;  /* Readable body copy */
   --text-muted: #585B52;      /* Metadata & captions */
   --text-faint: #777A70;      /* Subtle auxiliary labels */
   --border: #D6D7CC;          /* 1px crisp structural border */
   --border-strong: #BFC1B3;   /* Emphasized interactive border */
-  --accent: #69734A;          /* Olive Moss editorial accent */
-  --accent-signal: #C7E34A;   /* Volt Signal Lime highlight */
-  --accent-2: #4E5834;
+  --accent:  #075985;          /* Deep Blue editorial accent */
+  --accent-signal: #38BDF8;   /* Signal Blue highlight */
+  --accent-2: #0284C7;
   --success: #3F6212;
   --warning: #A16207;
   --danger: #B91C1C;
@@ -38,7 +38,7 @@ The design language combines the precision of high-end developer platforms (Line
 ### Dark Theme (`html.dark`, `html[data-theme="dark"]`)
 ```css
 html.dark {
-  --bg: #20231D;              /* Deep Olive Charcoal canvas */
+  --bg: #20231D;              /* Deep Navy Charcoal canvas */
   --surface: #151713;         /* Obsidian charcoal surface */
   --surface-2: #262922;       /* Elevated card surface */
   --surface-3: #2E3229;       /* Inset container surface */
@@ -48,9 +48,9 @@ html.dark {
   --text-faint: #8C8F82;      /* Subtle auxiliary labels */
   --border: #41443A;          /* 1px olive charcoal border */
   --border-strong: #565A4E;
-  --accent: #C7E34A;          /* Volt Signal Lime primary highlight */
-  --accent-signal: #C7E34A;
-  --accent-2: #A9C52F;
+  --accent: #38BDF8;          /* Signal Blue primary highlight */
+  --accent-signal: #38BDF8;
+  --accent-2: #0EA5E9;
   --success: #A3E635;
   --warning: #FBBF24;
   --danger: #F87171;
