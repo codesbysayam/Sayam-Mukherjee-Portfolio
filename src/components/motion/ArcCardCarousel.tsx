@@ -266,12 +266,12 @@ export function ArcCardCarousel({
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center p-4 font-mono text-xs text-[#F4F4ED]">
+                  <div className="w-full h-full flex items-center justify-center p-4 font-mono text-xs text-[#F2F1E8]">
                     {project.title}
                   </div>
                 )}
 
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[4px] bg-[#151713]/88 text-[#C7E34A] border border-[#41443A] font-mono text-[11px] font-bold uppercase tracking-wider">
+                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[4px] bg-[#1D201A]/90 text-[#C7F04A] border border-[#3A4031] font-mono text-[11px] font-bold uppercase tracking-wider">
                   {project.categoryFilter}
                 </span>
               </div>

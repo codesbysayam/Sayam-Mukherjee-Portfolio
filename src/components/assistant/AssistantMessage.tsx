@@ -38,7 +38,7 @@ export const AssistantMessage = memo(function AssistantMessage({
   if (isUser) {
     return (
       <div className="flex justify-end w-full group">
-        <div className="max-w-[85%] sm:max-w-[78%] rounded-[10px] px-3.5 py-2.5 text-[13px] sm:text-sm leading-relaxed bg-[#20231D] text-[#F4F4ED] border border-[#41443A]">
+        <div className="max-w-[85%] sm:max-w-[78%] rounded-[10px] px-3.5 py-2.5 text-[13px] sm:text-sm leading-relaxed bg-[#242820] text-[#F2F1E8] border border-[#3A4031]">
           <p className="whitespace-pre-wrap break-words">{message.content}</p>
         </div>
       </div>
@@ -119,7 +119,7 @@ export const AssistantMessage = memo(function AssistantMessage({
 
           {message.isStreaming && (
             <span
-              className="inline-block w-1.5 h-3.5 bg-[#C7E34A] ml-0.5 align-middle"
+              className="inline-block w-1.5 h-3.5 bg-[#C7F04A] ml-0.5 align-middle"
               aria-hidden="true"
             />
           )}

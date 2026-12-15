@@ -17,7 +17,7 @@ function EngineeringSnapshotComponent() {
     <div className="card p-5 flex flex-col justify-between space-y-5 h-full relative overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3.5">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-[2px] bg-[#C7E34A] border border-[#69734A]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-[2px] bg-[var(--accent-fill)] border border-[var(--border-strong)]" aria-hidden="true" />
           <span className="text-[11px] font-mono font-semibold tracking-wider text-[var(--text)] uppercase">
             ENGINEERING SNAPSHOT
           </span>

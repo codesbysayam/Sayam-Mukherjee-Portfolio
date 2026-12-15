@@ -63,17 +63,17 @@ export interface GitHubTelemetry {
 export const TELEMETRY_CLIENT_CACHE_TTL_MS = 15 * 60 * 1000;
 
 export const LANGUAGE_PALETTE: Record<string, string> = {
-  TypeScript: "#69734A",
+  TypeScript: "#53651F",
   Python: "#3E4A35",
   CSS: "#8D947E",
-  JavaScript: "#A9C52F",
+  JavaScript: "#A3C32F",
   HTML: "#585B52",
   C: "#777A70",
   "Jupyter Notebook": "#B5B8AA",
-  PLpgSQL: "#4D5E10",
+  PLpgSQL: "#4A523D",
   Makefile: "#51564A",
-  "C++": "#C7E34A",
-  Dockerfile: "#41483B",
+  "C++": "#C7F04A",
+  Dockerfile: "#3A4031",
   Shell: "#8EA82A",
 };
 
@@ -144,7 +144,7 @@ export function aggregateLanguages(
         formattedPercentage: formatPercentage(percentage),
         repoCount: repos.length,
         repos,
-        color: LANGUAGE_PALETTE[name] || "#69734A",
+        color: LANGUAGE_PALETTE[name] || "#53651F",
       };
     })
     .sort((a, b) => b.bytes - a.bytes);

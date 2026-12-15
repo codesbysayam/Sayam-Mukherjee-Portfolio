@@ -910,7 +910,7 @@ export default function CertificateViewerModal({
                         >
                           <span
                             className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0"
-                            style={{ backgroundColor: "#69734A" }}
+                            style={{ backgroundColor: "var(--accent)" }}
                           />
                           <div className="flex flex-col min-w-0">
                             <span className="font-medium truncate">{name}</span>

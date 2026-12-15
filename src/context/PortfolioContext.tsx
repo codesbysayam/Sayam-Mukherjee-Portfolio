@@ -136,9 +136,12 @@ interface PortfolioContextType {
     id: string
   ) => Promise<{ success: boolean; error?: string }>;
 
-  // Theme state
+  // Theme state & persistence preference
   theme: "dark" | "light";
+  setTheme: (nextTheme: "dark" | "light") => void;
   toggleTheme: () => void;
+  rememberTheme: boolean;
+  setRememberTheme: (remember: boolean) => void;
 
   // Tracking
   trackVisit: (page: string) => void;
@@ -225,11 +228,39 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
   const [adminEmail, setAdminEmail] = useState<string | null>(null);
   const [adminToken, setAdminToken] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined") {
-      const saved =
-        localStorage.getItem("sayam_theme") || localStorage.getItem("theme");
-      if (saved === "dark" || saved === "light") return saved;
+  const [rememberTheme, setRememberThemeState] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return window.localStorage.getItem("sayam_remember_theme") !== "false";
+    } catch {
+      return true;
+    }
+  });
+
+  const [theme, setThemeState] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    try {
+      const rememberPref = window.localStorage.getItem("sayam_remember_theme");
+      if (rememberPref !== "false") {
+        const localSaved =
+          window.localStorage.getItem("sayam_theme") ||
+          window.localStorage.getItem("theme");
+        if (localSaved === "dark" || localSaved === "light") {
+          return localSaved;
+        }
+      }
+      const sessionSaved = window.sessionStorage.getItem("sayam_theme_session");
+      if (sessionSaved === "dark" || sessionSaved === "light") {
+        return sessionSaved;
+      }
+      if (
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: light)").matches
+      ) {
+        return "light";
+      }
+    } catch {
+      // Storage unavailable
     }
     return "dark";
   });
@@ -244,7 +275,8 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
   } | null>(null);
   const lastTrackedPageRef = useRef<{ page: string; ts: number } | null>(null);
 
-  const applyTheme = (t: "dark" | "light") => {
+  const applyTheme = useCallback((t: "dark" | "light") => {
+    if (typeof document === "undefined") return;
     const root = document.documentElement;
     root.setAttribute("data-theme", t);
     if (t === "light") {
@@ -263,7 +295,31 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
         t === "light" ? "#F2F1E8" : "#1D201A"
       );
     }
-  };
+  }, []);
+
+  const persistThemeChoice = useCallback(
+    (nextTheme: "dark" | "light", shouldRemember: boolean) => {
+      if (typeof window === "undefined") return;
+      try {
+        window.localStorage.setItem(
+          "sayam_remember_theme",
+          shouldRemember ? "true" : "false"
+        );
+        if (shouldRemember) {
+          window.localStorage.setItem("sayam_theme", nextTheme);
+          window.localStorage.setItem("theme", nextTheme);
+          window.sessionStorage.removeItem("sayam_theme_session");
+        } else {
+          window.sessionStorage.setItem("sayam_theme_session", nextTheme);
+          window.localStorage.removeItem("sayam_theme");
+          window.localStorage.removeItem("theme");
+        }
+      } catch {
+        // Storage unavailable
+      }
+    },
+    []
+  );
 
   // Load Public Portfolio Data
   useEffect(() => {
@@ -317,16 +373,12 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
       if (isMounted) setIsLoading(false);
     });
 
-    const savedTheme = (localStorage.getItem("sayam_theme") ||
-      localStorage.getItem("theme")) as "dark" | "light" | null;
-    const resolvedTheme = savedTheme === "light" ? "light" : "dark";
-    setTheme(resolvedTheme);
-    applyTheme(resolvedTheme);
+    applyTheme(theme);
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [applyTheme]);
 
   // Synchronize Firebase Auth state with server admin session check
   useEffect(() => {
@@ -426,13 +478,61 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("sayam_theme", nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    applyTheme(nextTheme);
-  };
+  const commitTheme = useCallback(
+    (nextTheme: "dark" | "light") => {
+      setThemeState(nextTheme);
+      persistThemeChoice(nextTheme, rememberTheme);
+      applyTheme(nextTheme);
+    },
+    [applyTheme, persistThemeChoice, rememberTheme]
+  );
+
+  const setTheme = useCallback(
+    (nextTheme: "dark" | "light") => {
+      if (nextTheme === theme) return;
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const docWithVT =
+        typeof document !== "undefined"
+          ? (document as Document & {
+              startViewTransition?: (cb: () => void) => void;
+            })
+          : null;
+
+      if (
+        !prefersReducedMotion &&
+        docWithVT &&
+        typeof docWithVT.startViewTransition === "function"
+      ) {
+        try {
+          docWithVT.startViewTransition(() => {
+            commitTheme(nextTheme);
+          });
+          return;
+        } catch {
+          // Fallback to direct CSS transition commit
+        }
+      }
+
+      commitTheme(nextTheme);
+    },
+    [commitTheme, theme]
+  );
+
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [setTheme, theme]);
+
+  const setRememberTheme = useCallback(
+    (remember: boolean) => {
+      setRememberThemeState(remember);
+      persistThemeChoice(theme, remember);
+    },
+    [persistThemeChoice, theme]
+  );
 
   // Privacy & consent-respecting analytics tracking
   const trackVisit = useCallback((page: string) => {
@@ -929,7 +1029,10 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
         updateAdminCertificate,
         deleteAdminCertificate,
         theme,
+        setTheme,
         toggleTheme,
+        rememberTheme,
+        setRememberTheme,
         trackVisit,
       }}
     >

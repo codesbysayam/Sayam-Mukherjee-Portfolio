@@ -61,7 +61,7 @@ const CLUSTER_RADIUS = 27;
 
 // Subtle category-specific secondary accents harmonizing with charcoal & acid lime
 const CATEGORY_ACCENTS: Record<string, string> = {
-  languages: "#c7e34a",
+  languages: "#C7F04A",
   frontend: "#72d6c9",
   "backend-data": "#e2b86b",
   "ml-cv": "#a4cb65",
@@ -413,7 +413,7 @@ export function SkillConstellation({
     for (const grp of ENGINEERING_STACK_CATEGORIES) {
       const cfg = SECTOR_CONFIG[grp.id];
       if (!cfg) continue;
-      const accent = CATEGORY_ACCENTS[grp.id] || "#c7e34a";
+      const accent = CATEGORY_ACCENTS[grp.id] || "#C7F04A";
 
       dNodes.push({
         group: grp,
@@ -466,7 +466,7 @@ export function SkillConstellation({
     );
     if (!targetGrp) return null;
 
-    const accent = CATEGORY_ACCENTS[targetGrp.id] || "#c7e34a";
+    const accent = CATEGORY_ACCENTS[targetGrp.id] || "#C7F04A";
     const hub = { x: 220, y: 380 };
     const clusterNode: PositionedDiscipline = {
       group: targetGrp,
@@ -516,7 +516,7 @@ export function SkillConstellation({
           return {
             item: match,
             group: grp,
-            accentColor: CATEGORY_ACCENTS[grp.id] || "#c7e34a",
+            accentColor: CATEGORY_ACCENTS[grp.id] || "#C7F04A",
             ...resolveSkillDetails(match, grp),
           };
         }
@@ -529,7 +529,7 @@ export function SkillConstellation({
     return {
       item: fallbackItem,
       group: fallbackGroup,
-      accentColor: CATEGORY_ACCENTS[fallbackGroup.id] || "#c7e34a",
+      accentColor: CATEGORY_ACCENTS[fallbackGroup.id] || "#C7F04A",
       ...resolveSkillDetails(fallbackItem, fallbackGroup),
     };
   }, [selectedTech]);
@@ -862,7 +862,7 @@ export function SkillConstellation({
 
           {ENGINEERING_STACK_CATEGORIES.map((grp) => {
             const isSelected = activeDisciplineFilter === grp.id;
-            const accent = CATEGORY_ACCENTS[grp.id] || "#c7e34a";
+            const accent = CATEGORY_ACCENTS[grp.id] || "#C7F04A";
             return (
               <button
                 key={grp.id}
@@ -918,7 +918,7 @@ export function SkillConstellation({
           >
             {ENGINEERING_STACK_CATEGORIES.map((grp) => {
               const isSelected = activeMobileGroup.id === grp.id;
-              const accent = CATEGORY_ACCENTS[grp.id] || "#c7e34a";
+              const accent = CATEGORY_ACCENTS[grp.id] || "#C7F04A";
               return (
                 <button
                   key={grp.id}

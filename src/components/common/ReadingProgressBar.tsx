@@ -202,7 +202,7 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
     >
       <div
         ref={progressBarRef}
-        className="h-full w-full bg-[#C7E34A] origin-left"
+        className="h-full w-full bg-[var(--accent-fill)] origin-left"
         style={{ transform: "scaleX(0)", willChange: "transform" }}
       />
       {showPercentage && (

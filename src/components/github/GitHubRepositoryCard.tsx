@@ -14,7 +14,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   "C++": "#b94a48",
   C: "#585B52",
   HTML: "#d65d3b",
-  CSS: "#69734A",
+  CSS: "#53651F",
   Shell: "#A9C52F",
   Rust: "#c47d58",
   Go: "#2b8a9c",
@@ -36,7 +36,7 @@ export const GitHubRepositoryCard = memo(function GitHubRepositoryCard({
     repo.pushed_at ?? repo.pushedAt ?? repo.updated_at ?? repo.updatedAt
   );
   const langColor = repo.language
-    ? LANGUAGE_COLORS[repo.language] || "#69734A"
+    ? LANGUAGE_COLORS[repo.language] || "#53651F"
     : null;
 
   return (
@@ -159,7 +159,7 @@ export const GitHubRepositoryCard = memo(function GitHubRepositoryCard({
             <div className="flex items-center gap-1.5">
               <span
                 className="w-2.5 h-2.5 rounded-[2px] shrink-0"
-                style={{ backgroundColor: langColor || "#69734A" }}
+                style={{ backgroundColor: langColor || "#53651F" }}
               />
               <span className="text-[var(--text-secondary)] truncate max-w-[80px] sm:max-w-none">
                 {repo.language}

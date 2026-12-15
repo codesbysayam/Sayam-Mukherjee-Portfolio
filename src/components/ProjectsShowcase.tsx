@@ -288,7 +288,7 @@ function ProjectsShowcaseComponent({
         render: () => (
           <article className="card bg-[var(--surface-2)] border-[var(--border-strong)] shadow-xl overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 bg-[#151713] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-[#1D201A] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col justify-between">
                 <ProjectMedia
                   project={project}
                   media={media}

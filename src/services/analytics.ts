@@ -1,19 +1,14 @@
 /**
  * Privacy-Preserving Analytics Service
- * Wraps @vercel/analytics/react tracking, respecting user consent choices.
+ * Wraps @vercel/analytics tracking behind strict explicit opt-in consent.
  */
 
 import { track } from "@vercel/analytics";
-import { getConsentPreferences } from "./consent";
+import { isAnalyticsAllowed } from "./consent";
 
 export function trackEvent(eventName: string, properties?: Record<string, any>) {
   if (typeof window === "undefined") return;
-
-  const consent = getConsentPreferences();
-  // Only track if consent is not explicitly rejected (null means default banner, 'all' or custom with anonymousAnalytics=true)
-  if (consent && !consent.anonymousAnalytics) {
-    return;
-  }
+  if (!isAnalyticsAllowed()) return;
 
   try {
     track(eventName, properties);
@@ -28,5 +23,5 @@ export const AnalyticsEvents = {
   VIEW_PROJECT: "view_project",
   GITHUB_SNAPSHOT_RETRY: "github_snapshot_retry",
   OPEN_RESUME: "open_resume",
-  SUBMIT_CONTACT: "submit_contact_inquiry"
+  SUBMIT_CONTACT: "submit_contact_inquiry",
 } as const;

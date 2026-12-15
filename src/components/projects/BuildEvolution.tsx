@@ -130,7 +130,7 @@ function BuildEvolutionComponent({ onSelectProject }: BuildEvolutionProps) {
               <div
                 className={`w-10 h-10 rounded-[8px] flex items-center justify-center font-mono text-xs font-bold shrink-0 border transition-colors tabular-nums ${
                   isLast
-                    ? "bg-[#C7E34A] text-[#20231D] border-[#A9C52F]"
+                    ? "bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-hover)]"
                     : "bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] group-hover:border-[var(--border-strong)]"
                 }`}
               >

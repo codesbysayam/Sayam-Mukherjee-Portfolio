@@ -401,8 +401,8 @@ function AboutSectionComponent({ onNavigateTab }: AboutSectionProps) {
               <div className="lg:col-span-4 space-y-5">
                 <MaskMediaReveal immediate delay={0.1} className="aspect-[4/5] w-full rounded-[10px] overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)]">
                   {portraitFailed ? (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-[#151713] p-6 text-center text-[#F4F4ED]">
-                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7E34A]">
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-[#1D201A] p-6 text-center text-[#F2F1E8]">
+                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7F04A]">
                         SM · Hooghly / Bhubaneswar
                       </span>
                       <span className="mt-2 font-display text-xl font-bold tracking-tight">

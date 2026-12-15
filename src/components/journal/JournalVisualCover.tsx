@@ -49,8 +49,8 @@ export function JournalVisualCover({
       : "aspect-[16/9]";
 
   const innerFrame = failed || !imgSrc ? (
-    <div className="w-full h-full flex flex-col justify-between p-5 bg-[#171B16] text-[#F2F1E9]">
-      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#C7E34A]">
+    <div className="w-full h-full flex flex-col justify-between p-5 bg-[#1D201A] text-[#F2F1E8]">
+      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#C7F04A]">
         <span>{issueNumber}</span>
         <span>{category}</span>
       </div>
@@ -58,7 +58,7 @@ export function JournalVisualCover({
         <div className="font-display text-base sm:text-lg font-extrabold leading-snug">
           {title}
         </div>
-        <div className="font-mono text-[11px] text-[#B5B8AA]">
+        <div className="font-mono text-[11px] text-[#C3C5B8]">
           {caption || media.caption}
         </div>
       </div>
@@ -77,7 +77,7 @@ export function JournalVisualCover({
   return (
     <figure className="space-y-2 w-full">
       <div
-        className={`relative w-full ${aspectClass} overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[#151713]`}
+        className={`relative w-full ${aspectClass} overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[#1D201A]`}
       >
         {variant === "hero" ? (
           <ScrollScaleImage className="w-full h-full">
@@ -93,9 +93,9 @@ export function JournalVisualCover({
           innerFrame
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#151713]/80 via-[#151713]/20 to-transparent" />
-        <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.12em] text-[#F4F4ED]">
-          <span className="text-[#C7E34A] font-bold">{issueNumber}</span>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1D201A]/80 via-[#1D201A]/20 to-transparent" />
+        <div className="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.12em] text-[#F2F1E8]">
+          <span className="text-[#C7F04A] font-bold">{issueNumber}</span>
           <span className="truncate opacity-85">{category}</span>
         </div>
       </div>

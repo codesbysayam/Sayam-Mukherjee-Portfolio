@@ -16,7 +16,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   "C++": "#b94a48",
   C: "#585B52",
   HTML: "#d65d3b",
-  CSS: "#69734A",
+  CSS: "#53651F",
   Shell: "#A9C52F",
   Rust: "#c47d58",
   Go: "#2b8a9c",
@@ -45,7 +45,7 @@ export const GitHubLanguageBreakdown = memo(function GitHubLanguageBreakdown({
         name,
         count,
         percentage: Number(((count / totalReposWithLang) * 100).toFixed(1)),
-        color: LANGUAGE_COLORS[name] || "#69734A",
+        color: LANGUAGE_COLORS[name] || "#53651F",
       }))
       .filter((item) => item.percentage > 0)
       .sort((a, b) => b.count - a.count);
@@ -58,7 +58,7 @@ export const GitHubLanguageBreakdown = memo(function GitHubLanguageBreakdown({
         name,
         bytes,
         percentage: Number(((bytes / totalBytes) * 100).toFixed(1)),
-        color: LANGUAGE_COLORS[name] || "#69734A",
+        color: LANGUAGE_COLORS[name] || "#53651F",
       }))
       .filter((item) => item.percentage > 0)
       .sort((a, b) => b.bytes - a.bytes);

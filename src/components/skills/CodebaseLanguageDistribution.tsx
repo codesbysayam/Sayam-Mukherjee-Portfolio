@@ -121,7 +121,7 @@ function LanguageRoleCard({ lang, username }: LanguageCardProps) {
     icon: FileCode2,
   };
   const Icon = meta.icon;
-  const fill = LANGUAGE_PALETTE[lang.name] || lang.color || "#69734A";
+  const fill = LANGUAGE_PALETTE[lang.name] || lang.color || "#53651F";
 
   const hasOverflowRepos = lang.repos.length > 4;
   const visibleRepos = expanded || !hasOverflowRepos ? lang.repos : lang.repos.slice(0, 4);
@@ -302,7 +302,7 @@ export function CodebaseLanguageDistribution() {
             aria-label={`Language composition bar led by ${languages[0]?.name || "TypeScript"} at ${languages[0] ? formatPercentage(languages[0].percentage) : "0%"}`}
           >
             {languages.map((item) => {
-              const fill = LANGUAGE_PALETTE[item.name] || item.color || "#69734A";
+              const fill = LANGUAGE_PALETTE[item.name] || item.color || "#53651F";
               return (
                 <div
                   key={item.name}
@@ -319,7 +319,7 @@ export function CodebaseLanguageDistribution() {
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-mono tabular-nums">
             {languages.map((item) => {
-              const fill = LANGUAGE_PALETTE[item.name] || item.color || "#69734A";
+              const fill = LANGUAGE_PALETTE[item.name] || item.color || "#53651F";
               return (
                 <div key={item.name} className="flex items-center gap-1.5">
                   <span

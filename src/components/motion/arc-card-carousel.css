@@ -59,14 +59,14 @@
   border-color: var(--accent);
   box-shadow:
     0 28px 65px -24px rgba(15, 18, 12, 0.55),
-    0 0 0 1px rgba(199, 227, 74, 0.35);
+    0 0 0 1px rgba(199, 240, 74, 0.35);
 }
 
 .arc-card-media {
   position: relative;
   aspect-ratio: 16 / 10;
   width: 100%;
-  background: #151713;
+  background: #1D201A;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }

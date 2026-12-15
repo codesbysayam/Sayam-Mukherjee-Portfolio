@@ -25,7 +25,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Java: "#b07219",
   "C++": "#be185d",
   C: "#555555",
-  Go: "#0284c7",
+  Go: "#2b8a9c",
   Rust: "#b45309",
   Shell: "#4d7c0f",
 };
@@ -60,7 +60,7 @@ function LiveBuildFeedComponent() {
 
   const getLanguageColor = (lang: string | null) => {
     if (!lang) return "#777A70";
-    return LANGUAGE_COLORS[lang] || "#69734A";
+    return LANGUAGE_COLORS[lang] || "#53651F";
   };
 
   const filteredRepos = useMemo(() => {

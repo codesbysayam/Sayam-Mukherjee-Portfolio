@@ -132,7 +132,7 @@ function ProjectCaseStudyModalComponent({
   if (!project) return null;
 
   const language = repo?.language || project.techStack[0];
-  const langColor = LANGUAGE_COLORS[language] || "#69734A";
+  const langColor = LANGUAGE_COLORS[language] || "#53651F";
   const starsCount = repo ? repo.stargazers_count : 0;
   const forksCount = repo ? repo.forks_count : 0;
   const branchName = repo?.default_branch || project.defaultBranch || "main";
@@ -158,7 +158,7 @@ function ProjectCaseStudyModalComponent({
         exit={{ opacity: 0 }}
         transition={{ duration: reduced ? 0 : MOTION_DURATION.normal }}
         onClick={onClose}
-        className="fixed inset-0 bg-[#151713]/80 backdrop-blur-sm cursor-pointer"
+        className="fixed inset-0 bg-[#1D201A]/80 backdrop-blur-sm cursor-pointer"
       />
 
       {/* Modal Container */}
@@ -326,7 +326,7 @@ function ProjectCaseStudyModalComponent({
                 }}
               >
                 {!imgError && !media.isMissing && media.src ? (
-                  <div className="relative group/preview aspect-[16/10] w-full overflow-hidden bg-[#151713]">
+                  <div className="relative group/preview aspect-[16/10] w-full overflow-hidden bg-[#1D201A]">
                     <img
                       src={media.src}
                       alt={media.alt}
@@ -338,17 +338,17 @@ function ProjectCaseStudyModalComponent({
                     <button
                       type="button"
                       onClick={() => setIsLightboxOpen(true)}
-                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-[6px] bg-[#151713]/88 hover:bg-[#20231D] text-[#F4F4ED] border border-[#565A4E] text-[11px] font-mono backdrop-blur-sm transition-all active:scale-95 cursor-pointer"
+                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-[6px] bg-[#1D201A]/88 hover:bg-[#242820] text-[#F2F1E8] border border-[#4A523D] text-[11px] font-mono backdrop-blur-sm transition-all active:scale-95 cursor-pointer"
                       aria-label={`Expand preview image for ${project.title}`}
                     >
-                      <Maximize2 className="w-3.5 h-3.5 text-[#C7E34A]" aria-hidden="true" />
+                      <Maximize2 className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
                       <span>Expand View</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="w-full aspect-[16/10] flex flex-col items-center justify-center gap-1 p-6 bg-[#151713]">
-                    <span className="font-mono text-xs font-semibold text-[#F4F4ED]">{project.title}</span>
-                    <span className="font-mono text-[11px] text-[#8C8F82] uppercase tracking-wider">Preview Unavailable</span>
+                  <div className="w-full aspect-[16/10] flex flex-col items-center justify-center gap-1 p-6 bg-[#1D201A]">
+                    <span className="font-mono text-xs font-semibold text-[#F2F1E8]">{project.title}</span>
+                    <span className="font-mono text-[11px] text-[#A6A99A] uppercase tracking-wider">Preview Unavailable</span>
                   </div>
                 )}
               </motion.div>
@@ -625,20 +625,20 @@ function ProjectCaseStudyModalComponent({
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.18 }}
             onClick={() => setIsLightboxOpen(false)}
-            className="fixed inset-0 z-[70] bg-[#151713]/94 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[70] bg-[#1D201A]/94 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title} full-resolution preview`}
           >
-            <div className="w-full max-w-6xl flex items-center justify-between gap-4 pb-3 text-[#F4F4ED]">
-              <p className="text-xs font-mono truncate text-[#B5B8AA]">{media.caption}</p>
+            <div className="w-full max-w-6xl flex items-center justify-between gap-4 pb-3 text-[#F2F1E8]">
+              <p className="text-xs font-mono truncate text-[#C3C5B8]">{media.caption}</p>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsLightboxOpen(false);
                 }}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[6px] bg-[#20231D] hover:bg-[#C7E34A] hover:text-[#20231D] border border-[#565A4E] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[6px] bg-[#242820] hover:bg-[#C7F04A] hover:text-[#1D201A] border border-[#4A523D] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="Close full-resolution preview"
               >
                 <X className="w-4 h-4" />
@@ -646,7 +646,7 @@ function ProjectCaseStudyModalComponent({
             </div>
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[82dvh] rounded-[10px] overflow-hidden border border-[#565A4E] bg-[#151713] shadow-2xl flex items-center justify-center"
+              className="w-full max-w-6xl max-h-[82dvh] rounded-[10px] overflow-hidden border border-[#4A523D] bg-[#1D201A] shadow-2xl flex items-center justify-center"
             >
               <img
                 src={media.src}

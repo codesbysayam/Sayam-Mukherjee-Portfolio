@@ -125,11 +125,11 @@ export const GitHubContributionGraph = memo(function GitHubContributionGraph({
 
   const colorScale = useMemo(() => {
     const fillColors = isDark
-      ? ["#262922", "#3B4229", "#5C683B", "#879E36", "#C7E34A"]
-      : ["#EAEAE1", "#D2D7BD", "#9BA86F", "#69734A", "#A9C52F"];
+      ? ["#262922", "#3B4229", "#5C683B", "#879E36", "#C7F04A"]
+      : ["#EAEAE1", "#D2D7BD", "#9BA86F", "#53651F", "#A3C32F"];
     const strokeColors = isDark
-      ? ["#41443A", "#4F5936", "#69734A", "#A9C52F", "#D9EE74"]
-      : ["#D6D7CC", "#B5BC98", "#7F8E52", "#4E5834", "#8FA924"];
+      ? ["#3A4031", "#4F5936", "#53651F", "#A3C32F", "#D4F56A"]
+      : ["#D6D9C9", "#B5BC98", "#7F8E52", "#4E5834", "#8FA924"];
 
     const domain = [1, 3, 6, 9];
     return {
@@ -165,9 +165,9 @@ export const GitHubContributionGraph = memo(function GitHubContributionGraph({
     const svg = d3.select(svgEl);
     svg.selectAll("*").remove();
 
-    const textMuted = isDark ? "#8A8E80" : "#6D7260";
-    const textFaint = isDark ? "#6D7260" : "#8A8E80";
-    const highlightStroke = isDark ? "#F4F4ED" : "#151713";
+    const textMuted = isDark ? "#A6A99A" : "#59614E";
+    const textFaint = isDark ? "#969B8B" : "#5F6654";
+    const highlightStroke = isDark ? "#F2F1E8" : "#1D201A";
 
     // Month labels group
     const monthsGroup = svg

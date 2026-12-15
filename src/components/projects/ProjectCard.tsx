@@ -40,7 +40,7 @@ function ProjectCardComponent({
   selectedTech = "ALL"
 }: ProjectCardProps) {
   const language = repo?.language || project.techStack[0];
-  const langColor = LANGUAGE_COLORS[language] || "#69734A";
+  const langColor = LANGUAGE_COLORS[language] || "#53651F";
   const starsCount = repo ? repo.stargazers_count : 0;
   const forksCount = repo ? repo.forks_count : 0;
   const branchName = repo?.default_branch || project.defaultBranch || "main";

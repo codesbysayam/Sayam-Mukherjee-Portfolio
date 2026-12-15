@@ -226,3 +226,101 @@
   }
 }
 
+/* ==========================================================================
+   PURPOSEFUL MOTION FRAMES, ANIMATED DIVIDERS & AMBIENT EDGES
+   ========================================================================== */
+
+.motion-frame {
+  position: relative;
+  transition:
+    transform 240ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.motion-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-frame:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--shadow);
+  }
+
+  .motion-frame:hover::after {
+    opacity: 0.35;
+  }
+}
+
+.animated-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.animated-divider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  transform: translateX(-100%);
+  animation: divider-glint 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes divider-glint {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(300%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(300%);
+    opacity: 0;
+  }
+}
+
+.ambient-edge {
+  position: relative;
+}
+
+.ambient-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-fill), transparent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-frame,
+  .motion-frame::after {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .animated-divider::after {
+    animation: none !important;
+    display: none;
+  }
+}

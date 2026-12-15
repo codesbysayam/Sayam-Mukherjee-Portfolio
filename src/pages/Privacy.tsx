@@ -115,43 +115,73 @@ export const Privacy: React.FC<PrivacyPageProps> = ({
       {/* 05 Analytics & Usage Metrics */}
       <LegalSection id="analytics" number="05" title="Analytics & Usage Metrics">
         <p>
-          This site may utilize lightweight, privacy-respecting analytics (such as Vercel Web
-          Analytics) to understand aggregate page visits, top referring domains, and general
-          geographic regions.
+          Optional aggregate usage telemetry (such as page route visits) is strictly opt-in and
+          disabled by default until you explicitly enable it in Appearance &amp; Privacy settings.
         </p>
         <p>
-          These measurements do not use advertising identifiers, do not build personal tracking profiles,
-          and do not follow visitors across third-party websites. If enabled, analytics telemetry is
-          conditioned upon your cookie and privacy consent preferences.
+          These measurements do not use advertising identifiers, do not build personal tracking
+          profiles, and do not follow visitors across third-party websites. If you reject optional
+          analytics or reset consent preferences, client-side analytics remain inactive.
         </p>
       </LegalSection>
 
       {/* 06 Cookies & Local Storage */}
-      <LegalSection id="cookies-local-storage" number="06" title="Cookies & Local Storage">
+      <LegalSection id="cookies-local-storage" number="06" title="Cookies & Browser Storage">
         <p>
-          This portfolio emphasizes transparent, minimal client-side storage:
+          This portfolio uses minimal client-side browser storage strictly to support site
+          functionality and remember your explicit choices:
         </p>
         <ul className="list-disc pl-6 space-y-2 text-[var(--text-secondary)]">
           <li>
-            <strong>Theme Preference (localStorage):</strong> We use your browser&apos;s standard{" "}
+            <strong>Essential Theme &amp; Session Storage:</strong> When &ldquo;Remember my
+            theme&rdquo; is enabled, your Dark or Light mode choice is saved in{" "}
             <code className="px-1.5 py-0.5 rounded-[4px] bg-[var(--surface)] border border-[var(--border)] text-xs font-mono text-[var(--text)]">
               localStorage
-            </code>{" "}
-            to remember your Dark or Light display mode preference across visits.
+            </code>
+            . When disabled, it is kept only for your current tab via{" "}
+            <code className="px-1.5 py-0.5 rounded-[4px] bg-[var(--surface)] border border-[var(--border)] text-xs font-mono text-[var(--text)]">
+              sessionStorage
+            </code>
+            .
           </li>
           <li>
-            <strong>Consent Preferences (localStorage):</strong> Browser local storage remembers your
-            cookie consent choices so you are not repeatedly prompted on every page load.
+            <strong>Consent &amp; Session Preferences:</strong> Browser storage preserves your
+            saved Appearance &amp; Privacy choices and prevents repeating the compact welcome
+            prompt within the same browser session.
           </li>
           <li>
             <strong>Static GitHub Snapshots:</strong> Repository metrics and commit counts are
-            periodically retrieved via background GitHub Actions and bundled in static JSON snapshots,
-            eliminating browser-side tracking or excessive external API requests.
+            periodically retrieved via background workflows and bundled in static JSON snapshots,
+            minimizing external client requests.
           </li>
         </ul>
+        <div className="pt-3 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("sayam_open_privacy_settings"));
+              }
+            }}
+            className="min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[var(--accent-strong)] transition-colors cursor-pointer"
+          >
+            Manage Appearance &amp; Privacy
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("sayam_reset_consent"));
+              }
+            }}
+            className="min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] font-mono text-xs font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            Reset Consent Choices
+          </button>
+        </div>
         <p>
-          You can clear your browser&apos;s local storage and cookies at any time via your browser
-          settings without impairing core document reading or portfolio viewing.
+          You can clear your browser&apos;s storage at any time via your browser settings or the
+          controls above without impairing core reading or portfolio navigation.
         </p>
       </LegalSection>
 

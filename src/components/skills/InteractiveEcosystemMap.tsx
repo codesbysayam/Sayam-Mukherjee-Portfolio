@@ -272,7 +272,7 @@ export function InteractiveEcosystemMap({
               y1="4"
               x2="1000"
               y2="4"
-              stroke={isFiltered ? "#C7E34A" : "var(--accent)"}
+              stroke={isFiltered ? "#C7F04A" : "var(--accent)"}
               strokeWidth={isFiltered ? "2" : "1.5"}
               initial={reduced ? false : { pathLength: 0, opacity: 0.4 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
@@ -299,7 +299,7 @@ export function InteractiveEcosystemMap({
                   onClick={() => handleSelectTech(tech)}
                   className={`w-full text-left p-3 rounded-[8px] border text-xs font-mono transition-all flex items-center justify-between group cursor-pointer active:scale-[0.98] ${
                     isSelected
-                      ? "bg-[#C7E34A] border-[#A9C52F] text-[#20231D]"
+                      ? "bg-[var(--accent-fill)] border-[var(--accent-hover)] text-[var(--accent-contrast)]"
                       : isDimmed
                       ? "bg-[var(--surface)] border-[var(--border)] text-[var(--text-faint)] opacity-40 hover:opacity-100"
                       : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
@@ -308,7 +308,7 @@ export function InteractiveEcosystemMap({
                   <span className="font-semibold">{tech}</span>
                   <ArrowRight
                     className={`w-3.5 h-3.5 transition-transform ${
-                      isSelected ? "text-[#20231D] translate-x-0.5" : "text-[var(--text-faint)] group-hover:text-[var(--text)]"
+                      isSelected ? "text-[var(--accent-contrast)] translate-x-0.5" : "text-[var(--text-faint)] group-hover:text-[var(--text)]"
                     }`}
                   />
                 </button>
@@ -354,21 +354,21 @@ export function InteractiveEcosystemMap({
                   onClick={() => handleSelectProject(project.id)}
                   className={`w-full text-left p-3 rounded-[8px] border text-xs transition-all space-y-1 group cursor-pointer active:scale-[0.98] ${
                     isSelected
-                      ? "bg-[#C7E34A] border-[#A9C52F] text-[#20231D]"
+                      ? "bg-[var(--accent-fill)] border-[var(--accent-hover)] text-[var(--accent-contrast)]"
                       : isDimmed
                       ? "bg-[var(--surface)] border-[var(--border)] text-[var(--text-faint)] opacity-40 hover:opacity-100"
                       : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`font-bold font-display ${isSelected ? "text-[#20231D]" : "text-[var(--text)] group-hover:text-[var(--accent)]"} transition-colors`}>
+                    <span className={`font-bold font-display ${isSelected ? "text-[var(--accent-contrast)]" : "text-[var(--text)] group-hover:text-[var(--accent)]"} transition-colors`}>
                       {project.title}
                     </span>
-                    <span className={`text-[10px] font-mono uppercase ${isSelected ? "text-[#20231D]/80" : "text-[var(--text-faint)]"}`}>
+                    <span className={`text-[10px] font-mono uppercase ${isSelected ? "text-[var(--accent-contrast)]/80" : "text-[var(--text-faint)]"}`}>
                       {project.statusType}
                     </span>
                   </div>
-                  <p className={`text-[11px] line-clamp-1 font-sans ${isSelected ? "text-[#20231D]/80" : "text-[var(--text-muted)]"}`}>
+                  <p className={`text-[11px] line-clamp-1 font-sans ${isSelected ? "text-[var(--accent-contrast)]/80" : "text-[var(--text-muted)]"}`}>
                     {project.subtitle}
                   </p>
                 </button>
@@ -435,7 +435,7 @@ export function InteractiveEcosystemMap({
             onClick={() => setMobileTab("tech")}
             className={`flex-1 min-h-[44px] py-2 rounded-[6px] font-semibold transition-all cursor-pointer active:scale-[0.98] ${
               mobileTab === "tech"
-                ? "bg-[#C7E34A] text-[#20231D]"
+                ? "bg-[var(--accent-fill)] text-[var(--accent-contrast)]"
                 : "text-[var(--text-muted)] hover:text-[var(--text)]"
             }`}
           >
@@ -446,7 +446,7 @@ export function InteractiveEcosystemMap({
             onClick={() => setMobileTab("project")}
             className={`flex-1 min-h-[44px] py-2 rounded-[6px] font-semibold transition-all cursor-pointer active:scale-[0.98] ${
               mobileTab === "project"
-                ? "bg-[#C7E34A] text-[#20231D]"
+                ? "bg-[var(--accent-fill)] text-[var(--accent-contrast)]"
                 : "text-[var(--text-muted)] hover:text-[var(--text)]"
             }`}
           >
@@ -474,7 +474,7 @@ export function InteractiveEcosystemMap({
                       onClick={() => handleSelectTech(tech)}
                       className={`min-h-[40px] px-3 py-1.5 rounded-[6px] text-xs font-mono transition-all cursor-pointer border active:scale-[0.96] ${
                         isSelected
-                          ? "bg-[#C7E34A] text-[#20231D] border-[#A9C52F] font-semibold"
+                          ? "bg-[var(--accent-fill)] text-[var(--accent-contrast)] border-[var(--accent-hover)] font-semibold"
                           : "bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]"
                       }`}
                     >
