@@ -29,7 +29,7 @@ export function ResumeGlyph(props: ResumeGlyphProps) {
         strokeWidth="1.75"
         strokeLinecap="round"
       />
-      <circle cx="17.5" cy="17.5" r="3.5" fill="#38BDF8" stroke="#0B1118" strokeWidth="1.25" />
+      <circle cx="17.5" cy="17.5" r="3.5" fill="#C7F04A" stroke="#1D201A" strokeWidth="1.25" />
     </svg>
   );
 }
