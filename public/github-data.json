@@ -334,8 +334,8 @@
       "createdAt": "2026-09-13T09:39:25Z",
       "updated_at": "2026-11-23T17:52:18Z",
       "updatedAt": "2026-11-23T17:52:18Z",
-      "pushed_at": "2026-12-16T19:36:45Z",
-      "pushedAt": "2026-12-16T19:36:45Z",
+      "pushed_at": "2026-12-17T05:53:15Z",
+      "pushedAt": "2026-12-17T05:53:15Z",
       "topics": [
         "artificial-intelligence",
         "computer-science",
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-16T21:37:37Z",
-      "pushedAt": "2026-12-16T21:37:37Z",
+      "pushed_at": "2026-12-17T02:09:44Z",
+      "pushedAt": "2026-12-17T02:09:44Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,76 @@
     }
   ],
   "events": [
+    {
+      "id": "30400638132",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-16T19:35:44Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55061137853,
+        "ref": "refs/heads/main",
+        "head": "f42aaec0ba42dc5e70db763a07e1dad7ae42e2c6",
+        "before": "e452c70da0d978198e06c9503134a9e755b7ef04"
+      }
+    },
+    {
+      "id": "30400593619",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-16T19:35:23Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55061090035,
+        "ref": "refs/heads/main",
+        "head": "58ff2a202c09d52f944cc4c87bbb4c129fe2bc22",
+        "before": "86b26da42f642bc0f4c690a7db5c6cb8d4b7d6af"
+      }
+    },
+    {
+      "id": "30400067145",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-16T19:31:12Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55060530922,
+        "ref": "refs/heads/main",
+        "head": "d2edb989200679e0b0eb5de93c1eeb1522105aef",
+        "before": "3fd9c3bf989439c453bac132277d75fba3ca8c2b"
+      }
+    },
+    {
+      "id": "30400040499",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-16T19:31:00Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55060501284,
+        "ref": "refs/heads/main",
+        "head": "3fd9c3bf989439c453bac132277d75fba3ca8c2b",
+        "before": "836fe80c470528042c21197b9bcf7f111f6e3967"
+      }
+    },
+    {
+      "id": "30399628396",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-16T19:35:39Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55061125651,
+        "ref": "refs/heads/main",
+        "head": "1fe2139f9152419aec64651a1ee8976425d9b292",
+        "before": "f57a7c274cb2da21debd0ecfde3af524c15476fb"
+      }
+    },
     {
       "id": "30373311052",
       "type": "PushEvent",
@@ -788,79 +858,79 @@
         "head": "9e66e2b509cc2bd3b0023a573bce62656312d598",
         "before": "ef1d133acc94eb2b0f98db7f186a84cc7090a25e"
       }
-    },
-    {
-      "id": "30193249049",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-13T20:31:09Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 54538498942,
-        "ref": "refs/heads/main",
-        "head": "ef1d133acc94eb2b0f98db7f186a84cc7090a25e",
-        "before": "ad459f1595b97e5213c792add0ea80bf7bbc9f2a"
-      }
-    },
-    {
-      "id": "30193048088",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-13T20:29:32Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 54538333156,
-        "ref": "refs/heads/main",
-        "head": "65118bf4a203f2209484f9d02b50cee35b58a03a",
-        "before": "a32ff51f49f7ca1cdc9e64725936dae488d7e5a8"
-      }
-    },
-    {
-      "id": "30189982560",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-13T20:00:50Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 54535544415,
-        "ref": "refs/heads/main",
-        "head": "7651ffe4f7699187d3cfc5032a605d593ff74979",
-        "before": "208d0643b393887d5c7db142e20f35ab91ffd494"
-      }
-    },
-    {
-      "id": "30188075228",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-13T19:42:08Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 54533749707,
-        "ref": "refs/heads/main",
-        "head": "1f152990172f78eb4d190ddc3dba4b931ee4e070",
-        "before": "869946d7f921909356148878b1f59c8a2483fff1"
-      }
-    },
-    {
-      "id": "30186640876",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-13T19:28:15Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 54532400193,
-        "ref": "refs/heads/main",
-        "head": "98c244bb57564ae7fd51d49aeb4137118c7153ea",
-        "before": "48ef1e1bbd02a2042fdc72cb65c52b20d00e7b9f"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "30400638132",
+      "type": "PushEvent",
+      "createdAt": "2026-12-16T19:35:44Z",
+      "created_at": "2026-12-16T19:35:44Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30400593619",
+      "type": "PushEvent",
+      "createdAt": "2026-12-16T19:35:23Z",
+      "created_at": "2026-12-16T19:35:23Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30400067145",
+      "type": "PushEvent",
+      "createdAt": "2026-12-16T19:31:12Z",
+      "created_at": "2026-12-16T19:31:12Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30400040499",
+      "type": "PushEvent",
+      "createdAt": "2026-12-16T19:31:00Z",
+      "created_at": "2026-12-16T19:31:00Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30399628396",
+      "type": "PushEvent",
+      "createdAt": "2026-12-16T19:35:39Z",
+      "created_at": "2026-12-16T19:35:39Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
     {
       "id": "30373311052",
       "type": "PushEvent",
@@ -1210,76 +1280,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30193249049",
-      "type": "PushEvent",
-      "createdAt": "2026-12-13T20:31:09Z",
-      "created_at": "2026-12-13T20:31:09Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30193048088",
-      "type": "PushEvent",
-      "createdAt": "2026-12-13T20:29:32Z",
-      "created_at": "2026-12-13T20:29:32Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30189982560",
-      "type": "PushEvent",
-      "createdAt": "2026-12-13T20:00:50Z",
-      "created_at": "2026-12-13T20:00:50Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30188075228",
-      "type": "PushEvent",
-      "createdAt": "2026-12-13T19:42:08Z",
-      "created_at": "2026-12-13T19:42:08Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30186640876",
-      "type": "PushEvent",
-      "createdAt": "2026-12-13T19:28:15Z",
-      "created_at": "2026-12-13T19:28:15Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1366,7 +1366,7 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-16T21:37:37Z",
+  "latestPush": "2026-12-17T05:53:15Z",
   "contributionCalendar": {
     "totalContributions": 488,
     "weeks": [
@@ -3414,7 +3414,7 @@
       }
     ]
   },
-  "fetchedAt": "2026-12-17T02:09:42.927Z",
-  "syncedAt": "2026-12-17T02:09:42.927Z",
+  "fetchedAt": "2026-12-17T09:32:13.687Z",
+  "syncedAt": "2026-12-17T09:32:13.687Z",
   "status": "ok"
 }
