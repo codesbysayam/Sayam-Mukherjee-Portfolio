@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, ArrowUpRight, Search, Sun, Moon, FileText } from "lucide-react";
+import { X, ArrowUpRight, Search, Sun, Moon, FileText, SlidersHorizontal } from "lucide-react";
 import ContourBackground from "../motion/ContourBackground";
 import { NAVIGATION, SOCIAL_LINKS, CONTACT_INFO } from "../../data/siteContent";
 import { MOTION_EASE, MOTION_DURATION, usePrefersReducedMotion } from "../../motion/tokens";
@@ -270,6 +270,8 @@ export function FullScreenMenu({
 
               <button
                 type="button"
+                role="switch"
+                aria-checked={theme === "dark"}
                 onClick={toggleTheme}
                 className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-[6px] border border-[#3A4031] bg-[#171B14]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 aria-label={theme === "dark" ? "Switch to Paper light mode" : "Switch to Ink dark mode"}
@@ -495,6 +497,19 @@ export function FullScreenMenu({
                     }`}
                   >
                     YouTube Video Showcase ↗
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      if (typeof window !== "undefined") {
+                        window.dispatchEvent(new CustomEvent("sayam_open_privacy_settings"));
+                      }
+                    }}
+                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] border border-[#3A4031] text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
+                    <span>Appearance &amp; Privacy</span>
                   </button>
                 </div>
               </div>

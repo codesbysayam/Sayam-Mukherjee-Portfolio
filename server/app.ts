@@ -1,4 +1,5 @@
 import express from "express";
+import { env } from "./config/env.ts";
 import { assistantHandler } from "./routes/assistant.ts";
 import { getAllChannelsHandler } from "./routes/youtube.ts";
 import { createPortfolioRouter } from "./routes/portfolio.routes.ts";
@@ -13,20 +14,36 @@ export function createApp() {
   // Bounded JSON limit (max 4mb to accommodate optional <=2MB contact attachment metadata safely)
   app.use(express.json({ limit: "4mb" }));
 
-  // Production HTTPS and Security Headers
-  app.use((_req, res, next) => {
+  // Production HTTPS and Security Headers (preserve iframe compatibility for AI Studio preview)
+  app.use((req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("X-Frame-Options", "SAMEORIGIN");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    res.setHeader(
-      "Strict-Transport-Security",
-      "max-age=31536000; includeSubDomains"
-    );
-    res.setHeader("Content-Security-Policy", "upgrade-insecure-requests");
     res.setHeader(
       "Permissions-Policy",
       "camera=(), microphone=(), geolocation=()"
     );
+
+    const host = String(req.headers.host || "").toLowerCase();
+    const isPreviewOrLocal =
+      !env.isProduction ||
+      Boolean(process.env.DEFAULT_APP_PORT) ||
+      host.includes("localhost") ||
+      host.includes("127.0.0.1") ||
+      host.includes(".run.app");
+
+    if (isPreviewOrLocal) {
+      res.setHeader(
+        "Content-Security-Policy",
+        "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com"
+      );
+    } else {
+      res.setHeader("X-Frame-Options", "SAMEORIGIN");
+      res.setHeader(
+        "Strict-Transport-Security",
+        "max-age=31536000; includeSubDomains"
+      );
+      res.setHeader("Content-Security-Policy", "upgrade-insecure-requests");
+    }
     next();
   });
 

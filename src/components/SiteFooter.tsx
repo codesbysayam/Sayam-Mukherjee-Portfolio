@@ -1,5 +1,5 @@
 import React from "react";
-import { Sun, Moon, ArrowUpRight, ArrowUp } from "lucide-react";
+import { Sun, Moon, ArrowUpRight, ArrowUp, SlidersHorizontal } from "lucide-react";
 import { SAYAM_DATA } from "../data";
 import { SOCIAL_LINKS } from "../data/siteContent";
 import ClosingFluidCanvas from "./motion/ClosingFluidCanvas";
@@ -105,13 +105,15 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {toggleTheme && (
                   <button
                     type="button"
+                    role="switch"
+                    aria-checked={theme === "dark"}
                     onClick={toggleTheme}
                     className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-[#1D201A] text-[#F2F1E8] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
-                    title={theme === "dark" ? "Switch to Light theme" : "Switch to Midnight theme"}
+                    title={theme === "dark" ? "Switch to Light theme" : "Switch to Dark theme"}
                     aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
                   >
                     {theme === "dark" ? (
@@ -127,6 +129,20 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                     )}
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("sayam_open_privacy_settings"));
+                    }
+                  }}
+                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-transparent text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
+                  aria-label="Open appearance and privacy preferences"
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
+                  <span>Appearance &amp; Privacy</span>
+                </button>
 
                 <button
                   type="button"

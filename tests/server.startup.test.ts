@@ -69,5 +69,16 @@ describe("Server Startup, Port Resolution & Production Route Verification", () =
       expect(res.body).toHaveProperty("repositories");
       expect(Array.isArray(res.body.repositories)).toBe(true);
     });
+
+    it("does not emit X-Frame-Options: SAMEORIGIN on preview/local hosts so AI Studio iframe renders cleanly", async () => {
+      const previewRes = await request(app)
+        .get("/api/health")
+        .set("Host", "ais-dev-example.asia-southeast1.run.app");
+      expect(previewRes.status).toBe(200);
+      expect(previewRes.headers["x-frame-options"]).toBeUndefined();
+      expect(previewRes.headers["content-security-policy"]).toContain(
+        "https://aistudio.google.com"
+      );
+    });
   });
 });

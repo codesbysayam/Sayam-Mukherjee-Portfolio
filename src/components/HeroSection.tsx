@@ -11,7 +11,12 @@ import {
   PointerReactiveVisual,
   TextMaskReveal,
 } from "../motion/Reveal";
-import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../motion/tokens";
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  useFinePointer,
+  usePrefersReducedMotion,
+} from "../motion/tokens";
 import { scrollWindowToElement, useSmoothScroll } from "../motion/SmoothScrollProvider";
 import {
   ensureGsapRegistered,
@@ -33,6 +38,7 @@ function HeroSectionComponent({
   onNavigateContact,
 }: HeroSectionProps) {
   const reduced = usePrefersReducedMotion();
+  const finePointer = useFinePointer();
   const lenis = useSmoothScroll();
   const [stageMode, setStageMode] = useState<"portrait" | "orbital">("portrait");
   const [portraitFailed, setPortraitFailed] = useState(false);
@@ -133,17 +139,64 @@ function HeroSectionComponent({
 
       {/* Top Editorial Index Strip (Zero Pill Borders) */}
       <motion.div
-        initial={reduced ? false : { opacity: 0, y: 8 }}
+        initial={reduced ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: MOTION_DURATION.normal, ease: MOTION_EASE.out }}
         className="relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-4 border-b border-[var(--border)] mb-4 sm:mb-6"
       >
-        <span className="editorial-overline text-[var(--text)]">
-          SAYAM MUKHERJEE <span className="text-[var(--accent)]">/</span> 2026
-        </span>
-        <span className="editorial-overline text-[var(--accent)]">
-          COMPUTER SCIENCE · AI &amp; ML · AVAILABLE FOR OPPORTUNITIES
-        </span>
+        <motion.span
+          initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          whileHover={
+            reduced || !finePointer
+              ? undefined
+              : {
+                  y: -2,
+                  scale: 1.015,
+                  transition: { type: "spring", stiffness: 460, damping: 22, mass: 0.4 },
+                }
+          }
+          transition={{
+            opacity: { duration: MOTION_DURATION.normal, delay: 0.04, ease: MOTION_EASE.out },
+            default: { type: "spring", stiffness: 250, damping: 20, mass: 0.72, delay: 0.04 },
+          }}
+          className="group relative inline-flex items-center gap-1.5 editorial-overline text-[var(--text)] cursor-default will-change-transform"
+        >
+          <span>SAYAM MUKHERJEE</span>
+          <span className="text-[var(--accent)] transition-transform duration-200 group-hover:scale-110">
+            /
+          </span>
+          <span>2026</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
+          />
+        </motion.span>
+
+        <motion.span
+          initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          whileHover={
+            reduced || !finePointer
+              ? undefined
+              : {
+                  y: -2,
+                  scale: 1.015,
+                  transition: { type: "spring", stiffness: 460, damping: 22, mass: 0.4 },
+                }
+          }
+          transition={{
+            opacity: { duration: MOTION_DURATION.normal, delay: 0.1, ease: MOTION_EASE.out },
+            default: { type: "spring", stiffness: 250, damping: 20, mass: 0.72, delay: 0.1 },
+          }}
+          className="group relative inline-flex items-center editorial-overline text-[var(--accent)] cursor-default will-change-transform"
+        >
+          <span>COMPUTER SCIENCE · AI &amp; ML · AVAILABLE FOR OPPORTUNITIES</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
+          />
+        </motion.span>
       </motion.div>
 
       <div className="hero-landscape-grid relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-start md:items-center my-auto py-1 sm:py-2">
@@ -152,14 +205,32 @@ function HeroSectionComponent({
           ref={midParallaxRef}
           className="md:col-span-7 flex flex-col justify-start text-left min-w-0"
         >
-          <motion.p
-            initial={reduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_DURATION.normal, ease: MOTION_EASE.out }}
-            className="editorial-overline text-[var(--text-muted)] mb-3 sm:mb-4"
-          >
-            KIIT UNIVERSITY · BHUBANESWAR · HOOGHLY
-          </motion.p>
+          <div className="mb-3 sm:mb-4">
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={
+                reduced || !finePointer
+                  ? undefined
+                  : {
+                      y: -2,
+                      scale: 1.015,
+                      transition: { type: "spring", stiffness: 460, damping: 22, mass: 0.4 },
+                    }
+              }
+              transition={{
+                opacity: { duration: MOTION_DURATION.normal, delay: 0.14, ease: MOTION_EASE.out },
+                default: { type: "spring", stiffness: 250, damping: 20, mass: 0.72, delay: 0.14 },
+              }}
+              className="group relative inline-flex items-center editorial-overline text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 cursor-default will-change-transform"
+            >
+              <span>KIIT UNIVERSITY · BHUBANESWAR · HOOGHLY</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
+              />
+            </motion.p>
+          </div>
 
           <h1
             className="editorial-display-xl text-[var(--text)]"

@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import {
   getFirestore,
+  initializeFirestore,
   doc,
   getDocFromServer,
   Firestore,
@@ -13,10 +14,24 @@ export const auth = getAuth(app);
 export const googleAuthProvider = new GoogleAuthProvider();
 googleAuthProvider.setCustomParameters({ prompt: "select_account" });
 
-export const db: Firestore = getFirestore(
-  app,
-  firebaseConfig.firestoreDatabaseId
-);
+function createFirestoreInstance(): Firestore {
+  if (typeof window !== "undefined") {
+    try {
+      return initializeFirestore(
+        app,
+        {
+          experimentalForceLongPolling: true,
+        },
+        firebaseConfig.firestoreDatabaseId
+      );
+    } catch {
+      return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    }
+  }
+  return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+}
+
+export const db: Firestore = createFirestoreInstance();
 
 export const ADMIN_OWNER_EMAIL = "wrickbusiness@gmail.com";
 
@@ -78,6 +93,9 @@ export function handleFirestoreError(
 
 export async function testConnection(): Promise<boolean> {
   if (typeof window === "undefined") return false;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return false;
+  }
   try {
     await getDocFromServer(doc(db, "test", "connection"));
     return true;

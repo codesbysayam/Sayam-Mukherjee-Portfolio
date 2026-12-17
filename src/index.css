@@ -41,12 +41,12 @@ html[data-theme="light"] {
   --border-strong: #B8BEA7;
   --border-subtle: rgba(29, 32, 26, 0.10);
 
-  --accent: #667A2B;
-  --accent-fill: #C7F04A;
+  --accent: #53651F;
+  --accent-fill: #B6D83F;
   --accent-strong: #9DBB32;
   --accent-contrast: #1D201A;
   --accent-signal: #C7F04A;
-  --accent-2: #667A2B;
+  --accent-2: #53651F;
   --success: #0F766E;
   --warning: #92400E;
   --danger: #B91C1C;
@@ -75,6 +75,7 @@ html[data-theme="light"] {
   --shadow: 0 8px 24px rgba(11, 17, 24, 0.06);
   --shadow-elevated: 0 18px 40px rgba(11, 17, 24, 0.10);
 
+  --theme-transition: 280ms;
   --motion-instant: 100ms;
   --motion-fast: 160ms;
   --motion-ui: 220ms;
@@ -229,7 +230,9 @@ html[data-theme="dark"] {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    transition: background-color 0.25s ease, color 0.2s ease;
+    transition:
+      background-color var(--theme-transition) var(--ease-standard),
+      color var(--theme-transition) var(--ease-standard);
   }
 
   #root {
