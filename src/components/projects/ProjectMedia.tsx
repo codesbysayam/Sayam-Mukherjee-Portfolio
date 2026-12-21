@@ -60,7 +60,7 @@ export function ProjectMedia({
   ) : (
     <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-4 bg-[#171B14] text-center">
       <span className="font-mono text-xs font-semibold text-[#F2F1E8]">{project.title}</span>
-      <span className="font-mono text-[11px] text-[#8C8F82] uppercase tracking-wider">Preview Unavailable</span>
+      <span className="font-mono text-[11px] text-[#858A7A] uppercase tracking-wider">Preview Unavailable</span>
     </div>
   );
 
@@ -76,7 +76,7 @@ export function ProjectMedia({
           {mediaVisual}
           <span
             aria-hidden="true"
-            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#C7F04A] text-[#171B12] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"
+            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#C7F04A] text-[#171B14] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"
           >
             <ArrowUpRight className="w-4 h-4" />
           </span>

@@ -50,6 +50,18 @@ import {
 } from "../src/data/initialCertificates.ts";
 import { validateAchievementRecords } from "../src/types/certificates.ts";
 import { listCertificates } from "../server/repositories/certificates.repository.ts";
+import { RollingNumber, formatRollingValue } from "../src/components/motion/RollingNumber.tsx";
+import { decomposeBytesCompact } from "../src/services/githubTelemetry.ts";
+import { RepositorySignal } from "../src/components/projects/RepositorySignal.tsx";
+import { GitHubPulseSummary } from "../src/components/GitHubPulseSummary.tsx";
+import { GitHubStats as GitHubMetricsCards } from "../src/components/github/GitHubStats.tsx";
+import { LiveRepositorySignal } from "../src/components/skills/LiveRepositorySignal.tsx";
+import { EngineeringSignalStrip } from "../src/components/common/EngineeringSignalStrip.tsx";
+import { YouTubeAnalyticsCard } from "../src/components/YouTubeAnalyticsCard.tsx";
+import CodingProfiles from "../src/components/CodingProfiles.tsx";
+import ContentCreatorSection from "../src/components/ContentCreatorSection.tsx";
+import { youtubeChannelAnalytics } from "../src/data/youtubeAnalytics.ts";
+import type { GitHubStats as GitHubMetricsData } from "../src/data/githubTypes.ts";
 
 function renderWithProviders(element: React.ReactElement): string {
   return renderToString(
@@ -72,6 +84,9 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     );
     expect(html).toContain("SAYAM");
     expect(html).toContain("MUKHERJEE");
+    expect(html).toContain("LIVE VISITS");
+    expect(html).toContain("AUDIO CUE");
+    expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("Engineering with intent.");
     expect(html).toContain("Scroll to Explore");
   });
@@ -605,6 +620,119 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     expect(assistantAns).toContain(expectedGithubUrl);
     expect(assistantAns).not.toContain("no public cloud host URL");
   });
+
+  it("renders RollingNumber and enhanced telemetry metrics cards with exact SSR values and tabular-nums", () => {
+    expect(formatRollingValue(153049, { locale: "en-US" })).toBe("153,049");
+    expect(formatRollingValue(3.5, { decimals: 1, suffix: "K hours", locale: "en-US" })).toBe("3.5K hours");
+    expect(formatRollingValue(Number.NaN)).toBe("0");
+    expect(decomposeBytesCompact(5.47 * 1024 * 1024)).toEqual({
+      value: 5.47,
+      decimals: 1,
+      suffix: " MB",
+    });
+
+    const rollingHtml = renderWithProviders(
+      <RollingNumber value={153049} locale="en-US" delayMs={60} />
+    );
+    expect(rollingHtml).toContain("tabular-nums");
+    expect(rollingHtml).toContain("153,049");
+
+    const repoSignalHtml = renderWithProviders(<RepositorySignal />);
+    expect(repoSignalHtml).toContain("VERIFIED REPOSITORIES");
+    expect(repoSignalHtml).toContain(String(PROJECTS.length));
+
+    const pulseHtml = renderWithProviders(
+      <GitHubPulseSummary
+        pulse={{
+          commitsCount: 48,
+          activeReposCount: 5,
+          dailyCadence: "~6.9/day",
+          periodDays: 7,
+          periodLabel: "Last 7 Days",
+          activeRepos: [],
+          isLive: false,
+          syncedAt: 1761004800000,
+        }}
+        isLight={false}
+      />
+    );
+    expect(pulseHtml).toContain("48");
+    expect(pulseHtml).toContain("5");
+
+    const sampleStats: GitHubMetricsData = {
+      username: "codesbysayam",
+      name: "Sayam Mukherjee",
+      avatarUrl: "",
+      bio: null,
+      publicRepos: 11,
+      followers: 8,
+      following: 5,
+      publicGists: 0,
+      accountCreatedAt: "2021-06-01T00:00:00Z",
+      profileUrl: "https://github.com/codesbysayam",
+      latestPush: "2026-10-21T00:00:00Z",
+      repositories: [
+        {
+          id: 1,
+          name: "Operon",
+          full_name: "codesbysayam/Operon",
+          html_url: "https://github.com/codesbysayam/Operon",
+          description: null,
+          language: "TypeScript",
+          stargazers_count: 3,
+          forks_count: 1,
+          watchers_count: 3,
+          fork: false,
+          archived: false,
+          created_at: "2026-01-01T00:00:00Z",
+          updated_at: "2026-10-21T00:00:00Z",
+          pushed_at: "2026-10-21T00:00:00Z",
+        },
+      ],
+      languageBytes: { TypeScript: 120000 },
+      languageCounts: { TypeScript: 1 },
+      contributionCalendar: {
+        totalContributions: 312,
+        weeks: [],
+      },
+      recentActivity: [],
+      totalStars: 3,
+      totalForks: 1,
+      source: "snapshot",
+      fetchedAt: "2026-10-21T00:00:00Z",
+    };
+
+    const ghStatsHtml = renderWithProviders(
+      <GitHubMetricsCards stats={sampleStats} />
+    );
+    expect(ghStatsHtml).toContain("Public Repositories");
+    expect(ghStatsHtml).toContain("11");
+    expect(ghStatsHtml).toContain("312");
+
+    const liveRepoHtml = renderWithProviders(<LiveRepositorySignal />);
+    expect(liveRepoHtml).toContain("Public Repositories");
+    expect(liveRepoHtml).toContain(">6</span> Live");
+
+    const signalStripHtml = renderWithProviders(<EngineeringSignalStrip />);
+    expect(signalStripHtml).toContain("Weekly Cadence");
+    expect(signalStripHtml).toContain("48");
+
+    const ytAnalyticsHtml = renderWithProviders(
+      <YouTubeAnalyticsCard channel={youtubeChannelAnalytics[0]} />
+    );
+    expect(ytAnalyticsHtml).toContain("153,049");
+    expect(ytAnalyticsHtml).toContain("3.5K hours");
+    expect(ytAnalyticsHtml).toContain("1,305");
+    expect(ytAnalyticsHtml).toContain("1,967");
+    expect(ytAnalyticsHtml).toContain("1,200");
+    expect(ytAnalyticsHtml).toContain("1.5L");
+    expect(ytAnalyticsHtml).toContain("+1.1K");
+
+    const codingHtml = renderWithProviders(<CodingProfiles />);
+    expect(codingHtml).toContain("LeetCode Challenges");
+
+    const creatorHtml = renderWithProviders(<ContentCreatorSection />);
+    expect(creatorHtml).toContain("153,049");
+    expect(creatorHtml).toContain("3.5K hrs");
+  });
 });
-
-

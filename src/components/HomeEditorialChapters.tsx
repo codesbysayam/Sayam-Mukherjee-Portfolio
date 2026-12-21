@@ -141,7 +141,7 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
                   ML Engineering
                 </span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#C1C4B8] leading-relaxed max-w-[48ch]">
+              <p className="text-xs sm:text-sm text-[#C3C5B8] leading-relaxed max-w-[48ch]">
                 Full-stack TypeScript applications, human-in-the-loop agent state machines, FastAPI inference pipelines, and telemetry normalization.
               </p>
               <button
@@ -164,7 +164,7 @@ export const HomeEditorialChapters: React.FC<HomeEditorialChaptersProps> = ({
                   Technical Clarity
                 </span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#C1C4B8] leading-relaxed max-w-[48ch]">
+              <p className="text-xs sm:text-sm text-[#C3C5B8] leading-relaxed max-w-[48ch]">
                 Structured C++20 problem solving, clear engineering documentation, and long-form reflections written from first-hand builds.
               </p>
               <button

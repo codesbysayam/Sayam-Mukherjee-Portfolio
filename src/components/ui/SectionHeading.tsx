@@ -34,7 +34,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const HeadingTag = level;
   const textColor = darkSurface ? "text-[#F2F1E8]" : "text-[var(--text)]";
-  const secondaryColor = darkSurface ? "text-[#B5B8AA]" : "text-[var(--text-secondary)]";
+  const secondaryColor = darkSurface ? "text-[#A6A99A]" : "text-[var(--text-secondary)]";
   const accentColor = darkSurface ? "text-[#C7F04A]" : "text-[var(--accent)]";
   const dividerColor = darkSurface ? "!bg-[#3A4031]" : "";
 

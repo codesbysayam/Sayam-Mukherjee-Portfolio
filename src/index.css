@@ -13,7 +13,7 @@
 
 /* ==========================================================================
    EDITORIAL DESIGN SYSTEM TOKENS
-   Dark Olive (#1D201A / #171B14) + Warm Ivory (#F2F1E8) + Neon Lime (#C7F04A)
+   Dark Olive (#1D201A) + Warm Ivory (#F2F1E8) + Signal Lime (#C7F04A / #53651F)
    ========================================================================== */
 
 :root,
@@ -72,8 +72,8 @@ html[data-theme="light"] {
   --section-gap: clamp(44px, 7vw, 112px);
   --section-space: clamp(3.5rem, 6vw, 6.5rem);
 
-  --shadow: 0 8px 24px rgba(11, 17, 24, 0.06);
-  --shadow-elevated: 0 18px 40px rgba(11, 17, 24, 0.10);
+  --shadow: 0 8px 24px rgba(15, 18, 22, 0.06);
+  --shadow-elevated: 0 18px 40px rgba(15, 18, 22, 0.10);
 
   --theme-transition: 280ms;
   --motion-instant: 100ms;
@@ -115,8 +115,8 @@ html[data-theme="light"] {
   --text-primary: var(--text);
   --border-medium: var(--border);
 
-  --chart-grid: rgba(18, 35, 52, 0.10);
-  --chart-axis: #6C725F;
+  --chart-grid: rgba(29, 32, 26, 0.10);
+  --chart-axis: #505647;
   --chart-tooltip-bg: #1D201A;
   --chart-tooltip-border: #3A4031;
   --chart-tooltip-text: #F2F1E8;
@@ -179,8 +179,8 @@ html[data-theme="dark"] {
   --text-primary: var(--text);
   --border-medium: var(--border);
 
-  --chart-grid: rgba(242, 241, 232, 0.08);
-  --chart-axis: #C3C5B8;
+  --chart-grid: rgba(199, 240, 74, 0.08);
+  --chart-axis: #A6A99A;
   --chart-tooltip-bg: #171B14;
   --chart-tooltip-border: #3A4031;
   --chart-tooltip-text: #F2F1E8;
@@ -226,6 +226,7 @@ html[data-theme="dark"] {
     font-family: var(--font-sans);
     background-color: var(--bg);
     color: var(--text);
+    line-height: 1.65;
     overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -430,7 +431,7 @@ html[data-theme="dark"] {
 }
 
 .editorial-chapter-paper-soft {
-  background-color: #2A3025;
+  background-color: #E9EBDD;
   color: #1D201A;
 }
 
@@ -492,9 +493,8 @@ a.card:active,
 }
 
 .container {
-  width: min(100%, var(--container-standard, 1440px));
+  width: min(100% - var(--page-gutter, clamp(16px, 4vw, 72px)), var(--container-standard, 1440px));
   margin-inline: auto;
-  padding-inline: var(--page-gutter, clamp(16px, 4vw, 72px));
 }
 
 .container-wide {
@@ -521,10 +521,10 @@ a.card:active,
 .editorial-ink-band {
   background-color: #171B14;
   color: #F2F1E8;
-  border-color: #363930;
+  border-color: #3A4031;
 }
 
-.editorial-moss-band {
+.editorial-slate-band {
   background-color: #1D201A;
   color: #F2F1E8;
   border-color: #3A4031;
@@ -1324,24 +1324,24 @@ pre code {
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(190, 205, 150, 0.16);
-  border-radius: 20px;
+  border: 1px solid #3A4031;
+  border-radius: 10px;
   background:
     radial-gradient(
       ellipse at 50% 48%,
-      rgba(190, 225, 65, 0.075),
+      rgba(199, 240, 74, 0.08),
       transparent 46%
     ),
-    #151a16;
-  --graph-surface: #151a16;
-  --graph-node-bg: #252c25;
-  --graph-node-hover: #2d352d;
-  --graph-node-border: rgba(210, 225, 180, 0.24);
-  --graph-node-text: #e7eadf;
-  --graph-edge: rgba(190, 205, 150, 0.22);
+    #171B14;
+  --graph-surface: #171B14;
+  --graph-node-bg: #242820;
+  --graph-node-hover: #2B3025;
+  --graph-node-border: rgba(242, 241, 232, 0.22);
+  --graph-node-text: #F2F1E8;
+  --graph-edge: rgba(195, 197, 184, 0.22);
   --graph-edge-active: #C7F04A;
-  --graph-active-fill: #d2ed49;
-  --graph-active-text: #151a16;
+  --graph-active-fill: #C7F04A;
+  --graph-active-text: #1D201A;
 }
 
 html.light .skill-graph,
@@ -1350,19 +1350,19 @@ html[data-theme="light"] .skill-graph {
   background:
     radial-gradient(
       ellipse at 50% 48%,
-      rgba(164, 190, 50, 0.09),
+      rgba(83, 101, 31, 0.08),
       transparent 48%
     ),
-    #f7f6ef;
-  --graph-surface: #f7f6ef;
-  --graph-node-bg: #ffffff;
-  --graph-node-hover: #f2f1e9;
-  --graph-node-border: rgba(32, 35, 29, 0.18);
-  --graph-node-text: #20231d;
-  --graph-edge: rgba(32, 35, 29, 0.18);
-  --graph-edge-active: #4d5e10;
-  --graph-active-fill: #a4be32;
-  --graph-active-text: #171b12;
+    #E9EBDD;
+  --graph-surface: #E9EBDD;
+  --graph-node-bg: #FFFFFF;
+  --graph-node-hover: #F2F1E8;
+  --graph-node-border: rgba(29, 32, 26, 0.18);
+  --graph-node-text: #1D201A;
+  --graph-edge: rgba(29, 32, 26, 0.18);
+  --graph-edge-active: #53651F;
+  --graph-active-fill: #B6D83F;
+  --graph-active-text: #1D201A;
 }
 
 .skill-graph svg {
@@ -1667,36 +1667,3 @@ html[data-theme="light"] .skill-graph {
 }
 
 
-/* ==========================================================================
-   GLOBAL LEGACY UTILITY COLOUR BRIDGE
-   Keeps older component-level utility classes aligned with the active theme.
-   ========================================================================== */
-:root [class*="bg-[#20231D]"],
-:root [class*="bg-[#252B23]"] {
-  background-color: var(--surface-2) !important;
-}
-:root [class*="bg-[#151713]"],
-:root [class*="bg-[#171B16]"] {
-  background-color: var(--bg) !important;
-}
-:root [class*="bg-[#C7E34A]"] {
-  background-color: var(--accent-fill) !important;
-}
-:root [class*="text-[#C7E34A]"],
-:root [class*="text-[#D5F35A]"] {
-  color: var(--accent) !important;
-}
-:root [class*="text-[#F4F4ED]"],
-:root [class*="text-[#F2F1E9]"] {
-  color: var(--text) !important;
-}
-:root [class*="text-[#20231D]"] {
-  color: var(--accent-contrast) !important;
-}
-:root [class*="border-[#41443A]"],
-:root [class*="border-[#41483B]"] {
-  border-color: var(--border) !important;
-}
-:root [class*="hover:border-[#C7E34A]"]:hover {
-  border-color: var(--accent) !important;
-}

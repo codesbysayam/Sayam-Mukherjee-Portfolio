@@ -1,6 +1,7 @@
 import { memo, useMemo } from "react";
 import { GitCommit, FolderGit2, ArrowUpRight, Activity, Calendar } from "lucide-react";
 import { GitHubPulseData } from "../services/github";
+import { RollingNumber } from "../motion/Reveal";
 
 interface GitHubPulseSummaryProps {
   pulse: GitHubPulseData;
@@ -17,10 +18,10 @@ const LANGUAGE_COLORS: Record<string, string> = {
   CSS: "#A9C52F",
   Java: "#9a6621",
   "C++": "#b94a48",
-  C: "#585B52",
+  C: "#6C725F",
   Go: "#2b8a9c",
   Rust: "#c47d58",
-  Shell: "#9DBB32",
+  Shell: "#A9C52F",
 };
 
 function GitHubPulseSummaryComponent({
@@ -105,7 +106,7 @@ function GitHubPulseSummaryComponent({
               id="github-pulse-commits-count"
               className="text-xl sm:text-2xl font-extrabold font-display tabular-nums tracking-tight leading-none text-[var(--text)]"
             >
-              {loading ? "..." : pulse.commitsCount}
+              {loading ? "..." : <RollingNumber value={pulse.commitsCount} delayMs={0} />}
             </span>
             <span className="text-[11px] font-mono truncate font-semibold text-[var(--accent)]">
               {pulse.dailyCadence}
@@ -137,7 +138,7 @@ function GitHubPulseSummaryComponent({
               id="github-pulse-active-repos-count"
               className="text-xl sm:text-2xl font-extrabold font-display tabular-nums tracking-tight leading-none text-[var(--text)]"
             >
-              {loading ? "..." : pulse.activeReposCount}
+              {loading ? "..." : <RollingNumber value={pulse.activeReposCount} delayMs={70} />}
             </span>
             <span className="text-[11px] font-mono font-medium truncate text-[var(--accent)]">
               touched

@@ -161,7 +161,7 @@ export default function CertificationsSection({ onNavigateToCertificates }: Cert
             <h4 className="text-sm font-bold text-[#F2F1E8] font-display">
               Explore the Credential Vault
             </h4>
-            <p className="text-xs text-[#EAEAE1]/80 leading-relaxed">
+            <p className="text-xs text-[#E9EBDD]/80 leading-relaxed">
               Browse verified certifications, filter by discipline or year, and inspect credentials inside the lightbox viewer.
             </p>
           </button>

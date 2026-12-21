@@ -131,7 +131,7 @@ export default function HeroOrbitalSculpture({
     pmremGenerator.dispose();
 
     // 3-Point Warm / Cool Studio Lighting Rig
-    const hemiLight = new THREE.HemisphereLight(0xf4f4ed, 0x20231d, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xf2f1e8, 0x1d201a, 0.85);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.2);
@@ -219,7 +219,7 @@ export default function HeroOrbitalSculpture({
     // 4. Faceted brushed titanium inner core
     const coreGeo = new THREE.IcosahedronGeometry(0.46, 0);
     const coreMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color("#EAEAE1"),
+      color: new THREE.Color("#E9EBDD"),
       metalness: 0.92,
       roughness: 0.16,
       flatShading: true,
@@ -588,7 +588,7 @@ export default function HeroOrbitalSculpture({
       )}
 
       {/* Subtle corner technical caption — unobstructed center */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-3 py-2 bg-gradient-to-t from-[#171B14]/90 to-transparent text-[11px] font-mono uppercase tracking-[0.1em] text-[#B5B8AA]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-3 py-2 bg-gradient-to-t from-[#171B14]/90 to-transparent text-[11px] font-mono uppercase tracking-[0.1em] text-[#A6A99A]">
         <span>Logic Core · Three.js</span>
         <span className="text-[#C7F04A]">
           {shouldUseStatic ? "Static Mode" : "Drag / Hover"}

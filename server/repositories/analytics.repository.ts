@@ -1,6 +1,8 @@
 import crypto from "crypto";
 import {
   createFirestoreDocStrict,
+  getFirestoreDoc,
+  incrementFirestoreCounter,
   queryFirestoreCollection,
 } from "../services/firestoreRest.ts";
 import { listContactMessages } from "./communications.repository.ts";
@@ -16,6 +18,29 @@ export interface AnalyticsEventRecord {
   createdAt?: string;
 }
 
+export interface LiveAnalyticsSummary {
+  totalVisits: number;
+  updatedAt: string | null;
+}
+
+export async function getLiveAnalyticsSummary(): Promise<LiveAnalyticsSummary> {
+  try {
+    const doc = await getFirestoreDoc<{
+      totalVisits?: number;
+      updatedAt?: string;
+    }>("site_stats", "public");
+    return {
+      totalVisits:
+        typeof doc?.totalVisits === "number" && Number.isFinite(doc.totalVisits)
+          ? Math.max(0, Math.trunc(doc.totalVisits))
+          : 0,
+      updatedAt: typeof doc?.updatedAt === "string" ? doc.updatedAt : null,
+    };
+  } catch {
+    return { totalVisits: 0, updatedAt: null };
+  }
+}
+
 export async function recordAnalyticsEvent(input: {
   eventType: "page_view" | "session_duration" | "contact_conversion";
   sessionId: string;
@@ -23,7 +48,7 @@ export async function recordAnalyticsEvent(input: {
   device: "Desktop" | "Mobile" | "Tablet";
   source: string;
   durationSec: number;
-}): Promise<{ id: string }> {
+}): Promise<{ id: string; totalVisits?: number | null }> {
   const id = `evt_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`;
   await createFirestoreDocStrict(
     "analytics_events",
@@ -39,7 +64,22 @@ export async function recordAnalyticsEvent(input: {
     },
     { useServerTimestampCreatedAt: true }
   );
-  return { id };
+
+  let totalVisits: number | null = null;
+  if (input.eventType === "page_view") {
+    try {
+      totalVisits = await incrementFirestoreCounter(
+        "site_stats",
+        "public",
+        "totalVisits",
+        1
+      );
+    } catch (err) {
+      console.warn("Non-fatal site_stats counter increment skipped:", err);
+    }
+  }
+
+  return { id, totalVisits };
 }
 
 export async function getAdminAnalyticsSummary(adminBearerToken: string) {

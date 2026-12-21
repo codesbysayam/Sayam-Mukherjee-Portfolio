@@ -248,7 +248,7 @@ export function FullScreenMenu({
                 <span className="font-display text-sm sm:text-base font-extrabold tracking-[0.04em] uppercase text-[#F2F1E8] leading-none truncate">
                   Sayam Mukherjee
                 </span>
-                <span className="hidden min-[380px]:block font-mono text-[11px] uppercase tracking-[0.12em] text-[#B5B8AA] mt-1 truncate">
+                <span className="hidden min-[380px]:block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A99A] mt-1 truncate">
                   CSE · AI &amp; ML · KIIT University
                 </span>
               </div>
@@ -261,7 +261,7 @@ export function FullScreenMenu({
                   onClose();
                   onOpenSearch();
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[6px] border border-[#3A4031] bg-[#171B14]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-3 rounded-[6px] border border-[#3A4031] bg-[#171B14]/70 text-xs font-mono text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer"
                 aria-label="Open command palette search"
               >
                 <Search className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export function FullScreenMenu({
                 role="switch"
                 aria-checked={theme === "dark"}
                 onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-[6px] border border-[#3A4031] bg-[#171B14]/70 text-xs font-mono text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-[6px] border border-[#3A4031] bg-[#171B14]/70 text-xs font-mono text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 aria-label={theme === "dark" ? "Switch to Paper light mode" : "Switch to Ink dark mode"}
               >
                 {theme === "dark" ? (
@@ -359,7 +359,7 @@ export function FullScreenMenu({
                               {activePreview.headline}
                             </p>
                           </div>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#B5B8AA] shrink-0">
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#A6A99A] shrink-0">
                             {activePreview.meta}
                           </span>
                         </div>
@@ -395,7 +395,7 @@ export function FullScreenMenu({
                     animate={{ opacity: 1 }}
                     exit={reduced ? undefined : { opacity: 0 }}
                     transition={{ duration: reduced ? 0 : 0.16 }}
-                    className="text-sm text-[#B5B8AA] max-w-lg leading-relaxed border-t border-[#3A4031]/70 pt-3"
+                    className="text-sm text-[#A6A99A] max-w-lg leading-relaxed border-t border-[#3A4031]/70 pt-3"
                   >
                     {activePreview.caption}
                   </motion.p>
@@ -429,7 +429,7 @@ export function FullScreenMenu({
                           className="group relative w-full text-left flex items-baseline justify-between gap-4 py-1.5 min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:text-[#C7F04A]"
                         >
                           <div className="relative inline-flex items-baseline gap-3 sm:gap-4">
-                            <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#C7F04A] tabular-nums transition-colors">
+                            <span className="font-mono text-xs text-[#858A7A] group-hover:text-[#C7F04A] tabular-nums transition-colors">
                               0{idx + 1}
                             </span>
                             <span
@@ -460,7 +460,7 @@ export function FullScreenMenu({
                             </span>
                           </div>
 
-                          <span className="font-mono text-xs text-[#8C8F82] group-hover:text-[#C7F04A] transition-colors inline-flex items-center gap-1.5 shrink-0">
+                          <span className="font-mono text-xs text-[#858A7A] group-hover:text-[#C7F04A] transition-colors inline-flex items-center gap-1.5 shrink-0">
                             <span className="hidden sm:inline opacity-60">[{item.shortcut}]</span>
                             <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                           </span>
@@ -480,7 +480,7 @@ export function FullScreenMenu({
                     className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-[4px] border transition-colors cursor-pointer ${
                       activeTab === "github"
                         ? "border-[#C7F04A] text-[#171B14] bg-[#C7F04A] font-bold"
-                        : "border-[#3A4031] text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A]"
+                        : "border-[#3A4031] text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A]"
                     }`}
                   >
                     Live GitHub Inventory ↗
@@ -493,7 +493,7 @@ export function FullScreenMenu({
                     className={`min-h-[44px] sm:min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-[4px] border transition-colors cursor-pointer ${
                       activeTab === "showcase"
                         ? "border-[#C7F04A] text-[#171B14] bg-[#C7F04A] font-bold"
-                        : "border-[#3A4031] text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A]"
+                        : "border-[#3A4031] text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A]"
                     }`}
                   >
                     YouTube Video Showcase ↗
@@ -506,7 +506,7 @@ export function FullScreenMenu({
                         window.dispatchEvent(new CustomEvent("sayam_open_privacy_settings"));
                       }
                     }}
-                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] border border-[#3A4031] text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] border border-[#3A4031] text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
                     <span>Appearance &amp; Privacy</span>
@@ -518,7 +518,7 @@ export function FullScreenMenu({
 
           {/* Bottom Metadata & Socials Bar */}
           <div
-            className="relative z-10 w-full border-t border-[#3A4031]/70 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-[#B5B8AA] shrink-0"
+            className="relative z-10 w-full border-t border-[#3A4031]/70 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-[#A6A99A] shrink-0"
             style={{
               width: "min(100%, var(--content-max, 1440px))",
               marginInline: "auto",
@@ -550,7 +550,7 @@ export function FullScreenMenu({
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] transition-colors inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px]"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] transition-colors inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px]"
                 >
                   <span>{social.label}</span>
                   <ArrowUpRight className="w-3 h-3 opacity-60" />

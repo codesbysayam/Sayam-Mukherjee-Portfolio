@@ -14,6 +14,7 @@ import { Project, Blog, ExperienceItem } from "../data";
 import { Certificate, CertificateCategory } from "../types/certificates";
 import ConfirmationModal from "./common/ConfirmationModal";
 import { showToast } from "./Toast";
+import { RollingNumber } from "../motion/Reveal";
 
 export default function AdminDashboard() {
   const {
@@ -554,19 +555,25 @@ export default function AdminDashboard() {
                 <div className="card p-5 relative overflow-hidden">
                   <span className="text-[10px] font-mono text-[var(--text-faint)] uppercase">Recorded Page Views</span>
                   <p className="text-2xl font-bold font-display text-[var(--text)] mt-1 tabular-nums">
-                    {analyticsData?.totalVisits ?? 0}
+                    <RollingNumber value={analyticsData?.totalVisits ?? 0} immediate delayMs={0} />
                   </p>
                   <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-2">
-                    {analyticsData?.uniqueSessions ?? 0} unique session(s)
+                    <RollingNumber value={analyticsData?.uniqueSessions ?? 0} immediate delayMs={40} /> unique session(s)
                   </span>
                 </div>
 
                 <div className="card p-5">
                   <span className="text-[10px] font-mono text-[var(--text-faint)] uppercase">Avg Session Duration</span>
                   <p className="text-2xl font-bold font-display text-[var(--text)] mt-1 tabular-nums">
-                    {analyticsData && analyticsData.avgDurationSec > 0
-                      ? `${Math.floor(analyticsData.avgDurationSec / 60)}m ${analyticsData.avgDurationSec % 60}s`
-                      : "0m 0s"}
+                    <RollingNumber
+                      value={analyticsData?.avgDurationSec ?? 0}
+                      immediate
+                      delayMs={60}
+                      formatter={(sec) => {
+                        const totalSec = Math.max(0, Math.round(sec));
+                        return `${Math.floor(totalSec / 60)}m ${totalSec % 60}s`;
+                      }}
+                    />
                   </p>
                   <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-2">Measured via dwell beacons</span>
                 </div>
@@ -574,7 +581,12 @@ export default function AdminDashboard() {
                 <div className="card p-5">
                   <span className="text-[10px] font-mono text-[var(--text-faint)] uppercase">Bounce Rate</span>
                   <p className="text-2xl font-bold font-display text-[var(--text)] mt-1 tabular-nums">
-                    {analyticsData?.bounceRatePct ?? 0}%
+                    <RollingNumber
+                      value={analyticsData?.bounceRatePct ?? 0}
+                      immediate
+                      delayMs={120}
+                      suffix="%"
+                    />
                   </p>
                   <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-2">Single-page exits &lt;10s</span>
                 </div>
@@ -582,7 +594,12 @@ export default function AdminDashboard() {
                 <div className="card p-5">
                   <span className="text-[10px] font-mono text-[var(--text-faint)] uppercase">Inquiry Conversion</span>
                   <p className="text-2xl font-bold font-display text-[var(--text)] mt-1 tabular-nums">
-                    {analyticsData?.conversionRatePct ?? 0}%
+                    <RollingNumber
+                      value={analyticsData?.conversionRatePct ?? 0}
+                      immediate
+                      delayMs={180}
+                      suffix="%"
+                    />
                   </p>
                   <span className="text-[10px] text-[var(--accent)] font-mono block mt-2">Persisted contact dispatches</span>
                 </div>

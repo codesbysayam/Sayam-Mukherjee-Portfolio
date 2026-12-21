@@ -6,6 +6,8 @@ interface RateLimitOptions {
   message: string;
 }
 
+const MAX_TRACKED_KEYS = 10000;
+
 export function createRateLimiter({ windowMs, max, message }: RateLimitOptions) {
   const hits = new Map<string, number[]>();
 
@@ -24,8 +26,16 @@ export function createRateLimiter({ windowMs, max, message }: RateLimitOptions) 
     const recent = (hits.get(key) || []).filter((ts) => now - ts < windowMs);
 
     if (recent.length >= max) {
+      hits.set(key, recent);
       res.status(429).json({ error: message });
       return;
+    }
+
+    if (!hits.has(key) && hits.size >= MAX_TRACKED_KEYS) {
+      const oldestKey = hits.keys().next().value;
+      if (oldestKey !== undefined) {
+        hits.delete(oldestKey);
+      }
     }
 
     recent.push(now);

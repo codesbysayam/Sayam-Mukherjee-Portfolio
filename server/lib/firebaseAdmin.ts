@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "firebase-admin/app";
 import { getAuth, DecodedIdToken } from "firebase-admin/auth";
-import { env } from "../config/env.js";
+import { env } from "../config/env.ts";
 
 const adminApp =
   getApps().length > 0

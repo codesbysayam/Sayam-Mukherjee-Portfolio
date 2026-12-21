@@ -14,7 +14,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   JavaScript: "#d4b429",
   Python: "#3572A5",
   "C++": "#b94a48",
-  C: "#585B52",
+  C: "#6C725F",
   HTML: "#d65d3b",
   CSS: "#53651F",
   Shell: "#A9C52F",

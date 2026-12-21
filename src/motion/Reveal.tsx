@@ -15,6 +15,13 @@ import {
   usePrefersReducedMotion,
 } from "./tokens";
 
+export {
+  RollingNumber,
+  formatRollingValue,
+  type RollingNumberProps,
+  type FormatRollingValueOptions,
+} from "../components/motion/RollingNumber";
+
 interface EditorialRevealProps {
   children: ReactNode;
   className?: string;

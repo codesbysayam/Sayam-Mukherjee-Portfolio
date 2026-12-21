@@ -25,6 +25,7 @@ import { useGitHubTelemetry } from "../../hooks/useGitHubTelemetry";
 import {
   formatPercentage,
   formatBytesCompact,
+  decomposeBytesCompact,
   formatBytesAsKB,
   LANGUAGE_PALETTE,
   type GitHubTelemetry,
@@ -36,7 +37,12 @@ import {
   type GitHubUser,
   type GitHubRawSnapshot,
 } from "../../services/github";
-import { EditorialReveal, StaggerGroup, StaggerItem } from "../../motion/Reveal";
+import {
+  EditorialReveal,
+  RollingNumber,
+  StaggerGroup,
+  StaggerItem,
+} from "../../motion/Reveal";
 import { usePrefersReducedMotion } from "../../motion/tokens";
 
 interface ProjectStatsOverviewProps {
@@ -165,8 +171,8 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const axisColor = isLight ? "#51564A" : "#B5B8AA";
-  const gridColor = isLight ? "#CBD8E3" : "#41483B";
+  const axisColor = isLight ? "#51564A" : "#A6A99A";
+  const gridColor = isLight ? "#D6D9C9" : "#41483B";
   const primaryBarColor = isLight ? "#4D5E10" : "#C7F04A";
   const secondaryBarColor = isLight ? "#8D947E" : "#9DBB32";
   const repoSizeColor = isLight ? "#1D201A" : "#7F8578";
@@ -354,11 +360,12 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
           </div>
           <div>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text)]">
-              {telemetryData.totalRepos}
+              <RollingNumber value={telemetryData.totalRepos} delayMs={0} />
             </div>
             <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
-              {telemetryData.ownedReposCount} owned · {telemetryData.forkedReposCount} fork ·{" "}
-              {telemetryData.activeReposCount} active
+              <RollingNumber value={telemetryData.ownedReposCount} delayMs={40} /> owned ·{" "}
+              <RollingNumber value={telemetryData.forkedReposCount} delayMs={70} /> fork ·{" "}
+              <RollingNumber value={telemetryData.activeReposCount} delayMs={100} /> active
             </p>
           </div>
         </StaggerItem>
@@ -372,7 +379,7 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
           </div>
           <div>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text)]">
-              {languageRows.length}
+              <RollingNumber value={languageRows.length} delayMs={60} />
             </div>
             <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
               {topLanguage
@@ -391,14 +398,14 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
           </div>
           <div>
             <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text)]">
-              {telemetryData.totalStars}{" "}
+              <RollingNumber value={telemetryData.totalStars} delayMs={120} />{" "}
               <span className="text-base font-medium text-[var(--text-muted)]">stars</span>
               <span className="mx-1.5 text-[var(--border-strong)]">/</span>
-              {telemetryData.totalForks}{" "}
+              <RollingNumber value={telemetryData.totalForks} delayMs={150} />{" "}
               <span className="text-base font-medium text-[var(--text-muted)]">forks</span>
             </div>
             <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
-              Across {telemetryData.totalRepos} public repositories
+              Across <RollingNumber value={telemetryData.totalRepos} delayMs={160} /> public repositories
             </p>
           </div>
         </StaggerItem>
@@ -411,12 +418,34 @@ function ProjectStatsOverviewComponent(_props: ProjectStatsOverviewProps) {
             <Layers className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
           </div>
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text)]">
-              {formatBytesCompact(telemetryData.totalCodeBytes)}
-            </div>
-            <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
-              {formatBytesAsKB(telemetryData.totalCodeBytes)} · excludes forked source
-            </p>
+            {(() => {
+              const compactOwned = decomposeBytesCompact(telemetryData.totalCodeBytes);
+              return (
+                <>
+                  <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text)]">
+                    <RollingNumber
+                      value={compactOwned.value}
+                      decimals={compactOwned.decimals}
+                      suffix={compactOwned.suffix}
+                      delayMs={180}
+                    />
+                  </div>
+                  <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
+                    {telemetryData.totalCodeBytes > 0 ? (
+                      <RollingNumber
+                        value={telemetryData.totalCodeBytes / 1024}
+                        decimals={1}
+                        suffix=" KB"
+                        delayMs={200}
+                      />
+                    ) : (
+                      "0 KB"
+                    )}{" "}
+                    · excludes forked source
+                  </p>
+                </>
+              );
+            })()}
           </div>
         </StaggerItem>
       </StaggerGroup>

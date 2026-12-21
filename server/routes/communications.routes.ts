@@ -12,7 +12,10 @@ import {
   createTestimonialSubmission,
   subscribeToNewsletter,
 } from "../repositories/communications.repository.ts";
-import { recordAnalyticsEvent } from "../repositories/analytics.repository.ts";
+import {
+  getLiveAnalyticsSummary,
+  recordAnalyticsEvent,
+} from "../repositories/analytics.repository.ts";
 
 export function createCommunicationsRouter(): Router {
   const router = Router();
@@ -173,6 +176,21 @@ export function createCommunicationsRouter(): Router {
     }
   });
 
+  router.get("/api/analytics/live", async (_req, res) => {
+    try {
+      const summary = await getLiveAnalyticsSummary();
+      res.setHeader("Cache-Control", "no-store");
+      return res.json({
+        totalVisits: summary.totalVisits,
+        updatedAt: summary.updatedAt,
+        source: "firestore",
+      });
+    } catch (err) {
+      console.error("GET /api/analytics/live error:", err);
+      return res.status(500).json({ error: "Failed to read live analytics counter." });
+    }
+  });
+
   router.post("/api/analytics/visit", analyticsLimiter, async (req, res) => {
     const parsed = analyticsEventSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -187,7 +205,7 @@ export function createCommunicationsRouter(): Router {
         data.sessionId || `sess_${crypto.randomBytes(8).toString("hex")}`;
       const durationSec = data.durationSec ?? data.duration ?? 0;
 
-      await recordAnalyticsEvent({
+      const recorded = await recordAnalyticsEvent({
         eventType: data.eventType,
         sessionId,
         page: data.page,
@@ -196,7 +214,12 @@ export function createCommunicationsRouter(): Router {
         durationSec,
       });
 
-      return res.json({ success: true });
+      return res.json({
+        success: true,
+        ...(typeof recorded.totalVisits === "number"
+          ? { totalVisits: recorded.totalVisits }
+          : {}),
+      });
     } catch (err) {
       console.error("POST /api/analytics/visit error:", err);
       return res.status(500).json({ error: "Failed to record analytics event." });

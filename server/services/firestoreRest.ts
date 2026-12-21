@@ -266,6 +266,75 @@ export async function upsertFirestoreDoc(
   }
 }
 
+export async function incrementFirestoreCounter(
+  collection: string,
+  docId: string,
+  fieldPath: string,
+  delta = 1
+): Promise<number | null> {
+  const step = Math.trunc(delta);
+  if (step !== 1) {
+    throw new Error("Counter increment delta must be 1");
+  }
+
+  if (env.isTest) {
+    const col = getTestCollection(collection);
+    const existing = col.get(docId);
+    const current =
+      existing && typeof existing[fieldPath] === "number"
+        ? Math.trunc(existing[fieldPath])
+        : 0;
+    const next = current + step;
+    col.set(docId, {
+      ...(existing || {}),
+      [fieldPath]: next,
+      updatedAt: new Date().toISOString(),
+    });
+    return next;
+  }
+
+  const { targetUrl, headers } = buildAuth(`${getBaseDocumentsUrl()}:commit`);
+  const res = await fetch(targetUrl, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      writes: [
+        {
+          transform: {
+            document: getDocumentResourcePath(collection, docId),
+            fieldTransforms: [
+              {
+                fieldPath,
+                increment: { integerValue: String(step) },
+              },
+              {
+                fieldPath: "updatedAt",
+                setToServerValue: "REQUEST_TIME",
+              },
+            ],
+          },
+        },
+      ],
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(
+      `Firestore INCREMENT ${collection}/${docId}.${fieldPath} failed (${res.status}): ${text}`
+    );
+  }
+
+  const json = (await res.json()) as {
+    writeResults?: Array<{ transformResults?: FirestoreValue[] }>;
+  };
+  const transformed = json.writeResults?.[0]?.transformResults?.[0];
+  if (transformed && "integerValue" in transformed && transformed.integerValue) {
+    return Number(transformed.integerValue);
+  }
+  return null;
+}
+
 export async function patchFirestoreDoc(
   collection: string,
   docId: string,

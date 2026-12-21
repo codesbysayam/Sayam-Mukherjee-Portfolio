@@ -123,6 +123,16 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "SiteStats": {
+      "title": "Public Site Statistics",
+      "description": "Zero-PII real-time aggregate visit counter for public display.",
+      "type": "object",
+      "properties": {
+        "totalVisits": { "type": "integer", "description": "Total recorded analytics page views" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["totalVisits", "updatedAt"]
     }
   },
   "firestore": {
@@ -149,6 +159,10 @@
     "/analytics_events/{eventId}": {
       "schema": "AnalyticsEvent",
       "description": "Private consent-aware visitor analytics; public create only; admin-only read/delete."
+    },
+    "/site_stats/{docId}": {
+      "schema": "SiteStats",
+      "description": "Publicly readable zero-PII aggregate visit counter (docId: 'public'); strictly schema-bounded atomic +1 increments."
     },
     "/admins/{uid}": {
       "schema": "AdminUser",

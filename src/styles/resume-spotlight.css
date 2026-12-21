@@ -58,7 +58,7 @@
 }
 
 .resume-btn:focus-visible {
-  outline: 2px solid #C7F04A;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -71,7 +71,7 @@
 }
 
 .resume-btn:hover .resume-btn__icon {
-  color: #C7F04A;
+  color: var(--accent-signal);
 }
 
 .resume-btn__label {
@@ -89,7 +89,7 @@
 }
 
 .resume-btn:hover .resume-btn__arrow {
-  color: #C7F04A;
+  color: var(--accent-signal);
   transform: translate(1px, -1px);
 }
 

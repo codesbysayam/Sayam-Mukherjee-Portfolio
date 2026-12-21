@@ -149,7 +149,7 @@ export function FocusFrame({
               {summary && (
                 <p
                   className={`text-xs sm:text-sm leading-relaxed ${
-                    darkSurface ? "text-[#D4D6CA]" : "text-[var(--text-secondary)]"
+                    darkSurface ? "text-[#C3C5B8]" : "text-[var(--text-secondary)]"
                   }`}
                 >
                   {summary}

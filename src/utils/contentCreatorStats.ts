@@ -4,6 +4,7 @@ import { youtubeChannelAnalytics } from "../data/youtubeAnalytics";
 export interface CreatorSummaryMetric {
   label: string;
   value: string;
+  numericValue?: number;
   detail: string;
 }
 
@@ -34,16 +35,19 @@ export function getCreatorSummary(
     {
       label: "DOCUMENTED CHANNELS",
       value: formatCount(channels.length),
+      numericValue: channels.length,
       detail: "Current and historical channel records",
     },
     {
       label: "ACTIVE CHANNEL RECORDS",
       value: formatCount(activeChannels.length),
+      numericValue: activeChannels.length,
       detail: "Based on portfolio's verified channel status",
     },
     {
       label: "RECORDED STUDIO SNAPSHOTS",
       value: formatCount(recordedAnalytics.length),
+      numericValue: recordedAnalytics.length,
       detail: "Static historical snapshot (21 Oct 2026)",
     },
   ];

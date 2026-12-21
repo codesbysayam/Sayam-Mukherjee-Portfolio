@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "motion/react";
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Mail, ArrowUpRight } from "lucide-react";
 import { usePrefersReducedMotion } from "../motion/tokens";
 import { scrollWindowToElement, useSmoothScroll } from "../motion/SmoothScrollProvider";
@@ -13,6 +13,16 @@ export const FloatingContactButton: React.FC<FloatingContactButtonProps> = ({
 }) => {
   const reduced = usePrefersReducedMotion();
   const lenis = useSmoothScroll();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      setVisible(window.scrollY > 360);
+    };
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
 
   const handleClick = () => {
     if (onNavigateContact) {
@@ -29,22 +39,27 @@ export const FloatingContactButton: React.FC<FloatingContactButtonProps> = ({
 
   return (
     <div className="hidden md:block fixed z-40 transition-all duration-200 bottom-6 left-[max(1.25rem,env(safe-area-inset-left,1.25rem))]">
-      <motion.button
-        type="button"
-        onClick={handleClick}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ duration: 0.2 }}
-        className="group relative flex items-center gap-2 min-h-[44px] h-11 px-3.5 rounded-[6px] bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border-strong)] shadow-lg hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent-fill)] active:bg-[var(--accent-strong)] active:text-[var(--accent-contrast)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-        aria-label="Direct contact and dispatch"
-      >
-        <Mail className="w-3.5 h-3.5 shrink-0 text-[var(--accent)] group-hover:text-[var(--accent-contrast)]" />
-        <span className="text-xs font-mono font-semibold tracking-tight">
-          Get in Touch
-        </span>
-        <ArrowUpRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-      </motion.button>
+      <AnimatePresence>
+        {visible && (
+          <motion.button
+            type="button"
+            onClick={handleClick}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="group relative flex items-center gap-2 min-h-[44px] h-11 px-3.5 rounded-[6px] bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border-strong)] shadow-lg hover:bg-[var(--accent-fill)] hover:text-[var(--accent-contrast)] hover:border-[var(--accent-fill)] active:bg-[var(--accent-strong)] active:text-[var(--accent-contrast)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            aria-label="Direct contact and dispatch"
+          >
+            <Mail className="w-3.5 h-3.5 shrink-0 text-[var(--accent)] group-hover:text-[var(--accent-contrast)]" />
+            <span className="text-xs font-mono font-semibold tracking-tight">
+              Let&apos;s Work Together
+            </span>
+            <ArrowUpRight className="w-3.5 h-3.5 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

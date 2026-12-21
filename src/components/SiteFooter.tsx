@@ -93,7 +93,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col lg:items-end justify-between gap-4">
               <div className="lg:text-right space-y-1">
-                <div className="text-xs font-mono uppercase tracking-[0.1em] text-[#B5B8AA]">
+                <div className="text-xs font-mono uppercase tracking-[0.1em] text-[#A6A99A]">
                   Email
                 </div>
                 <a
@@ -137,7 +137,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                       window.dispatchEvent(new CustomEvent("sayam_open_privacy_settings"));
                     }
                   }}
-                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-transparent text-[#D4D6CA] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
+                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-transparent text-[#C3C5B8] hover:border-[#C7F04A] hover:text-[#C7F04A] transition-colors cursor-pointer inline-flex items-center gap-2 text-xs font-mono"
                   aria-label="Open appearance and privacy preferences"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
@@ -147,7 +147,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                 <button
                   type="button"
                   onClick={scrollToTop}
-                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-transparent text-[#B5B8AA] hover:text-[#F2F1E8] hover:border-[#F2F1E8] transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs font-mono group"
+                  className="min-h-[44px] px-3.5 rounded-[6px] border border-[#3A4031] bg-transparent text-[#A6A99A] hover:text-[#F2F1E8] hover:border-[#F2F1E8] transition-colors cursor-pointer inline-flex items-center gap-1.5 text-xs font-mono group"
                   aria-label="Back to top"
                 >
                   <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
@@ -170,13 +170,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
               >
                 SAYAM MUKHERJEE
               </a>
-              <p className="text-xs text-[#B5B8AA] leading-relaxed max-w-xs">
+              <p className="text-xs text-[#A6A99A] leading-relaxed max-w-xs">
                 B.Tech CSE (AI &amp; ML) undergraduate at KIIT University exploring full-stack engineering, machine learning, and algorithms.
               </p>
             </div>
 
             <div className="md:col-span-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#B5B8AA] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A99A] mb-3">
                 Sections
               </div>
               <nav
@@ -205,7 +205,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                     className={`py-1 transition-colors ${
                       activeTab === tab
                         ? "text-[#C7F04A] font-bold"
-                        : "text-[#D4D6CA] hover:text-[#C7F04A]"
+                        : "text-[#C3C5B8] hover:text-[#C7F04A]"
                     }`}
                   >
                     {label}
@@ -215,7 +215,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
             </div>
 
             <div className="md:col-span-3">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#B5B8AA] mb-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A99A] mb-3">
                 Profiles
               </div>
               <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs font-mono">
@@ -223,7 +223,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   GitHub ↗
                 </a>
@@ -231,7 +231,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   LinkedIn ↗
                 </a>
@@ -239,7 +239,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   LeetCode ↗
                 </a>
@@ -247,7 +247,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.codolio}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   Codolio ↗
                 </a>
@@ -255,7 +255,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   YouTube ↗
                 </a>
@@ -263,7 +263,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
                   href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D4D6CA] hover:text-[#C7F04A] py-1 transition-colors"
+                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
                 >
                   Instagram ↗
                 </a>
@@ -273,7 +273,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
         </EditorialReveal>
 
         {/* BOTTOM LINE */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#B5B8AA] tabular-nums">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#A6A99A] tabular-nums">
           <span>© {currentYear} Sayam Mukherjee · Built with clarity.</span>
           <span className="tracking-wider">sayammukherjee.in</span>
         </div>

@@ -73,7 +73,7 @@ describe("Theme Architecture, Color Integrity, Privacy Consent & Accessible Cont
     expect(indexHtml).toContain("sayam_remember_theme");
 
     // Zero navy/cyan regressions in primary files
-    const forbiddenHexPattern = /#(0B1118|0D1723|111D2A|172638|122334|294154|36566B|38BDF8|0EA5E9|7DD3FC|075985|F3F8FC|EAF4FC|B7CAD9|06131E)/i;
+    const forbiddenHexPattern = /#(0B1118|0D1723|111D2A|172638|122334|294154|36566B|38BDF8|0EA5E9|0284C7|0369A1|7DD3FC|075985|F3F8FC|EAF4FC|B7CAD9|06131E)/i;
     expect(indexCss).not.toMatch(forbiddenHexPattern);
     expect(indexHtml).not.toMatch(forbiddenHexPattern);
   });

@@ -2,6 +2,7 @@ import { memo } from "react";
 import { useGithub } from "../../hooks/useGithub";
 import { formatRelativeTime, formatGitHubEvent } from "../../services/github";
 import { GitCommit, FolderGit2, Cpu, Activity, ArrowUpRight } from "lucide-react";
+import { RollingNumber } from "../../motion/Reveal";
 
 interface EngineeringSignalStripProps {
   className?: string;
@@ -106,10 +107,11 @@ function EngineeringSignalStripComponent({ className = "" }: EngineeringSignalSt
           </div>
           <div className="pt-1">
             <div className="font-mono text-xs sm:text-sm font-bold text-[var(--text)]">
-              {pulse?.commitsCount || 48} commits <span className="text-[var(--text-muted)] font-normal text-xs">/ 7 days</span>
+              <RollingNumber value={pulse?.commitsCount || 48} delayMs={0} /> commits{" "}
+              <span className="text-[var(--text-muted)] font-normal text-xs">/ 7 days</span>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] font-mono truncate mt-0.5">
-              Across {pulse?.activeReposCount || 5} active verified codebases
+              Across <RollingNumber value={pulse?.activeReposCount || 5} delayMs={80} /> active verified codebases
             </p>
           </div>
         </div>

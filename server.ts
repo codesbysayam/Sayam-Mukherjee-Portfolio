@@ -30,7 +30,12 @@ async function startServer() {
     : path.resolve(process.cwd(), "public");
 
   app.use(["/documents", "/images"], (req, res, next) => {
-    const cleanRel = req.originalUrl.split("?")[0];
+    let cleanRel = req.originalUrl.split("?")[0];
+    try {
+      cleanRel = decodeURIComponent(cleanRel);
+    } catch {
+      return res.status(400).json({ error: "Invalid asset path" });
+    }
     const targetPath = path.resolve(staticRoot, "." + cleanRel);
     if (
       !targetPath.startsWith(staticRoot + path.sep) ||
@@ -68,7 +73,7 @@ async function startServer() {
       );
     }
     app.use(express.static(distPath));
-    app.get("*", (req, res) => {
+    app.use((_req, res) => {
       res.sendFile(indexHtml);
     });
   }

@@ -64,7 +64,7 @@ const CATEGORY_ACCENTS: Record<string, string> = {
   languages: "#C7F04A",
   frontend: "#72d6c9",
   "backend-data": "#e2b86b",
-  "ml-cv": "#a4cb65",
+  "ml-cv": "#A9C52F",
   tools: "#8cb4e6",
   "core-cs": "#cda2cb",
 };

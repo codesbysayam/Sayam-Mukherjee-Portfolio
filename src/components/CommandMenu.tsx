@@ -808,7 +808,7 @@ export default function CommandMenu({
                   className={`min-h-[44px] sm:min-h-[36px] py-1.5 px-2.5 text-[11px] font-mono rounded-[4px] transition-all shrink-0 cursor-pointer border active:scale-[0.96] ${
                     activeMenuTab === tabKey
                       ? "bg-[#C7F04A] border-[#C7F04A] text-[#1D201A] font-bold"
-                      : "bg-transparent border-transparent text-[#C3C5B8] hover:text-[#F2F1E8] hover:bg-[#1D201A] active:bg-[#262922]"
+                      : "bg-transparent border-transparent text-[#C3C5B8] hover:text-[#F2F1E8] hover:bg-[#1D201A] active:bg-[#242820]"
                   }`}
                 >
                   {label}
@@ -847,10 +847,10 @@ export default function CommandMenu({
                                 aria-selected={isSelected}
                                 onClick={item.action}
                                 onMouseEnter={() => setSelectedIndex(globalIdx)}
-                                className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-[6px] text-left transition-all cursor-pointer border active:scale-[0.985] active:bg-[#262922] ${
+                                className={`w-full min-h-[44px] flex items-center justify-between px-3 py-2.5 rounded-[6px] text-left transition-all cursor-pointer border active:scale-[0.985] active:bg-[#242820] ${
                                   isSelected
                                     ? "bg-[#171B14] border-[#C7F04A]/60 text-[#F2F1E8]"
-                                    : "bg-transparent text-[#D4D6CA] hover:text-[#F2F1E8] border-transparent"
+                                    : "bg-transparent text-[#C3C5B8] hover:text-[#F2F1E8] border-transparent"
                                 }`}
                               >
                                 <div className="flex items-center gap-3 min-w-0 pr-2">
@@ -913,7 +913,7 @@ export default function CommandMenu({
 
                   {crossTabMatches.length > 0 && (
                     <div className="mt-3 p-3 rounded-[6px] border border-[#3A4031] bg-[#171B14] max-w-sm mx-auto text-left space-y-2">
-                      <p className="text-[11px] text-[#D4D6CA] font-sans">
+                      <p className="text-[11px] text-[#C3C5B8] font-sans">
                         Found{" "}
                         <span className="text-[#C7F04A] font-semibold">
                           {crossTabMatches.length}
@@ -940,7 +940,7 @@ export default function CommandMenu({
                             setActiveMenuTab("all");
                             setSelectedIndex(0);
                           }}
-                          className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] bg-[#C7F04A] text-[#1D201A] font-bold active:scale-[0.96] active:bg-[#9BB827] transition-all cursor-pointer"
+                          className="text-[11px] font-mono px-3 min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 rounded-[4px] bg-[#C7F04A] text-[#1D201A] font-bold active:scale-[0.96] active:bg-[#8EA82A] transition-all cursor-pointer"
                         >
                           Search Across All
                         </button>

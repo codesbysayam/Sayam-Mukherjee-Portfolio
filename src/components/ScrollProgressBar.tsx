@@ -67,7 +67,7 @@ export default function ScrollProgressBar() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2px] bg-[#C7F04A] z-[100] origin-left pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--accent)] z-[100] origin-left pointer-events-none"
       style={{ transform: "scaleX(0)" }}
     />
   );

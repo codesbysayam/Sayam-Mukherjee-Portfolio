@@ -91,6 +91,23 @@ export function formatBytesCompact(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+export function decomposeBytesCompact(bytes: number): {
+  value: number;
+  decimals: number;
+  suffix: string;
+} {
+  if (!Number.isFinite(bytes) || bytes <= 0) {
+    return { value: 0, decimals: 0, suffix: " B" };
+  }
+  if (bytes < 1024) {
+    return { value: bytes, decimals: 0, suffix: " B" };
+  }
+  if (bytes < 1024 * 1024) {
+    return { value: bytes / 1024, decimals: 1, suffix: " KB" };
+  }
+  return { value: bytes / (1024 * 1024), decimals: 1, suffix: " MB" };
+}
+
 export function formatBytesAsKB(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
   return `${(bytes / 1024).toLocaleString(undefined, {

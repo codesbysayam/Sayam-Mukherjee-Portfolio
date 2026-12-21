@@ -45,12 +45,14 @@ export function formatYouTubeStat(
 export function getSubscriberDisplayInfo(channel: YouTubeChannel): {
   label: string;
   value: string;
+  rawValue: number | null;
   isHistorical: boolean;
 } {
   if (channel.historicalSubscribers !== null && channel.historicalSubscribers !== undefined) {
     return {
       label: "Historical Subs",
       value: `${formatYouTubeStat(channel.historicalSubscribers)}+`,
+      rawValue: channel.historicalSubscribers,
       isHistorical: true,
     };
   }
@@ -59,6 +61,7 @@ export function getSubscriberDisplayInfo(channel: YouTubeChannel): {
     return {
       label: "Subscribers",
       value: formatYouTubeStat(channel.currentSubscribers),
+      rawValue: channel.currentSubscribers,
       isHistorical: false,
     };
   }
@@ -68,6 +71,7 @@ export function getSubscriberDisplayInfo(channel: YouTubeChannel): {
     return {
       label: isHist ? "Historical Subs" : "Subscribers",
       value: `${formatYouTubeStat(channel.subscribers)}${isHist ? "+" : ""}`,
+      rawValue: channel.subscribers,
       isHistorical: isHist,
     };
   }
@@ -75,6 +79,7 @@ export function getSubscriberDisplayInfo(channel: YouTubeChannel): {
   return {
     label: "Subscribers",
     value: "Not available",
+    rawValue: null,
     isHistorical: false,
   };
 }

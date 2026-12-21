@@ -4,6 +4,7 @@ import {
   ExternalLink, FolderGit2, Server
 } from "lucide-react";
 import { useGithub } from "../../hooks/useGithub";
+import { RollingNumber } from "../../motion/Reveal";
 
 const DEPLOYED_APPS = [
   {
@@ -116,7 +117,7 @@ export function LiveRepositorySignal() {
           </div>
           <div className="space-y-0.5">
             <div className="text-xl sm:text-2xl font-semibold text-[var(--text)] font-mono tabular-nums">
-              {repos.length > 0 ? repos.length : "11"}
+              <RollingNumber value={repos.length > 0 ? repos.length : 11} delayMs={0} />
             </div>
             <p className="text-xs text-[var(--text-muted)] font-sans">
               Verified public source codebases
@@ -172,7 +173,7 @@ export function LiveRepositorySignal() {
           </div>
           <div className="space-y-0.5">
             <div className="text-xl sm:text-2xl font-semibold text-[var(--text)] font-mono tabular-nums">
-              {DEPLOYED_APPS.length} Live
+              <RollingNumber value={DEPLOYED_APPS.length} delayMs={120} /> Live
             </div>
             <p className="text-xs text-[var(--success)] font-mono flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" />

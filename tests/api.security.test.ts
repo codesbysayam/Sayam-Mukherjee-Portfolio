@@ -319,6 +319,12 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     });
 
     it("computes honest zero analytics initially and updates from real telemetry beacons", async () => {
+      const emptyLive = await request(app).get("/api/analytics/live");
+      expect(emptyLive.status).toBe(200);
+      expect(emptyLive.body.totalVisits).toBe(0);
+      expect(emptyLive.body).not.toHaveProperty("sessionId");
+      expect(emptyLive.body).not.toHaveProperty("events");
+
       const emptySummary = await request(app)
         .get("/api/admin/analytics")
         .set("Authorization", "Bearer admin-valid-token");
@@ -327,7 +333,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(emptySummary.body.avgDurationSec).toBe(0);
       expect(emptySummary.body.countryChart).toEqual([]);
 
-      await request(app).post("/api/analytics/visit").send({
+      const visitRes = await request(app).post("/api/analytics/visit").send({
         eventType: "page_view",
         sessionId: "sess_real_1",
         page: "PROJECTS Page",
@@ -335,6 +341,9 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
         source: "GitHub",
         durationSec: 0,
       });
+      expect(visitRes.status).toBe(200);
+      expect(visitRes.body.totalVisits).toBe(1);
+
       await request(app).post("/api/analytics/visit").send({
         eventType: "session_duration",
         sessionId: "sess_real_1",
@@ -343,6 +352,10 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
         source: "GitHub",
         durationSec: 45,
       });
+
+      const updatedLive = await request(app).get("/api/analytics/live");
+      expect(updatedLive.status).toBe(200);
+      expect(updatedLive.body.totalVisits).toBe(1);
 
       const liveSummary = await request(app)
         .get("/api/admin/analytics")

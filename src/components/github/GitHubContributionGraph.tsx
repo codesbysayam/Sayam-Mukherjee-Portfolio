@@ -126,7 +126,7 @@ export const GitHubContributionGraph = memo(function GitHubContributionGraph({
   const colorScale = useMemo(() => {
     const fillColors = isDark
       ? ["#262922", "#3B4229", "#5C683B", "#879E36", "#C7F04A"]
-      : ["#EAEAE1", "#D2D7BD", "#9BA86F", "#53651F", "#A3C32F"];
+      : ["#E9EBDD", "#D2D7BD", "#9BA86F", "#53651F", "#A3C32F"];
     const strokeColors = isDark
       ? ["#3A4031", "#4F5936", "#53651F", "#A3C32F", "#D4F56A"]
       : ["#D6D9C9", "#B5BC98", "#7F8E52", "#4E5834", "#8FA924"];

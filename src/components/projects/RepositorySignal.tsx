@@ -3,6 +3,7 @@ import { Radio, Star, GitFork } from "lucide-react";
 import { PROJECTS } from "../../data/projects";
 import { useGithub } from "../../hooks/useGithub";
 import { formatRelativeTime, formatSyncAge } from "../../services/github";
+import { RollingNumber } from "../../motion/Reveal";
 
 function RepositorySignalComponent() {
   const { repos, syncedAt } = useGithub();
@@ -85,7 +86,7 @@ function RepositorySignalComponent() {
             VERIFIED REPOSITORIES
           </span>
           <p className="text-lg sm:text-xl font-mono font-extrabold text-[var(--text)] tabular-nums">
-            {totalProjectsCount}
+            <RollingNumber value={totalProjectsCount} delayMs={0} />
           </p>
           <span className="text-[10px] font-mono text-[var(--accent)]">Strictly verified</span>
         </div>
@@ -117,7 +118,11 @@ function RepositorySignalComponent() {
           <div className="flex items-center gap-1.5">
             <Star className="w-3.5 h-3.5 text-[var(--warning)] shrink-0" />
             <span className="text-lg sm:text-xl font-mono font-extrabold text-[var(--text)] tabular-nums">
-              {totalStars}
+              {typeof totalStars === "number" ? (
+                <RollingNumber value={totalStars} delayMs={90} />
+              ) : (
+                totalStars
+              )}
             </span>
           </div>
           <span className="text-[10px] font-mono text-[var(--text-faint)]">Live repository data</span>
@@ -130,7 +135,11 @@ function RepositorySignalComponent() {
           <div className="flex items-center gap-1.5">
             <GitFork className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
             <span className="text-lg sm:text-xl font-mono font-extrabold text-[var(--text)] tabular-nums">
-              {totalForks}
+              {typeof totalForks === "number" ? (
+                <RollingNumber value={totalForks} delayMs={140} />
+              ) : (
+                totalForks
+              )}
             </span>
           </div>
           <span className="text-[10px] font-mono text-[var(--text-faint)]">Live repository data</span>

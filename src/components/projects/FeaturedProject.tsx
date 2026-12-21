@@ -105,7 +105,7 @@ function FeaturedProjectComponent({
     <article className="featured-project rounded-[14px] bg-[#1D201A] text-[#F2F1E8] border border-[#3A4031] p-4 sm:p-8 lg:p-10">
       {/* Top Lead Meta Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-7 border-b border-[#3A4031]">
-        <div className="flex items-center gap-2.5 flex-wrap text-xs font-mono text-[#B5B8AA]">
+        <div className="flex items-center gap-2.5 flex-wrap text-xs font-mono text-[#A6A99A]">
           <span className="px-2.5 py-1 rounded-[4px] bg-[#C7F04A] text-[#1D201A] font-bold uppercase tracking-wider text-[11px]">
             Featured Exhibit
           </span>
@@ -166,7 +166,7 @@ function FeaturedProjectComponent({
                   {project.subtitle}
                 </p>
               )}
-              <p className="text-sm text-[#EAEAE1]/85 leading-relaxed font-sans pt-1">
+              <p className="text-sm text-[#E9EBDD]/85 leading-relaxed font-sans pt-1">
                 {project.longDescription}
               </p>
             </div>
@@ -176,7 +176,7 @@ function FeaturedProjectComponent({
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               Problem &amp; Design Intent
             </span>
-            <p className="text-xs sm:text-sm text-[#EAEAE1]/85 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#E9EBDD]/85 leading-relaxed font-sans">
               {project.problem || project.whyItExists}
             </p>
           </div>
@@ -187,7 +187,7 @@ function FeaturedProjectComponent({
 
           {/* Stack */}
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#B5B8AA] font-semibold block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#A6A99A] font-semibold block">
               Technologies Used
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -202,7 +202,7 @@ function FeaturedProjectComponent({
                     className={`min-h-[40px] [@media(pointer:coarse)]:min-h-[44px] sm:min-h-[34px] text-xs px-2.5 py-1 rounded-[4px] font-mono transition-all cursor-pointer border active:scale-[0.96] ${
                       isActive
                         ? "bg-[#C7F04A] text-[#1D201A] border-[#C7F04A] font-bold"
-                        : "bg-[#171B14] hover:border-[#C7F04A]/60 active:bg-[#1D201A] text-[#EAEAE1] border-[#3A4031]"
+                        : "bg-[#171B14] hover:border-[#C7F04A]/60 active:bg-[#1D201A] text-[#E9EBDD] border-[#3A4031]"
                     }`}
                   >
                     {tech}
@@ -257,7 +257,7 @@ function FeaturedProjectComponent({
               {shared ? (
                 <Check className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
               ) : (
-                <Share2 className="w-3.5 h-3.5 text-[#B5B8AA]" aria-hidden="true" />
+                <Share2 className="w-3.5 h-3.5 text-[#A6A99A]" aria-hidden="true" />
               )}
               <span>{shared ? "Copied!" : "Share"}</span>
             </button>
@@ -274,7 +274,7 @@ function FeaturedProjectComponent({
             summary={media.caption}
             expandedContent={
               project.architecture?.length ? (
-                <ul className="space-y-1.5 text-xs font-mono text-[#D4D6CA]">
+                <ul className="space-y-1.5 text-xs font-mono text-[#C3C5B8]">
                   {project.architecture.slice(0, 3).map((step, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="text-[#C7F04A] font-bold">0{i + 1}.</span>
@@ -321,12 +321,12 @@ function FeaturedProjectComponent({
                     />
                   ) : (
                     <div className="w-full aspect-[16/10] flex items-center justify-center p-6 text-center bg-[#171B14]">
-                      <span className="font-mono text-xs text-[#B5B8AA]">{project.title}</span>
+                      <span className="font-mono text-xs text-[#A6A99A]">{project.title}</span>
                     </div>
                   )}
                 </motion.div>
               </AnimatePresence>
-              <div className="px-4 py-2.5 border-t border-[#3A4031] text-[11px] font-mono text-[#B5B8AA]">
+              <div className="px-4 py-2.5 border-t border-[#3A4031] text-[11px] font-mono text-[#A6A99A]">
                 {media.caption}
               </div>
             </div>
@@ -338,16 +338,16 @@ function FeaturedProjectComponent({
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                 Implementation
               </span>
-              <span className="text-[#B5B8AA]">{project.githubRepoName}</span>
+              <span className="text-[#A6A99A]">{project.githubRepoName}</span>
             </div>
-            <p className="text-xs sm:text-sm text-[#EAEAE1]/85 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#E9EBDD]/85 leading-relaxed font-sans">
               {project.implementation || project.whatIBuilt}
             </p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-[10px] bg-[#171B14] border border-[#3A4031] space-y-3">
             <div className="flex items-center justify-between border-b border-[#3A4031] pb-2.5 text-xs font-mono">
-              <span className="uppercase tracking-wider text-[#B5B8AA] font-semibold">
+              <span className="uppercase tracking-wider text-[#A6A99A] font-semibold">
                 Repository Metrics
               </span>
               <span className="text-[#C7F04A] font-semibold">Verified Sync</span>
@@ -355,7 +355,7 @@ function FeaturedProjectComponent({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
               <div className="p-3 rounded-[6px] bg-[#1D201A] border border-[#3A4031]">
-                <span className="text-[11px] font-mono text-[#B5B8AA] uppercase block">Primary Stack</span>
+                <span className="text-[11px] font-mono text-[#A6A99A] uppercase block">Primary Stack</span>
                 <div className="flex items-center gap-1.5 pt-1">
                   <span
                     className="w-2.5 h-2.5 rounded-full shrink-0 inline-block"
@@ -366,15 +366,15 @@ function FeaturedProjectComponent({
               </div>
 
               <div className="p-3 rounded-[6px] bg-[#1D201A] border border-[#3A4031]">
-                <span className="text-[11px] font-mono text-[#B5B8AA] uppercase block">Last Push</span>
-                <div className="flex items-center gap-1.5 pt-1 text-xs font-mono text-[#EAEAE1]">
+                <span className="text-[11px] font-mono text-[#A6A99A] uppercase block">Last Push</span>
+                <div className="flex items-center gap-1.5 pt-1 text-xs font-mono text-[#E9EBDD]">
                   <Calendar className="w-3 h-3 text-[#C7F04A] shrink-0" aria-hidden="true" />
                   <span className="truncate">{lastUpdated}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-[6px] bg-[#1D201A] border border-[#3A4031]">
-                <span className="text-[11px] font-mono text-[#B5B8AA] uppercase block">Stars</span>
+                <span className="text-[11px] font-mono text-[#A6A99A] uppercase block">Stars</span>
                 <div className="flex items-center gap-1.5 pt-1">
                   <Star className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
                   <span className="text-xs font-mono font-bold text-[#F2F1E8]">{starsCount}</span>
@@ -382,7 +382,7 @@ function FeaturedProjectComponent({
               </div>
 
               <div className="p-3 rounded-[6px] bg-[#1D201A] border border-[#3A4031]">
-                <span className="text-[11px] font-mono text-[#B5B8AA] uppercase block">Forks</span>
+                <span className="text-[11px] font-mono text-[#A6A99A] uppercase block">Forks</span>
                 <div className="flex items-center gap-1.5 pt-1">
                   <GitFork className="w-3.5 h-3.5 text-[#C7F04A]" aria-hidden="true" />
                   <span className="text-xs font-mono font-bold text-[#F2F1E8]">{forksCount}</span>

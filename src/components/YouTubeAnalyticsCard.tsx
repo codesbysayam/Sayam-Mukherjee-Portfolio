@@ -14,16 +14,28 @@ import {
   type YouTubeChannelAnalytics,
   type YouTubeMetricSnapshot,
 } from "../data/youtubeAnalytics";
+import { RollingNumber } from "../motion/Reveal";
 
 interface YouTubeAnalyticsCardProps {
   channel: YouTubeChannelAnalytics;
   className?: string;
 }
 
+interface ResolvedMetricDisplay {
+  text: string;
+  isAvailable: boolean;
+  rolling?: {
+    value: number;
+    decimals?: number;
+    suffix?: string;
+    locale?: string;
+  };
+}
+
 function displayMetric(
   metric: YouTubeMetricSnapshot | null,
   suffix = ""
-): { text: string; isAvailable: boolean } {
+): ResolvedMetricDisplay {
   if (!metric) return { text: "Not available", isAvailable: false };
 
   const display =
@@ -34,9 +46,34 @@ function displayMetric(
 
   if (display === null) return { text: "Not available", isAvailable: false };
 
+  let rolling: ResolvedMetricDisplay["rolling"];
+  if (typeof metric.value === "number" && Number.isFinite(metric.value)) {
+    const compactMatch = metric.displayValue?.match(/^(\d+(?:\.\d+)?)K$/);
+    if (compactMatch) {
+      const num = Number(compactMatch[1]);
+      const decimals = compactMatch[1].includes(".")
+        ? compactMatch[1].split(".")[1].length
+        : 0;
+      rolling = {
+        value: num,
+        decimals,
+        suffix: suffix ? `K ${suffix}` : "K",
+        locale: "en-US",
+      };
+    } else if (!metric.displayValue || /^[\d,]+$/.test(metric.displayValue)) {
+      rolling = {
+        value: metric.value,
+        decimals: 0,
+        suffix: suffix ? ` ${suffix}` : "",
+        locale: "en-US",
+      };
+    }
+  }
+
   return {
     text: suffix ? `${display} ${suffix}` : display,
     isAvailable: true,
+    rolling,
   };
 }
 
@@ -52,11 +89,15 @@ function MetricTile({
   label,
   value,
   isAvailable,
+  rolling,
+  delayMs = 0,
   icon: Icon,
 }: {
   label: string;
   value: string;
   isAvailable: boolean;
+  rolling?: ResolvedMetricDisplay["rolling"];
+  delayMs?: number;
   icon?: React.ComponentType<{ className?: string }>;
 }) {
   return (
@@ -78,7 +119,17 @@ function MetricTile({
             : "text-[var(--text-faint)] font-mono text-xs italic font-normal"
         }`}
       >
-        {value}
+        {isAvailable && rolling ? (
+          <RollingNumber
+            value={rolling.value}
+            decimals={rolling.decimals}
+            suffix={rolling.suffix}
+            locale={rolling.locale}
+            delayMs={delayMs}
+          />
+        ) : (
+          value
+        )}
       </span>
     </div>
   );
@@ -178,6 +229,8 @@ export function YouTubeAnalyticsCard({
             label="Total Channel Views"
             value={totalViews.text}
             isAvailable={totalViews.isAvailable}
+            rolling={totalViews.rolling}
+            delayMs={0}
             icon={Eye}
           />
           <div
@@ -223,18 +276,24 @@ export function YouTubeAnalyticsCard({
             label="Period Views"
             value={periodViews.text}
             isAvailable={periodViews.isAvailable}
+            rolling={periodViews.rolling}
+            delayMs={40}
             icon={Eye}
           />
           <MetricTile
             label="Watch Time"
             value={watchTime.text}
             isAvailable={watchTime.isAvailable}
+            rolling={watchTime.rolling}
+            delayMs={90}
             icon={Clock}
           />
           <MetricTile
             label="Subscribers Gained"
             value={subGained.text}
             isAvailable={subGained.isAvailable}
+            rolling={subGained.rolling}
+            delayMs={130}
             icon={Users}
           />
         </div>
@@ -264,18 +323,24 @@ export function YouTubeAnalyticsCard({
             label="Realtime Subscribers"
             value={realtimeSubs.text}
             isAvailable={realtimeSubs.isAvailable}
+            rolling={realtimeSubs.rolling}
+            delayMs={0}
             icon={Users}
           />
           <MetricTile
             label="Views (Last 48 Hours)"
             value={last48hViews.text}
             isAvailable={last48hViews.isAvailable}
+            rolling={last48hViews.rolling}
+            delayMs={60}
             icon={Eye}
           />
           <MetricTile
             label="Engaged Views"
             value={engagedViews.text}
             isAvailable={engagedViews.isAvailable}
+            rolling={engagedViews.rolling}
+            delayMs={120}
             icon={Sparkles}
           />
         </div>

@@ -2,6 +2,7 @@ import React from "react";
 import { Youtube, ExternalLink, CheckCircle2, History, AlertCircle } from "lucide-react";
 import type { YouTubeChannel } from "../types/youtube";
 import { formatYouTubeStat, getSubscriberDisplayInfo } from "../utils/formatYouTubeStats";
+import { RollingNumber } from "../motion/Reveal";
 
 interface YouTubeChannelCardProps {
   channel: YouTubeChannel;
@@ -148,7 +149,19 @@ export const YouTubeChannelCard: React.FC<YouTubeChannelCardProps> = ({
               {subInfo.label}
             </span>
             <span className="block font-display text-xs sm:text-sm font-bold text-[var(--text)] tabular-nums truncate">
-              {loading ? "..." : subInfo.value}
+              {loading ? (
+                "..."
+              ) : typeof subInfo.rawValue === "number" ? (
+                <RollingNumber
+                  value={subInfo.rawValue}
+                  formatter={(v) =>
+                    `${formatYouTubeStat(v)}${subInfo.isHistorical ? "+" : ""}`
+                  }
+                  delayMs={0}
+                />
+              ) : (
+                subInfo.value
+              )}
             </span>
           </div>
 
@@ -157,7 +170,17 @@ export const YouTubeChannelCard: React.FC<YouTubeChannelCardProps> = ({
               Total Views
             </span>
             <span className="block font-display text-xs sm:text-sm font-bold text-[var(--text)] tabular-nums truncate">
-              {loading ? "..." : formatYouTubeStat(channel.totalViews)}
+              {loading ? (
+                "..."
+              ) : typeof channel.totalViews === "number" ? (
+                <RollingNumber
+                  value={channel.totalViews}
+                  formatter={(v) => formatYouTubeStat(v)}
+                  delayMs={60}
+                />
+              ) : (
+                formatYouTubeStat(channel.totalViews)
+              )}
             </span>
           </div>
 
@@ -166,7 +189,17 @@ export const YouTubeChannelCard: React.FC<YouTubeChannelCardProps> = ({
               Videos
             </span>
             <span className="block font-display text-xs sm:text-sm font-bold text-[var(--text)] tabular-nums truncate">
-              {loading ? "..." : formatYouTubeStat(channel.videoCount)}
+              {loading ? (
+                "..."
+              ) : typeof channel.videoCount === "number" ? (
+                <RollingNumber
+                  value={channel.videoCount}
+                  formatter={(v) => formatYouTubeStat(v)}
+                  delayMs={120}
+                />
+              ) : (
+                formatYouTubeStat(channel.videoCount)
+              )}
             </span>
           </div>
         </div>

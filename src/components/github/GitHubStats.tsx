@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import { FolderGit2, Star, GitFork, Activity, CheckCircle2 } from "lucide-react";
 import { GitHubStats as IGitHubStats } from "../../data/githubTypes";
-import { StaggerGroup, StaggerItem } from "../../motion/Reveal";
+import { RollingNumber, StaggerGroup, StaggerItem } from "../../motion/Reveal";
 
 interface GitHubStatsProps {
   stats: IGitHubStats;
@@ -73,7 +73,7 @@ export const GitHubStats = memo(function GitHubStats({ stats }: GitHubStatsProps
 
   return (
     <StaggerGroup stagger={0.04} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {cards.map((card) => {
+      {cards.map((card, index) => {
         const Icon = card.icon;
         return (
           <StaggerItem key={card.id} className="h-full">
@@ -93,7 +93,7 @@ export const GitHubStats = memo(function GitHubStats({ stats }: GitHubStatsProps
 
               <div className="space-y-1">
                 <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] font-display tabular-nums tracking-tight">
-                  {card.value}
+                  <RollingNumber value={card.value} delayMs={index * 60} />
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] font-sans truncate">
                   {card.subtext}

@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import { ExternalLink, Calendar, Users, UserCheck, ShieldCheck, FolderGit2 } from "lucide-react";
 import { GitHubStats } from "../../data/githubTypes";
-import { EditorialReveal } from "../../motion/Reveal";
+import { EditorialReveal, RollingNumber } from "../../motion/Reveal";
 
 interface GitHubOverviewProps {
   stats: GitHubStats;
@@ -76,7 +76,7 @@ export const GitHubOverview = memo(function GitHubOverview({ stats }: GitHubOver
               <span className="flex items-center gap-1.5">
                 <FolderGit2 className="w-3.5 h-3.5 text-[var(--text-faint)]" />
                 <strong className="text-[var(--text)] font-semibold tabular-nums">
-                  {stats.publicRepos}
+                  <RollingNumber value={stats.publicRepos} immediate />
                 </strong>{" "}
                 public repos
               </span>
@@ -84,7 +84,7 @@ export const GitHubOverview = memo(function GitHubOverview({ stats }: GitHubOver
               <span className="flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 text-[var(--text-faint)]" />
                 <strong className="text-[var(--text)] font-semibold tabular-nums">
-                  {stats.followers}
+                  <RollingNumber value={stats.followers} delayMs={60} immediate />
                 </strong>{" "}
                 {stats.followers === 1 ? "follower" : "followers"}
               </span>
@@ -92,7 +92,7 @@ export const GitHubOverview = memo(function GitHubOverview({ stats }: GitHubOver
               <span className="flex items-center gap-1.5">
                 <UserCheck className="w-3.5 h-3.5 text-[var(--text-faint)]" />
                 <strong className="text-[var(--text)] font-semibold tabular-nums">
-                  {stats.following}
+                  <RollingNumber value={stats.following} delayMs={120} immediate />
                 </strong>{" "}
                 following
               </span>

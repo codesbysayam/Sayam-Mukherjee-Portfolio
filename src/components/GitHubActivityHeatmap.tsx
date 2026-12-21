@@ -13,6 +13,7 @@ import {
   VERIFIED_GITHUB_FALLBACK,
 } from "../services/github";
 import { usePortfolio } from "../context/PortfolioContext";
+import { RollingNumber } from "../motion/Reveal";
 
 export interface GitHubActivityHeatmapProps {
   username?: string;
@@ -128,14 +129,14 @@ export function GitHubActivityHeatmapComponent({
       .text((d) => d.label);
 
     const colorScale = (level: number, count: number) => {
-      if (count === 0) return isDark ? "#262922" : "#EAEAE1";
+      if (count === 0) return isDark ? "#262922" : "#E9EBDD";
       if (level === 1 || count <= 2) return isDark ? "#3B4229" : "#D2D7BD";
       if (level === 2 || count <= 5) return isDark ? "#5C683B" : "#9BA86F";
       if (level === 3 || count <= 8) return isDark ? "#879E36" : "#A9C52F";
       return "#C7F04A";
     };
 
-    const emptyStroke = isDark ? "#3A4031" : "#D6D7CC";
+    const emptyStroke = isDark ? "#3A4031" : "#D6D9C9";
     const filledStroke = isDark ? "#A9C52F" : "#9DBB32";
     const hoverStroke = isDark ? "#C7F04A" : "#1D201A";
 
@@ -262,7 +263,11 @@ export function GitHubActivityHeatmapComponent({
             CONTRIBUTIONS (2026)
           </span>
           <span className="text-xl font-extrabold text-[var(--accent)] font-display tabular-nums mt-1 block">
-            {statsData.totalContributionsThisYear ?? "—"}
+            {typeof statsData.totalContributionsThisYear === "number" ? (
+              <RollingNumber value={statsData.totalContributionsThisYear} delayMs={0} />
+            ) : (
+              "—"
+            )}
           </span>
           <span className="text-[11px] text-[var(--text-faint)] font-mono">
             Public GitHub telemetry
@@ -277,7 +282,7 @@ export function GitHubActivityHeatmapComponent({
             PUBLIC REPOSITORIES
           </span>
           <span className="text-xl font-extrabold text-[var(--text)] font-display tabular-nums mt-1 block">
-            {statsData.publicRepos}
+            <RollingNumber value={statsData.publicRepos} delayMs={60} />
           </span>
           <span className="text-[11px] text-[var(--text-faint)] font-mono">
             Verified public repos
@@ -292,7 +297,7 @@ export function GitHubActivityHeatmapComponent({
             CURRENT STREAK
           </span>
           <span className="text-xl font-extrabold text-[var(--text)] font-display tabular-nums mt-1 block">
-            {statsData.currentStreak ?? 0}{" "}
+            <RollingNumber value={statsData.currentStreak ?? 0} delayMs={120} />{" "}
             {statsData.currentStreak === 1 ? "day" : "days"}
           </span>
           <span className="text-[11px] text-[var(--text-faint)] font-mono">
@@ -308,7 +313,7 @@ export function GitHubActivityHeatmapComponent({
             LONGEST STREAK
           </span>
           <span className="text-xl font-extrabold text-[var(--accent)] font-display tabular-nums mt-1 block">
-            {statsData.longestStreak ?? 0}{" "}
+            <RollingNumber value={statsData.longestStreak ?? 0} delayMs={180} />{" "}
             {statsData.longestStreak === 1 ? "day" : "days"}
           </span>
           <span className="text-[11px] text-[var(--text-faint)] font-mono">
@@ -356,7 +361,7 @@ export function GitHubActivityHeatmapComponent({
             <span
               className="w-2.5 h-2.5 rounded-[2px] border"
               style={{
-                backgroundColor: isDark ? "#262922" : "#EAEAE1",
+                backgroundColor: isDark ? "#262922" : "#E9EBDD",
                 borderColor: "var(--border)",
               }}
             />
@@ -453,7 +458,7 @@ export function MiniActivityHeatmap({
       </div>
       <div className="grid grid-cols-12 gap-1 py-1">
         {Array.from({ length: 48 }).map((_, i) => {
-          const shades = ["#EAEAE1", "#D2D7BD", "#A9C52F", "#C7F04A"];
+          const shades = ["#E9EBDD", "#D2D7BD", "#A9C52F", "#C7F04A"];
           const level = i % 7 === 0 ? 3 : i % 3 === 0 ? 2 : i % 2 === 0 ? 1 : 0;
           return (
             <div

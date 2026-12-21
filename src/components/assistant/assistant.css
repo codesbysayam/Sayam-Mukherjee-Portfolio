@@ -11,8 +11,8 @@
   --assistant-surface-hover: var(--surface-3);
   --assistant-text: var(--text);
   --assistant-muted: var(--text-muted);
-  --assistant-accent: #53651F;
-  --assistant-signal: #C7F04A;
+  --assistant-accent: var(--accent);
+  --assistant-signal: var(--accent-signal);
 }
 
 .assistant-window {

@@ -12,6 +12,7 @@ import {
 import GitHubStats from "./GitHubStats";
 import { fetchLeetCodeStats, LeetCodeStatsData, VERIFIED_LEETCODE_FALLBACK } from "../services/leetcode";
 import { fetchCodolioProfile, VERIFIED_CODOLIO_DATA } from "../services/codolio";
+import { RollingNumber } from "../motion/Reveal";
 
 export default function CodingProfiles() {
   const [activeTab, setActiveTab] = useState<"github" | "leetcode" | "codolio" | "linkedin">("github");
@@ -109,7 +110,7 @@ export default function CodingProfiles() {
               </div>
             </div>
             <span className="text-[11px] font-mono font-semibold tabular-nums shrink-0">
-              {leetcodeData.totalSolved} Solved
+              <RollingNumber value={leetcodeData.totalSolved} /> Solved
             </span>
           </button>
 
@@ -203,7 +204,7 @@ export default function CodingProfiles() {
                     Total Solved
                   </span>
                   <span className="text-2xl font-bold text-[var(--text)] block mt-1 font-display">
-                    {leetcodeData.totalSolved}
+                    <RollingNumber value={leetcodeData.totalSolved} immediate delayMs={0} />
                   </span>
                   <span className="text-[11px] text-[var(--text-faint)] font-mono">Verified count</span>
                 </div>
@@ -212,7 +213,7 @@ export default function CodingProfiles() {
                     Easy
                   </span>
                   <span className="text-2xl font-bold text-[var(--success)] block mt-1 font-display">
-                    {leetcodeData.easySolved}
+                    <RollingNumber value={leetcodeData.easySolved} immediate delayMs={60} />
                   </span>
                   <span className="text-[11px] text-[var(--text-faint)] font-mono">Foundations</span>
                 </div>
@@ -221,7 +222,7 @@ export default function CodingProfiles() {
                     Medium
                   </span>
                   <span className="text-2xl font-bold text-[var(--warning)] block mt-1 font-display">
-                    {leetcodeData.mediumSolved}
+                    <RollingNumber value={leetcodeData.mediumSolved} immediate delayMs={120} />
                   </span>
                   <span className="text-[11px] text-[var(--text-faint)] font-mono">Intuition</span>
                 </div>
@@ -230,7 +231,7 @@ export default function CodingProfiles() {
                     Hard
                   </span>
                   <span className="text-2xl font-bold text-[var(--danger)] block mt-1 font-display">
-                    {leetcodeData.hardSolved}
+                    <RollingNumber value={leetcodeData.hardSolved} immediate delayMs={180} />
                   </span>
                   <span className="text-[11px] text-[var(--text-faint)] font-mono">Optimization</span>
                 </div>

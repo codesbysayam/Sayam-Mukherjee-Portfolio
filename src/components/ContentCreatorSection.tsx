@@ -6,7 +6,7 @@ import { youtubeChannels } from "../data/channels";
 import { YouTubeChannelCard } from "./YouTubeChannelCard";
 import { YouTubeChannelAnalyticsSection } from "./YouTubeAnalyticsCard";
 import { getCreatorSummary } from "../utils/contentCreatorStats";
-import { StaggerGroup, StaggerItem } from "../motion/Reveal";
+import { RollingNumber, StaggerGroup, StaggerItem } from "../motion/Reveal";
 import { ContourBackground } from "./motion/ContourBackground";
 import { MotionSlider } from "./motion/MotionSlider";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -121,7 +121,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
             className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t pt-6"
             style={{ borderColor: "var(--border)" }}
           >
-            {creatorSummary.map((metric) => (
+            {creatorSummary.map((metric, idx) => (
               <StaggerItem key={metric.label} className="h-full">
                 <article
                   className="min-w-0 h-full rounded-[8px] border p-4 transition-colors hover:border-[var(--border-strong)]"
@@ -134,7 +134,15 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                     {metric.label}
                   </p>
                   <p className="mt-2 break-words text-2xl font-extrabold text-[var(--text)] font-display tabular-nums">
-                    {metric.value}
+                    {typeof metric.numericValue === "number" ? (
+                      <RollingNumber
+                        value={metric.numericValue}
+                        locale="en-IN"
+                        delayMs={idx * 60}
+                      />
+                    ) : (
+                      metric.value
+                    )}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)] font-mono">
                     {metric.detail}
@@ -163,7 +171,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
             <h3 className="text-lg font-bold text-[#F2F1E8] font-display tracking-tight">
               Exploring Travel &amp; Culture
             </h3>
-            <p className="text-xs text-[#D4D6CA] leading-relaxed">
+            <p className="text-xs text-[#C3C5B8] leading-relaxed">
               An educational channel focused on travel metrics, geographical culture, knowledge extraction, and dynamic landscape explorations. Scaled organically to an archive of 10,000+ subscribers (2023–2026).
             </p>
 
@@ -278,7 +286,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Watch ${video.title} on YouTube`}
-                  className="w-12 h-12 rounded-full bg-[#C7F04A] text-[#1D201A] flex items-center justify-center hover:scale-105 active:scale-95 active:bg-[#9DBB32] transition-transform cursor-pointer shadow-lg"
+                  className="w-12 h-12 rounded-full bg-[#C7F04A] text-[#1D201A] flex items-center justify-center hover:scale-105 active:scale-95 active:bg-[#A9C52F] transition-transform cursor-pointer shadow-lg"
                 >
                   <Play className="w-5 h-5 ml-0.5" />
                 </a>
@@ -351,7 +359,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 Lifetime Views
               </span>
               <span className="text-base sm:text-lg font-bold text-[var(--text)] font-display tabular-nums block mt-1">
-                153,049
+                <RollingNumber value={153049} locale="en-US" delayMs={0} />
               </span>
               <span className="text-[11px] font-mono text-[var(--text-faint)] mt-0.5 block">
                 Overview Header
@@ -368,7 +376,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 Subscribers
               </span>
               <span className="text-base sm:text-lg font-bold text-[var(--text)] font-display tabular-nums block mt-1">
-                1,305
+                <RollingNumber value={1305} locale="en-US" delayMs={50} />
               </span>
               <span className="text-[11px] font-mono text-[var(--text-faint)] mt-0.5 block">
                 Realtime Panel
@@ -385,7 +393,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 Watch Time
               </span>
               <span className="text-base sm:text-lg font-bold text-[var(--text)] font-display tabular-nums block mt-1">
-                3.5K hrs
+                <RollingNumber value={3.5} decimals={1} suffix="K hrs" locale="en-US" delayMs={100} />
               </span>
               <span className="text-[11px] font-mono text-[var(--text-faint)] mt-0.5 block">
                 13 Jan – 21 Oct
@@ -419,7 +427,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 Views (48h)
               </span>
               <span className="text-base sm:text-lg font-bold text-[var(--text)] font-display tabular-nums block mt-1">
-                1,967
+                <RollingNumber value={1967} locale="en-US" delayMs={180} />
               </span>
               <span className="text-[11px] font-mono text-[var(--text-faint)] mt-0.5 block">
                 Realtime Metric
@@ -436,7 +444,7 @@ function ContentCreatorSection({ onBack }: ContentCreatorSectionProps) {
                 Engaged Views
               </span>
               <span className="text-base sm:text-lg font-bold text-[var(--accent)] font-display tabular-nums block mt-1">
-                1,200
+                <RollingNumber value={1200} locale="en-US" delayMs={230} />
               </span>
               <span className="text-[11px] font-mono text-[var(--text-faint)] mt-0.5 block">
                 Realtime Panel

@@ -274,6 +274,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
     lastSentForEntry: boolean;
   } | null>(null);
   const lastTrackedPageRef = useRef<{ page: string; ts: number } | null>(null);
+  const pendingPageRef = useRef<string | null>(null);
 
   const applyTheme = useCallback((t: "dark" | "light") => {
     if (typeof document === "undefined") return;
@@ -536,6 +537,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
 
   // Privacy & consent-respecting analytics tracking
   const trackVisit = useCallback((page: string) => {
+    pendingPageRef.current = page;
     if (!isAnalyticsAllowed()) return;
 
     const now = Date.now();
@@ -593,8 +595,42 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({
         source,
         durationSec: 0,
       }),
-    }).catch(() => {});
+    })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const data = (await res.json().catch(() => null)) as {
+          totalVisits?: number;
+        } | null;
+        if (
+          typeof window !== "undefined" &&
+          typeof data?.totalVisits === "number"
+        ) {
+          window.dispatchEvent(
+            new CustomEvent("sayam_analytics_visit_recorded", {
+              detail: { totalVisits: data.totalVisits },
+            })
+          );
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onConsentUpdated = () => {
+      if (
+        isAnalyticsAllowed() &&
+        pendingPageRef.current &&
+        activePageRef.current?.page !== pendingPageRef.current
+      ) {
+        trackVisit(pendingPageRef.current);
+      }
+    };
+    window.addEventListener("sayam_consent_updated", onConsentUpdated);
+    return () => {
+      window.removeEventListener("sayam_consent_updated", onConsentUpdated);
+    };
+  }, [trackVisit]);
 
   // Build fresh Bearer auth headers for server admin endpoints
   const getAdminHeaders = async (): Promise<Record<string, string> | null> => {

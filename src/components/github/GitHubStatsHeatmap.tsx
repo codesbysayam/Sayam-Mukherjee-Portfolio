@@ -4,7 +4,7 @@ import { scaleBand, scaleThreshold } from "d3-scale";
 import { Activity, Calendar, Flame } from "lucide-react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { GitHubContributionWeek } from "../../data/githubTypes";
-import { EditorialReveal } from "../../motion/Reveal";
+import { EditorialReveal, RollingNumber } from "../../motion/Reveal";
 import { usePrefersReducedMotion } from "../../motion/tokens";
 
 export interface ContributionDayDatum {
@@ -522,8 +522,8 @@ export const GitHubStatsHeatmap = memo(function GitHubStatsHeatmap({
                 className="text-xs font-mono tabular-nums opacity-75"
                 id={descId}
               >
-                · {grid.total.toLocaleString()} contributions across{" "}
-                {grid.weekCount} weeks
+                · <RollingNumber value={grid.total} /> contributions across{" "}
+                <RollingNumber value={grid.weekCount} delayMs={60} /> weeks
               </span>
             </div>
             {subtitle && (
@@ -592,7 +592,9 @@ export const GitHubStatsHeatmap = memo(function GitHubStatsHeatmap({
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-[11px] opacity-80 tabular-nums">
-            <span>{grid.activeDays} active days</span>
+            <span>
+              <RollingNumber value={grid.activeDays} delayMs={60} /> active days
+            </span>
             {grid.peakDay && (
               <span className="inline-flex items-center gap-1">
                 <Flame
@@ -602,7 +604,7 @@ export const GitHubStatsHeatmap = memo(function GitHubStatsHeatmap({
                   }}
                   aria-hidden="true"
                 />
-                Peak: {grid.peakDay.count} ({grid.peakDay.date})
+                Peak: <RollingNumber value={grid.peakDay.count} delayMs={120} /> ({grid.peakDay.date})
               </span>
             )}
           </div>

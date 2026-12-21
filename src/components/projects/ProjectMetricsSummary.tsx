@@ -17,7 +17,7 @@ export function ProjectMetricsSummary({ metrics, projectName, darkSurface = fals
     : "p-3 rounded-[6px] bg-[var(--surface-2)] border border-[var(--border)] space-y-1";
 
   const labelClass = darkSurface
-    ? "text-[11px] font-mono text-[#B5B8AA] flex items-center gap-1"
+    ? "text-[11px] font-mono text-[#A6A99A] flex items-center gap-1"
     : "text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1";
 
   const valueClass = darkSurface
@@ -33,7 +33,7 @@ export function ProjectMetricsSummary({ metrics, projectName, darkSurface = fals
           <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
           Technical Effort &amp; Metrics Summary
         </h4>
-        <span className={`text-[11px] font-mono ${darkSurface ? "text-[#B5B8AA]" : "text-[var(--text-muted)]"}`}>
+        <span className={`text-[11px] font-mono ${darkSurface ? "text-[#A6A99A]" : "text-[var(--text-muted)]"}`}>
           {projectName || "Engineering Telemetry"}
         </span>
       </div>

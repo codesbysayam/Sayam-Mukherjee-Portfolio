@@ -427,21 +427,21 @@ export function JournalDetail({ slug, onBack, onSelectEntry }: JournalDetailProp
                     )}
 
                     {section.codeSnippet && (
-                      <div className="my-5 rounded-[8px] border border-[var(--border-strong)] bg-[#171B16] text-[#F2F1E8] overflow-hidden">
+                      <div className="my-5 rounded-[8px] border border-[var(--border-strong)] bg-[#171B14] text-[#F2F1E8] overflow-hidden">
                         <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[#3A4031] bg-[#1F241D] text-[11px] font-mono">
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="text-[#C7F04A] font-bold uppercase">
                               {section.codeSnippet.language}
                             </span>
                             <span className="text-[#92988A]" aria-hidden="true">·</span>
-                            <span className="truncate text-[#EAE9DF]">
+                            <span className="truncate text-[#F2F1E8]">
                               {section.codeSnippet.title}
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleCopyCode(section.codeSnippet!.code, idx)}
-                            className="inline-flex items-center gap-1 min-h-[36px] [@media(pointer:coarse)]:min-h-[44px] px-2.5 py-1 rounded-[4px] border border-[#3A4031] hover:border-[#C7F04A] text-[#EAE9DF] hover:text-[#C7F04A] transition-colors cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 min-h-[36px] [@media(pointer:coarse)]:min-h-[44px] px-2.5 py-1 rounded-[4px] border border-[#3A4031] hover:border-[#C7F04A] text-[#F2F1E8] hover:text-[#C7F04A] transition-colors cursor-pointer shrink-0"
                             aria-label={`Copy ${section.codeSnippet.title} snippet`}
                           >
                             {copiedCodeIdx === idx ? (

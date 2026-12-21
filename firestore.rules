@@ -223,6 +223,33 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Public Real-Time Aggregate Site Statistics (zero PII; atomic +1 counter only)
+    function isValidSiteStatsCreate(data, docId) {
+      return docId == 'public' &&
+        data.keys().hasAll(['totalVisits', 'updatedAt']) &&
+        data.keys().hasOnly(['totalVisits', 'updatedAt']) &&
+        data.totalVisits is int &&
+        data.totalVisits == 1 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidSiteStatsUpdate(data, prev, docId) {
+      return docId == 'public' &&
+        data.keys().hasOnly(['totalVisits', 'updatedAt']) &&
+        data.diff(prev).affectedKeys().hasOnly(['totalVisits', 'updatedAt']) &&
+        prev.totalVisits is int &&
+        data.totalVisits is int &&
+        data.totalVisits == prev.totalVisits + 1 &&
+        data.updatedAt == request.time;
+    }
+
+    match /site_stats/{docId} {
+      allow get: if docId == 'public';
+      allow list, delete: if false;
+      allow create: if isValidSiteStatsCreate(incoming(), docId);
+      allow update: if isValidSiteStatsUpdate(incoming(), existing(), docId);
+    }
+
     // Admin Allowlist
     match /admins/{uid} {
       allow read: if isAdmin() || (isEmailVerified() && request.auth.uid == uid);
