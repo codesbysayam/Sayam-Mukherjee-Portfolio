@@ -532,7 +532,7 @@ function AppContent() {
           }`}
         >
           <div
-            className="header-inner w-full flex items-center justify-between gap-3 sm:gap-4 min-h-[62px] sm:min-h-[72px]"
+            className="header-inner w-full flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 min-h-[62px] sm:min-h-[72px]"
             style={{
               width: "min(100%, var(--content-max, 1440px))",
               marginInline: "auto",
@@ -543,24 +543,24 @@ function AppContent() {
             <button
               type="button"
               onClick={() => navigateToTab("home")}
-              className="flex items-center gap-2.5 text-left min-w-0 shrink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] py-1 min-h-[44px] active:opacity-80 active:scale-[0.98] transition-all group"
+              className="flex items-center gap-2 sm:gap-2.5 text-left min-w-0 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] py-1 min-h-[44px] active:opacity-80 active:scale-[0.98] transition-all group"
               aria-label="Sayam Mukherjee Home"
             >
               <span className="w-8 h-8 rounded-[6px] bg-[var(--accent-fill)] text-[var(--accent-contrast)] font-display font-extrabold text-xs flex items-center justify-center tracking-tight shrink-0 transition-transform duration-200 group-hover:scale-105">
                 SM
               </span>
-              <span className="hidden md:inline lg:hidden font-display text-sm font-extrabold tracking-[0.04em] uppercase text-[var(--text)] leading-none">
+              <span className="header-brand-short font-display text-xs sm:text-sm font-extrabold tracking-[0.04em] uppercase text-[var(--text)] leading-none whitespace-nowrap">
                 Sayam
               </span>
-              <span className="md:hidden lg:inline font-display text-xs sm:text-sm xl:text-base font-extrabold tracking-[0.04em] uppercase text-[var(--text)] leading-none truncate">
+              <span className="header-brand-full font-display text-xs sm:text-sm xl:text-[15px] font-extrabold tracking-[0.04em] uppercase text-[var(--text)] leading-none whitespace-nowrap">
                 Sayam Mukherjee
               </span>
             </button>
 
-            {/* Tablet Hybrid Navigation (768px - 1023px) */}
+            {/* Tablet Hybrid Navigation (768px - 1119px) */}
             <nav
               aria-label="Tablet primary navigation"
-              className="hidden md:flex lg:hidden items-center gap-2 shrink-0"
+              className="header-nav-tablet items-center gap-1 min-[900px]:gap-2 shrink-0"
             >
               {NAVIGATION.filter((tab) =>
                 ["home", "projects", "skills", "journal"].includes(tab.id)
@@ -572,7 +572,7 @@ function AppContent() {
                     type="button"
                     onClick={() => navigateToTab(tab.id as TabType)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative min-h-[44px] px-2.5 text-[12.5px] font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] active:scale-[0.97] ${
+                    className={`relative min-h-[44px] px-2 min-[900px]:px-2.5 text-[12px] min-[900px]:text-[12.5px] font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-[4px] active:scale-[0.97] ${
                       isActive
                         ? "text-[var(--text)]"
                         : "text-[var(--text-muted)] hover:text-[var(--text)]"
@@ -591,10 +591,10 @@ function AppContent() {
               })}
             </nav>
 
-            {/* Full Inline Navigation (1024px+ Tablet Landscape & Desktop) */}
+            {/* Full Inline Navigation (1120px+ Desktop) */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-3 xl:gap-5 shrink-0"
+              className="header-nav-desktop items-center gap-3 xl:gap-4 2xl:gap-5 shrink-0"
             >
               {NAVIGATION.filter((tab) => tab.id !== "contact").map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -630,12 +630,12 @@ function AppContent() {
                 <button
                   type="button"
                   onClick={() => setIsCommandMenuOpen(true)}
-                  className="hidden sm:flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-2.5 border border-[var(--border-strong)] rounded-[6px] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--text)] active:bg-[var(--surface)] transition-colors cursor-pointer"
+                  className="hidden sm:flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 border border-[var(--border-strong)] rounded-[6px] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--text)] active:bg-[var(--surface)] transition-colors cursor-pointer"
                   title="Search Workspace (Ctrl+K or ⌘K)"
                   aria-label="Search Workspace"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                  <span className="hidden xl:inline">⌘K</span>
+                  <Search className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden 2xl:inline">⌘K</span>
                 </button>
               </InteractiveMotion>
 
@@ -679,12 +679,12 @@ function AppContent() {
                 <button
                   type="button"
                   onClick={() => setIsResumeModalOpen(true)}
-                  className="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 xl:px-3 border border-[var(--border-strong)] rounded-[6px] text-xs font-semibold text-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] active:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                  className="header-resume-btn items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 2xl:px-3 border border-[var(--border-strong)] rounded-[6px] text-xs font-semibold text-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] active:bg-[var(--surface-3)] transition-colors cursor-pointer"
                   aria-label="Open official verified resume viewer"
                   title="View Verified Résumé"
                 >
                   <ResumeGlyph className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden xl:inline">Résumé</span>
+                  <span className="hidden 2xl:inline">Résumé</span>
                 </button>
               </InteractiveMotion>
 
@@ -692,7 +692,7 @@ function AppContent() {
                 <button
                   type="button"
                   onClick={() => navigateToTab("contact")}
-                  className={`hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 xl:px-4 rounded-[6px] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 xl:px-3.5 rounded-[6px] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
                     activeTab === "contact"
                       ? "bg-[var(--text)] text-[var(--bg)]"
                       : "bg-[var(--accent-fill)] text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)]"
@@ -709,11 +709,11 @@ function AppContent() {
                   onClick={() => setIsMenuOpen(true)}
                   aria-expanded={isMenuOpen}
                   aria-controls="fullscreen-navigation-overlay"
-                  className="min-h-[44px] min-w-[44px] px-2.5 xl:px-3 flex items-center justify-center gap-2 border border-[var(--border-strong)] rounded-[6px] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--text)] cursor-pointer transition-colors font-mono text-xs font-semibold uppercase tracking-wider"
+                  className="min-h-[44px] min-w-[44px] px-2.5 xl:px-3 flex items-center justify-center gap-1.5 border border-[var(--border-strong)] rounded-[6px] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--text)] cursor-pointer transition-colors font-mono text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
                   aria-label="Open full-screen navigation menu"
                 >
-                  <Menu className="w-4 h-4" />
-                  <span className="hidden sm:inline lg:hidden xl:inline">Menu</span>
+                  <Menu className="w-4 h-4 shrink-0" />
+                  <span className="header-menu-label">Menu</span>
                 </button>
               </InteractiveMotion>
             </div>
@@ -928,14 +928,6 @@ function AppContent() {
           />
         )}
 
-        {!isLegalPage && (
-          <ErrorBoundary sectionName="Portfolio Guide">
-            <Suspense fallback={null}>
-              <PortfolioGuide />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-
         <ErrorBoundary sectionName="Resume Modal">
           {isResumeModalOpen && (
             <ResumeModal
@@ -962,7 +954,14 @@ function AppContent() {
                 <FloatingContactButton
                   onNavigateContact={() => navigateToTab("contact")}
                 />
-                <BackToTop />
+                <div className="floating-dock-right-group pointer-events-none fixed z-40 bottom-[calc(64px+env(safe-area-inset-bottom,0px)+0.5rem)] right-[max(0.75rem,calc(env(safe-area-inset-right,0px)+0.5rem))] sm:right-5 md:bottom-[max(1rem,env(safe-area-inset-bottom,1rem))] md:right-[max(1rem,env(safe-area-inset-right,1rem))] lg:right-[max(1.25rem,env(safe-area-inset-right,1.25rem))] flex items-center gap-2">
+                  <BackToTop embedded />
+                  <ErrorBoundary sectionName="Portfolio Guide">
+                    <Suspense fallback={null}>
+                      <PortfolioGuide embedded />
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
                 <MobileBottomNav
                   activeTab={activeTab === "technex26" ? "certificates" : activeTab}
                   onNavigate={(tab) => navigateToTab(tab)}
@@ -983,7 +982,7 @@ function AppContent() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed bottom-6 left-6 z-[60] w-72 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)] p-4 shadow-2xl hidden sm:flex flex-col gap-3 font-sans select-none pointer-events-none"
+              className="fixed bottom-[max(4.5rem,calc(env(safe-area-inset-bottom,0px)+4rem))] left-[max(1rem,env(safe-area-inset-left,1rem))] lg:left-[max(1.25rem,env(safe-area-inset-left,1.25rem))] z-[60] w-72 max-w-[calc(100vw-2rem)] rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)] p-4 shadow-2xl hidden sm:flex flex-col gap-3 font-sans select-none pointer-events-none"
             >
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border)]">
                 <span className="text-[11px] font-bold tracking-[0.12em] font-mono uppercase text-[var(--accent)]">

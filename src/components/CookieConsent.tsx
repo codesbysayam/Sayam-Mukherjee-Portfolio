@@ -119,7 +119,7 @@ export default function CookieConsent() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
           transition={{ duration: reduced ? 0 : MOTION_DURATION.normal, ease: MOTION_EASE.out }}
-          className="fixed bottom-[calc(68px+env(safe-area-inset-bottom,0px)+0.75rem)] md:bottom-6 left-[max(0.75rem,env(safe-area-inset-left,0.75rem))] sm:left-6 right-[max(0.75rem,env(safe-area-inset-right,0.75rem))] sm:right-auto z-50 max-w-[440px] w-[calc(100%-1.5rem)] sm:w-full font-sans select-text"
+          className="fixed bottom-[calc(116px+env(safe-area-inset-bottom,0px)+0.5rem)] md:bottom-[max(4.5rem,calc(env(safe-area-inset-bottom,0px)+4rem))] left-[max(0.75rem,env(safe-area-inset-left,0.75rem))] sm:left-6 right-[max(0.75rem,env(safe-area-inset-right,0.75rem))] sm:right-auto z-50 max-w-[440px] w-[calc(100%-1.5rem)] sm:w-full font-sans select-text max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
         >
           <div className="card ambient-edge p-4 sm:p-5 shadow-[var(--shadow-elevated)] bg-[var(--surface-2)] border-[var(--border-strong)] space-y-3.5">
             {/* Header */}

@@ -63,7 +63,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
   return (
     <footer
       id="site-footer"
-      className="relative overflow-hidden w-full bg-[#171B14] text-[#F2F1E8] border-t border-[#3A4031] font-sans pb-[calc(76px+env(safe-area-inset-bottom,0px))] md:pb-[max(2.5rem,env(safe-area-inset-bottom,2.5rem))]"
+      className="relative overflow-hidden w-full bg-[#171B14] text-[#F2F1E8] border-t border-[#3A4031] font-sans pb-[calc(128px+env(safe-area-inset-bottom,0px))] md:pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))]"
       style={{
         paddingTop: "clamp(2.75rem, 5vw, 4.5rem)",
       }}

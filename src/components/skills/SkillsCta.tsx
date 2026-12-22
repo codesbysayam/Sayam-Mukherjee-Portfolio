@@ -151,11 +151,11 @@ export function SkillsCta({
           <button
             type="button"
             onClick={onNavigateToProjects}
-            className="btn btn-primary text-xs font-mono cursor-pointer whitespace-nowrap shrink-0"
+            className="btn btn-primary text-xs font-mono cursor-pointer max-w-full sm:whitespace-nowrap shrink-0"
           >
-            <FolderGit2 className="w-3.5 h-3.5" />
+            <FolderGit2 className="w-3.5 h-3.5 shrink-0" />
             <span>View Verified Projects</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3 h-3 shrink-0" />
           </button>
         )}
 
@@ -163,20 +163,20 @@ export function SkillsCta({
           href="https://github.com/codesbysayam"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-secondary text-xs font-mono whitespace-nowrap shrink-0"
+          className="btn btn-secondary text-xs font-mono max-w-full sm:whitespace-nowrap shrink-0"
         >
-          <Github className="w-3.5 h-3.5" />
+          <Github className="w-3.5 h-3.5 shrink-0" />
           <span>GitHub Profile</span>
-          <ExternalLink className="w-3 h-3 text-[var(--text-muted)]" />
+          <ExternalLink className="w-3 h-3 text-[var(--text-muted)] shrink-0" />
         </a>
 
         {onNavigateToContact && (
           <button
             type="button"
             onClick={onNavigateToContact}
-            className="btn btn-secondary text-xs font-mono cursor-pointer whitespace-nowrap shrink-0"
+            className="btn btn-secondary text-xs font-mono cursor-pointer max-w-full sm:whitespace-nowrap shrink-0"
           >
-            <Mail className="w-3.5 h-3.5" />
+            <Mail className="w-3.5 h-3.5 shrink-0" />
             <span>Contact Form</span>
           </button>
         )}

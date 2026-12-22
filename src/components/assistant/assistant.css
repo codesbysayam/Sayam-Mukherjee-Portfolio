@@ -33,6 +33,7 @@
   box-shadow: var(--shadow-elevated);
   overflow: hidden;
   font-family: inherit;
+  pointer-events: auto;
 }
 
 .assistant-conversation-viewport {

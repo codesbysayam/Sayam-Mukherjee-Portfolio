@@ -58,7 +58,7 @@ export default function Toast() {
   return (
     <aside
       aria-label="Notifications"
-      className="fixed bottom-[calc(68px+env(safe-area-inset-bottom,0px)+0.75rem)] xl:bottom-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none max-w-[92vw] sm:max-w-md w-full px-4"
+      className="fixed bottom-[calc(120px+env(safe-area-inset-bottom,0px)+0.5rem)] md:bottom-[max(4.5rem,calc(env(safe-area-inset-bottom,0px)+4rem))] lg:bottom-[max(1.25rem,env(safe-area-inset-bottom,1.25rem))] left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none max-w-[min(92vw,28rem)] w-full px-4"
     >
       <AnimatePresence>
         {toasts.map((toast) => (

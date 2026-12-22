@@ -595,6 +595,81 @@ a.card:active,
   overflow-x: clip;
 }
 
+/* Mutually-exclusive sticky header responsive states (immune to Tailwind v4 arbitrary breakpoint ordering) */
+.header-brand-short {
+  display: inline;
+}
+
+.header-brand-full {
+  display: none;
+}
+
+.header-nav-tablet {
+  display: none;
+}
+
+.header-nav-desktop {
+  display: none;
+}
+
+.header-resume-btn {
+  display: none;
+}
+
+.header-menu-label {
+  display: none;
+}
+
+@media (min-width: 380px) and (max-width: 767px) {
+  .header-brand-short {
+    display: none;
+  }
+
+  .header-brand-full {
+    display: inline;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1119px) {
+  .header-menu-label {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .header-nav-tablet {
+    display: flex;
+  }
+}
+
+@media (min-width: 920px) {
+  .header-resume-btn {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1120px) {
+  .header-nav-desktop {
+    display: flex;
+  }
+}
+
+@media (min-width: 1280px) {
+  .header-brand-short {
+    display: none;
+  }
+
+  .header-brand-full {
+    display: inline;
+  }
+}
+
+@media (min-width: 1536px) {
+  .header-menu-label {
+    display: inline;
+  }
+}
+
 .section-navigation {
   position: sticky;
   top: max(6.5rem, calc(50vh - 8.5rem));
@@ -1554,12 +1629,14 @@ html[data-theme="light"] .skill-graph {
     padding-bottom: 0 !important;
   }
 
-  .floating-dock-right {
+  .floating-dock-right-group,
+  .floating-dock-right,
+  .floating-dock-left {
     bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
   }
 
   .floating-back-to-top {
-    bottom: calc(max(10px, env(safe-area-inset-bottom, 10px)) + 3.25rem) !important;
+    bottom: auto !important;
   }
 }
 

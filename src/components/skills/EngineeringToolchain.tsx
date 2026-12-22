@@ -66,14 +66,14 @@ export function EngineeringToolchain() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
         {TOOLCHAIN_STEPS.map((stage, idx) => {
           const isLast = idx === TOOLCHAIN_STEPS.length - 1;
 
           return (
             <div
               key={stage.name}
-              className="card p-5 flex flex-col justify-between space-y-4"
+              className="card p-5 flex flex-col justify-between space-y-4 min-w-0"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
@@ -81,7 +81,7 @@ export function EngineeringToolchain() {
                     {stage.step}
                   </span>
                   {!isLast && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--text-faint)] hidden md:block" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--text-faint)] hidden lg:block" />
                   )}
                 </div>
 
