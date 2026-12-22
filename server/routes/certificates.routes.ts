@@ -12,6 +12,7 @@ import {
 import {
   certificateCreateSchema,
   certificateUpdateSchema,
+  safeDocIdSchema,
 } from "../validation/schemas.ts";
 
 export function createCertificatesRouter(): Router {
@@ -56,14 +57,18 @@ export function createCertificatesRouter(): Router {
   });
 
   router.get("/api/certificates/:id", async (req, res) => {
+    const idCheck = safeDocIdSchema.safeParse(req.params.id);
+    if (!idCheck.success) {
+      return res.status(400).json({ error: "Invalid certificate id" });
+    }
     try {
-      const cert = await getCertificateById(req.params.id);
+      const cert = await getCertificateById(idCheck.data);
       if (!cert) {
         return res.status(404).json({ error: "Certificate not found" });
       }
       return res.json(cert);
     } catch (err: any) {
-      console.error(`GET /api/certificates/${req.params.id} error:`, err);
+      console.error(`GET /api/certificates/${idCheck.data} error:`, err);
       return res.status(500).json({ error: "Failed to fetch certificate" });
     }
   });
@@ -96,6 +101,10 @@ export function createCertificatesRouter(): Router {
     "/api/certificates/:id",
     requireAdmin,
     async (req: AuthenticatedAdminRequest, res) => {
+      const idCheck = safeDocIdSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        return res.status(400).json({ error: "Invalid certificate id" });
+      }
       const parsed = certificateUpdateSchema.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({
@@ -105,7 +114,7 @@ export function createCertificatesRouter(): Router {
 
       try {
         const updated = await updateCertificate(
-          req.params.id,
+          idCheck.data,
           parsed.data,
           req.adminUser!.bearerToken
         );
@@ -114,7 +123,7 @@ export function createCertificatesRouter(): Router {
         }
         return res.json(updated);
       } catch (err) {
-        console.error(`PATCH /api/certificates/${req.params.id} error:`, err);
+        console.error(`PATCH /api/certificates/${idCheck.data} error:`, err);
         return res.status(500).json({ error: "Failed to update certificate" });
       }
     }
@@ -124,17 +133,21 @@ export function createCertificatesRouter(): Router {
     "/api/certificates/:id",
     requireAdmin,
     async (req: AuthenticatedAdminRequest, res) => {
+      const idCheck = safeDocIdSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        return res.status(400).json({ error: "Invalid certificate id" });
+      }
       try {
         const deleted = await deleteCertificate(
-          req.params.id,
+          idCheck.data,
           req.adminUser!.bearerToken
         );
         if (!deleted) {
           return res.status(404).json({ error: "Certificate not found" });
         }
-        return res.json({ success: true, id: req.params.id });
+        return res.json({ success: true, id: idCheck.data });
       } catch (err) {
-        console.error(`DELETE /api/certificates/${req.params.id} error:`, err);
+        console.error(`DELETE /api/certificates/${idCheck.data} error:`, err);
         return res.status(500).json({ error: "Failed to delete certificate" });
       }
     }

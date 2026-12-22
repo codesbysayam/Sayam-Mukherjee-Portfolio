@@ -52,6 +52,9 @@ export default defineConfig(() => {
       allowedHosts: true as const,
       hmr: process.env.DISABLE_HMR !== "true",
     },
+    preview: {
+      host: "0.0.0.0",
+    },
     build: {
       sourcemap: false,
     },

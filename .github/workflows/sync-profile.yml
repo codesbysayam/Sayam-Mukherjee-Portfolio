@@ -6,24 +6,29 @@ on:
       - main
     paths:
       - "github-profile/README.md"
-
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
 jobs:
   sync-profile-readme:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout portfolio repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Checkout GitHub profile repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: codesbysayam/codesbysayam
           token: ${{ secrets.PROFILE_REPO_TOKEN }}
@@ -32,15 +37,14 @@ jobs:
 
       - name: Sync profile README
         run: |
-          set -e
-
+          set -euo pipefail
+          test -f github-profile/README.md
           cp github-profile/README.md profile-repo/README.md
 
       - name: Commit and push profile README
         working-directory: profile-repo
         run: |
-          set -e
-
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 

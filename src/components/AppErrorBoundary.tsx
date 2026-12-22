@@ -20,8 +20,15 @@ export class AppErrorBoundary extends React.Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error("[Portfolio Error]", error, info);
+    if (import.meta.env.DEV) {
+      console.error("[Portfolio Error]", error);
+      console.error("[Component Stack]", info.componentStack);
+    }
   }
+
+  handleRetry = () => {
+    this.setState({ hasError: false });
+  };
 
   handleReload = () => {
     window.location.reload();
@@ -33,10 +40,10 @@ export class AppErrorBoundary extends React.Component<Props, State> {
     }
 
     return (
-      <main className="app-error-state min-h-[40vh] flex items-center justify-center p-6">
+      <main className="app-error-state min-h-screen min-h-dvh flex items-center justify-center p-6" role="alert">
         <div className="card max-w-md w-full p-6 sm:p-8 text-center space-y-4">
           <span className="text-[11px] font-mono font-semibold tracking-[0.14em] text-[var(--accent)] uppercase block">
-            Page Error
+            Application Recovery
           </span>
 
           <h1 className="text-xl font-bold text-[var(--text)] font-display">
@@ -44,16 +51,25 @@ export class AppErrorBoundary extends React.Component<Props, State> {
           </h1>
 
           <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-            This section could not be loaded correctly. The rest of the portfolio remains unaffected.
+            The page encountered a rendering error. Your existing portfolio data has not been changed.
           </p>
 
-          <button
-            type="button"
-            onClick={this.handleReload}
-            className="btn btn-primary text-xs"
-          >
-            Reload Page
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={this.handleRetry}
+              className="btn btn-primary text-xs min-h-[42px]"
+            >
+              Try Again
+            </button>
+            <button
+              type="button"
+              onClick={this.handleReload}
+              className="btn btn-secondary text-xs min-h-[42px]"
+            >
+              Reload Website
+            </button>
+          </div>
         </div>
       </main>
     );

@@ -38,6 +38,39 @@ const ALLOWED_PREFLIGHT_HEADERS = new Set([
   "x-request-id",
 ]);
 
+const SCANNER_UA_PATTERN =
+  /\b(sqlmap|nikto|nmap|masscan|acunetix|nessus|gobuster|dirbuster|wpscan|havij|zgrab)\b/i;
+
+const WRITE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+const PRODUCTION_CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' https://apis.google.com https://accounts.google.com https://www.gstatic.com https://va.vercel-scripts.com https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com https://i.ytimg.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://sayammukherjee.in",
+  "connect-src 'self' https://sayammukherjee.in https://www.sayammukherjee.in https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://firebaseappcheck.googleapis.com https://api.github.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googleapis.com",
+  "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+const PREVIEW_CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://www.gstatic.com https://va.vercel-scripts.com https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com https://i.ytimg.com https://lh3.googleusercontent.com https://*.googleusercontent.com",
+  "connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://firebaseappcheck.googleapis.com https://api.github.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://www.googleapis.com",
+  "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com",
+].join("; ");
+
 export { parseTrustProxyHops as resolveTrustProxyHops, parseAllowedOrigins as buildAllowedOrigins };
 
 function isPreviewOrLocalHost(req: Request): boolean {
@@ -91,21 +124,25 @@ export function applySecurityHardening(app: Express, options: SecurityOptions = 
   });
 
   // Baseline security headers via helmet; CSP/frameguard/HSTS are applied conditionally below
-  // to preserve Google AI Studio preview iframe compatibility.
+  // to preserve Google AI Studio preview iframe compatibility and Firebase popup sign-in.
   app.use(
     helmet({
       contentSecurityPolicy: false,
       crossOriginEmbedderPolicy: false,
+      crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+      dnsPrefetchControl: { allow: false },
       strictTransportSecurity: false,
       frameguard: false,
       crossOriginResourcePolicy: { policy: "same-site" },
     })
   );
 
-  // Environment-aware framing, HSTS, CSP, and Permissions-Policy headers
+  // Environment-aware framing, HSTS, CSP-Report-Only, COOP, DNS-prefetch, and Permissions-Policy headers
   app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+    res.setHeader("X-DNS-Prefetch-Control", "off");
     res.setHeader(
       "Permissions-Policy",
       "camera=(), microphone=(), geolocation=()"
@@ -116,6 +153,7 @@ export function applySecurityHardening(app: Express, options: SecurityOptions = 
         "Content-Security-Policy",
         "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com"
       );
+      res.setHeader("Content-Security-Policy-Report-Only", PREVIEW_CSP_REPORT_ONLY);
     } else {
       res.setHeader("X-Frame-Options", "SAMEORIGIN");
       res.setHeader(
@@ -126,6 +164,25 @@ export function applySecurityHardening(app: Express, options: SecurityOptions = 
         "Content-Security-Policy",
         "upgrade-insecure-requests; frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
       );
+      res.setHeader("Content-Security-Policy-Report-Only", PRODUCTION_CSP_REPORT_ONLY);
+    }
+    next();
+  });
+
+  // Block known automated vulnerability scanners and empty User-Agents on API write routes
+  app.use("/api", (req: Request, res: Response, next: NextFunction) => {
+    const userAgent = (req.header("User-Agent") ?? "").trim();
+    if (userAgent && SCANNER_UA_PATTERN.test(userAgent)) {
+      res.status(403).json({
+        error: "Forbidden automated request.",
+      });
+      return;
+    }
+    if (WRITE_METHODS.has(req.method) && !userAgent) {
+      res.status(403).json({
+        error: "A valid User-Agent header is required for write requests.",
+      });
+      return;
     }
     next();
   });
@@ -262,13 +319,13 @@ export function applyErrorGuards(app: Express): void {
           (err as SyntaxError & { status?: number }).status === 400 &&
           "body" in err)
       ) {
-        res.status(400).json({ error: "Invalid JSON request body." });
+        res.status(400).json({ error: "Invalid JSON payload" });
         return;
       }
 
       if (err?.type === "entity.too.large" || err?.status === 413) {
         res.status(413).json({
-          error: "Request payload exceeds the maximum allowed size of 4 MB.",
+          error: "Request payload exceeds the maximum allowed size.",
         });
         return;
       }

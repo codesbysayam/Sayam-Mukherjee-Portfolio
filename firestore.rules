@@ -16,11 +16,15 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    function isOwner() {
+      return isEmailVerified() && request.auth.token.email == 'wrickbusiness@gmail.com';
+    }
+
     function isAdmin() {
-      return isEmailVerified() && (
-        request.auth.token.email == 'wrickbusiness@gmail.com' ||
-        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
-         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin')
+      return isOwner() || (
+        isEmailVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
       );
     }
 
@@ -42,6 +46,18 @@ service cloud.firestore {
 
     function isOptionalString(data, field, maxLen) {
       return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalSafeUrl(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() <= maxLen &&
+        (
+          data[field] == '' ||
+          data[field].matches('^https?://[^\\s]+$') ||
+          data[field].matches('^/[^/\\s].*$')
+        )
+      );
     }
 
     function isValidEmail(email) {
@@ -100,9 +116,9 @@ service cloud.firestore {
         data.featured is bool &&
         isOptionalString(data, 'description', 2000) &&
         isOptionalString(data, 'credentialId', 120) &&
-        isOptionalString(data, 'credentialUrl', 500) &&
-        isOptionalString(data, 'imageUrl', 500) &&
-        isOptionalString(data, 'pdfUrl', 500) &&
+        isOptionalSafeUrl(data, 'credentialUrl', 500) &&
+        isOptionalSafeUrl(data, 'imageUrl', 500) &&
+        isOptionalSafeUrl(data, 'pdfUrl', 500) &&
         (!('published' in data) || data.published is bool) &&
         isNonEmptyString(data.createdAt, 40) &&
         isNonEmptyString(data.updatedAt, 40);
@@ -130,7 +146,7 @@ service cloud.firestore {
         isNonEmptyString(data.role, 120) &&
         isNonEmptyString(data.content, 1200) &&
         data.approved == false &&
-        isOptionalString(data, 'avatar', 400) &&
+        isOptionalSafeUrl(data, 'avatar', 400) &&
         isNonEmptyString(data.date, 40) &&
         data.createdAt == request.time;
     }
@@ -156,7 +172,7 @@ service cloud.firestore {
           'id', 'firstName', 'lastName', 'name', 'email', 'company',
           'country', 'phone', 'subject', 'topic', 'message', 'budget',
           'timeline', 'attachmentName', 'attachmentMimeType', 'attachmentSizeBytes',
-          'deliveryStatus', 'deliveryError', 'status', 'createdAt'
+          'status', 'createdAt'
         ]) &&
         data.id == docId &&
         isNonEmptyString(data.firstName, 80) &&
@@ -174,8 +190,6 @@ service cloud.firestore {
         isOptionalString(data, 'attachmentName', 200) &&
         isOptionalString(data, 'attachmentMimeType', 100) &&
         (!('attachmentSizeBytes' in data) || (data.attachmentSizeBytes is number && data.attachmentSizeBytes >= 0 && data.attachmentSizeBytes <= 2097152)) &&
-        (!('deliveryStatus' in data) || data.deliveryStatus in ['sent', 'stored_pending_email_config', 'failed']) &&
-        isOptionalString(data, 'deliveryError', 300) &&
         data.status == 'unread' &&
         data.createdAt == request.time;
     }
@@ -250,10 +264,10 @@ service cloud.firestore {
       allow update: if isValidSiteStatsUpdate(incoming(), existing(), docId);
     }
 
-    // Admin Allowlist
+    // Admin Allowlist (writes restricted strictly to the verified owner identity)
     match /admins/{uid} {
       allow read: if isAdmin() || (isEmailVerified() && request.auth.uid == uid);
-      allow create, update, delete: if isAdmin();
+      allow create, update, delete: if isOwner();
     }
   }
 }

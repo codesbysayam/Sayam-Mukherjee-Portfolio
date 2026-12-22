@@ -60,7 +60,7 @@ npm run manifest
 ```
 - **Command executed**: `node scripts/generate_build_manifest.js`
 - **What it verifies**:
-  - Generates `public/build-manifest.json` containing build timestamp, commit reference, and asset hashes.
+  - Generates `public/build-manifest.json` containing `appName`, `version`, `generatedAt`, `environment`, `storageBackend`, `projectCount`, verified `projects`, `systemIntegrity`, and `languagesMonitored`.
 - **Pass criteria**: Clean exit with code `0` and valid JSON generated.
 
 ---

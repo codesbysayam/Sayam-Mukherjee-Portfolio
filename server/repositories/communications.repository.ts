@@ -99,7 +99,6 @@ export async function createContactSubmission(input: {
     message: input.message,
     budget: input.budget,
     timeline: input.timeline,
-    deliveryStatus: emailResult.deliveryStatus,
     status: "unread",
   };
 
@@ -107,9 +106,6 @@ export async function createContactSubmission(input: {
   if (input.attachmentMimeType) record.attachmentMimeType = input.attachmentMimeType;
   if (typeof input.attachmentSizeBytes === "number" && input.attachmentSizeBytes > 0) {
     record.attachmentSizeBytes = input.attachmentSizeBytes;
-  }
-  if (emailResult.error) {
-    record.deliveryError = emailResult.error.slice(0, 290);
   }
 
   const { createdAtIso } = await createFirestoreDocStrict(

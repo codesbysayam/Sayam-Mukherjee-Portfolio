@@ -7,6 +7,7 @@ import { ProjectMetricsSummary } from "../projects/ProjectMetricsSummary";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
 import { isTechnexParentRecord } from "../../data/technex26";
 import { Technex26ExpandedSection } from "./Technex26Details";
+import { toSafeHref } from "../../utils/safeUrl";
 import {
   X,
   ZoomIn,
@@ -97,7 +98,10 @@ export default function CertificateViewerModal({
     isPdfFile ||
       (certificate?.imageUrl && certificate.imageUrl.toLowerCase().endsWith(".pdf"))
   );
-  const fileUrl = certificate?.imageUrl || (isPdfFile ? certificate?.pdfUrl : undefined);
+  const safeImageUrl = toSafeHref(certificate?.imageUrl);
+  const safePdfUrl = toSafeHref(certificate?.pdfUrl);
+  const safeCredentialUrl = toSafeHref(certificate?.credentialUrl);
+  const fileUrl = safeImageUrl || (isPdfFile ? safePdfUrl || undefined : undefined);
   const isTechnexRecord = isTechnexParentRecord(certificate);
   const modalSourceUrl = (
     certificate?.certificateUrl ||
@@ -105,8 +109,8 @@ export default function CertificateViewerModal({
     certificate?.credentialUrl ||
     ""
   ).trim();
-  const hasModalSourceUrl =
-    /^https?:\/\//i.test(modalSourceUrl) || modalSourceUrl.startsWith("/");
+  const safeModalSourceUrl = toSafeHref(modalSourceUrl);
+  const hasModalSourceUrl = Boolean(safeModalSourceUrl);
 
   const cleanModalTitle = (rawTitle: string) => {
     if (!rawTitle) return "";
@@ -346,7 +350,7 @@ export default function CertificateViewerModal({
             data-lenis-prevent
             className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-6"
           >
-            {showDocumentViewer && certificate.imageUrl && !imageError ? (
+            {showDocumentViewer && safeImageUrl && !imageError ? (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
@@ -371,7 +375,7 @@ export default function CertificateViewerModal({
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={certificate.id}
-                      src={certificate.imageUrl}
+                      src={safeImageUrl}
                       alt={certificate.imageAlt || `${certificate.title} credential document`}
                       referrerPolicy="no-referrer"
                       initial={prefersReduced ? false : { opacity: 0.25 }}
@@ -418,7 +422,7 @@ export default function CertificateViewerModal({
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  {certificate.imageUrl && !imageError && (
+                  {safeImageUrl && !imageError && (
                     <button
                       type="button"
                       onClick={() => setShowDocumentViewer(true)}
@@ -428,9 +432,9 @@ export default function CertificateViewerModal({
                       <span>Inspect Certificate</span>
                     </button>
                   )}
-                  {isPdfFile && certificate.pdfUrl && (
+                  {isPdfFile && safePdfUrl && (
                     <a
-                      href={certificate.pdfUrl}
+                      href={safePdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-secondary text-xs shrink-0"
@@ -439,9 +443,9 @@ export default function CertificateViewerModal({
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
-                  {certificate.credentialUrl ? (
+                  {safeCredentialUrl ? (
                     <a
-                      href={certificate.credentialUrl}
+                      href={safeCredentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-secondary text-xs shrink-0"
@@ -449,9 +453,9 @@ export default function CertificateViewerModal({
                       <span>Verify with Issuer</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
-                  ) : hasModalSourceUrl ? (
+                  ) : safeModalSourceUrl ? (
                     <a
-                      href={modalSourceUrl}
+                      href={safeModalSourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-secondary text-xs shrink-0"
@@ -489,34 +493,38 @@ export default function CertificateViewerModal({
                     )}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {certificate.associatedProjects.map((p, idx) => (
-                      <a
-                        key={idx}
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3.5 rounded-[8px] border flex flex-col justify-between group transition-colors cursor-pointer hover:border-[var(--accent)]"
-                        style={{
-                          backgroundColor: "var(--surface-2)",
-                          borderColor: "var(--border)",
-                        }}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-sm text-[var(--text)] group-hover:text-[var(--accent)]">
-                            {p.name}
+                    {certificate.associatedProjects.map((p, idx) => {
+                      const safeProjectUrl = toSafeHref(p.url);
+                      if (!safeProjectUrl) return null;
+                      return (
+                        <a
+                          key={idx}
+                          href={safeProjectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-3.5 rounded-[8px] border flex flex-col justify-between group transition-colors cursor-pointer hover:border-[var(--accent)]"
+                          style={{
+                            backgroundColor: "var(--surface-2)",
+                            borderColor: "var(--border)",
+                          }}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-sm text-[var(--text)] group-hover:text-[var(--accent)]">
+                              {p.name}
+                            </span>
+                            <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                          </div>
+                          {p.description && (
+                            <p className="text-xs mt-1.5 leading-relaxed text-[var(--text-secondary)]">
+                              {p.description}
+                            </p>
+                          )}
+                          <span className="text-[11px] font-mono text-[var(--accent)] mt-2.5 truncate">
+                            {p.url}
                           </span>
-                          <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
-                        </div>
-                        {p.description && (
-                          <p className="text-xs mt-1.5 leading-relaxed text-[var(--text-secondary)]">
-                            {p.description}
-                          </p>
-                        )}
-                        <span className="text-[11px] font-mono text-[var(--accent)] mt-2.5 truncate">
-                          {p.url}
-                        </span>
-                      </a>
-                    ))}
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -946,31 +954,35 @@ export default function CertificateViewerModal({
                     Associated Team Projects ({certificate.team || "Team Project"})
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {certificate.associatedProjects.map((p, idx) => (
-                      <a
-                        key={idx}
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3 rounded-[8px] border flex flex-col justify-between group transition-colors cursor-pointer hover:border-[var(--border-strong)]"
-                        style={metaCellStyle}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-xs sm:text-sm text-[var(--text)] group-hover:text-[var(--accent)]">
-                            {p.name}
+                    {certificate.associatedProjects.map((p, idx) => {
+                      const safeProjectUrl = toSafeHref(p.url);
+                      if (!safeProjectUrl) return null;
+                      return (
+                        <a
+                          key={idx}
+                          href={safeProjectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-3 rounded-[8px] border flex flex-col justify-between group transition-colors cursor-pointer hover:border-[var(--border-strong)]"
+                          style={metaCellStyle}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-xs sm:text-sm text-[var(--text)] group-hover:text-[var(--accent)]">
+                              {p.name}
+                            </span>
+                            <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                          </div>
+                          {p.description && (
+                            <p className="text-[11px] mt-1 leading-relaxed text-[var(--text-muted)]">
+                              {p.description}
+                            </p>
+                          )}
+                          <span className="text-[11px] font-mono text-[var(--accent)] mt-2 truncate">
+                            {p.url.replace(/^https?:\/\//, "")}
                           </span>
-                          <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
-                        </div>
-                        {p.description && (
-                          <p className="text-[11px] mt-1 leading-relaxed text-[var(--text-muted)]">
-                            {p.description}
-                          </p>
-                        )}
-                        <span className="text-[11px] font-mono text-[var(--accent)] mt-2 truncate">
-                          {p.url.replace(/^https?:\/\//, "")}
-                        </span>
-                      </a>
-                    ))}
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -1068,9 +1080,9 @@ export default function CertificateViewerModal({
             </button>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              {isPdfFile && certificate.pdfUrl && (
+              {isPdfFile && safePdfUrl && (
                 <a
-                  href={certificate.pdfUrl}
+                  href={safePdfUrl}
                   download={`${certificate.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-certificate.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1081,9 +1093,9 @@ export default function CertificateViewerModal({
                 </a>
               )}
 
-              {certificate.credentialUrl && (
+              {safeCredentialUrl && (
                 <a
-                  href={certificate.credentialUrl}
+                  href={safeCredentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-secondary text-xs sm:text-sm"
@@ -1093,9 +1105,9 @@ export default function CertificateViewerModal({
                 </a>
               )}
 
-              {hasModalSourceUrl && (
+              {hasModalSourceUrl && safeModalSourceUrl && (
                 <a
-                  href={modalSourceUrl}
+                  href={safeModalSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary text-xs sm:text-sm"

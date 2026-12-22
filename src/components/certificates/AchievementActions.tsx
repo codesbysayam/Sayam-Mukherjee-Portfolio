@@ -1,6 +1,7 @@
 import React from "react";
 import { AchievementRecord } from "../../types/certificates";
 import { isTechnexParentRecord, TECHNEX26_ROUTE } from "../../data/technex26";
+import { toSafeHref } from "../../utils/safeUrl";
 import { ExternalLink, Eye, FileSearch, ArrowRight } from "lucide-react";
 
 interface AchievementActionsProps {
@@ -19,15 +20,9 @@ export function AchievementActions({
   const { id, title, credentialUrl, verificationUrl, certificateUrl, pdfUrl } = record;
   const isTechnexParent = isTechnexParentRecord(record);
 
-  const rawSourceUrl = (
-    certificateUrl ||
-    credentialUrl ||
-    pdfUrl ||
-    verificationUrl ||
-    ""
-  ).trim();
-  const hasValidSourceUrl =
-    /^https?:\/\//i.test(rawSourceUrl) || rawSourceUrl.startsWith("/");
+  const safeSourceUrl = toSafeHref(
+    certificateUrl || credentialUrl || pdfUrl || verificationUrl || ""
+  );
 
   const handleViewDetails = onViewDetails || onInspect;
   const handleInspect = onInspect || onViewDetails;
@@ -85,10 +80,10 @@ export function AchievementActions({
           <span>All Events &amp; Certificates</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </a>
-      ) : hasValidSourceUrl ? (
+      ) : safeSourceUrl ? (
         <a
           id={`btn-open-source-${id}`}
-          href={rawSourceUrl}
+          href={safeSourceUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="achievement-card__button achievement-card__button--secondary"

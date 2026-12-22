@@ -1,6 +1,7 @@
 import React from "react";
 import { FileText, ArrowUpRight } from "lucide-react";
 import { RESUME_CONFIG } from "../config/resume";
+import { toSafeHref } from "../utils/safeUrl";
 import "../styles/resume-spotlight.css";
 
 interface ResumeSpotlightProps {
@@ -18,12 +19,19 @@ export function ResumeSpotlight({
   onOpenViewer,
   label = "View Résumé",
 }: ResumeSpotlightProps) {
+  const openResumeUrl = () => {
+    const safeUrl = toSafeHref(RESUME_CONFIG.url);
+    if (safeUrl) {
+      window.open(safeUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   const handleClick = (e: React.MouseEvent) => {
     if (onOpenViewer) {
       e.preventDefault();
       onOpenViewer();
     } else {
-      window.open(RESUME_CONFIG.url, "_blank", "noopener,noreferrer");
+      openResumeUrl();
     }
   };
 
@@ -33,7 +41,7 @@ export function ResumeSpotlight({
       if (onOpenViewer) {
         onOpenViewer();
       } else {
-        window.open(RESUME_CONFIG.url, "_blank", "noopener,noreferrer");
+        openResumeUrl();
       }
     }
   };

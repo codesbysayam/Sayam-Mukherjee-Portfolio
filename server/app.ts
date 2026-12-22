@@ -18,8 +18,11 @@ export function createApp(securityOptions?: SecurityOptions) {
   // Security headers, trust proxy, strict CORS allowlist, Content-Type checks & rate limiting
   applySecurityHardening(app, securityOptions);
 
-  // Bounded JSON limit (max 4mb to accommodate optional <=2MB contact attachment metadata safely)
-  app.use(express.json({ limit: "4mb", strict: true }));
+  // Route-scoped 3 MB limit strictly for /api/contact attachments (registered before global limit)
+  app.use("/api/contact", express.json({ limit: "3mb", strict: true }));
+
+  // Bounded 128 KB global JSON limit for all other API routes
+  app.use(express.json({ limit: "128kb", strict: true }));
 
   // Health Check
   app.get("/api/health", (_req, res) => {

@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { youtubeChannels } from "../../src/data/channels.ts";
 import type { YouTubeChannel } from "../../src/types/youtube.ts";
 import { env } from "../config/env.ts";
+import { fetchWithTimeout } from "../utils/fetchWithTimeout.ts";
 
 interface CacheEntry {
   timestamp: number;
@@ -31,16 +32,16 @@ async function fetchChannelFromYouTubeApi(handle: string): Promise<Partial<YouTu
     url.searchParams.set("forHandle", cleanHandle);
     url.searchParams.set("key", apiKey);
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
-
-    const response = await fetch(url.toString(), {
-      signal: controller.signal,
-      headers: {
-        Accept: "application/json",
+    const response = await fetchWithTimeout(
+      url.toString(),
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
       },
-    });
-    clearTimeout(timeout);
+      6000
+    );
 
     if (!response.ok) {
       console.warn(`[YouTube API] Fetch failed for @${cleanHandle}: ${response.status} ${response.statusText}`);

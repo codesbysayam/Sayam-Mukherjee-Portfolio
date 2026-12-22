@@ -37,17 +37,54 @@ async function startServer() {
     ? fs.realpathSync(staticRoot)
     : staticRoot;
 
-  app.use(["/documents", "/images"], (req, res, next) => {
-    let cleanRel = req.originalUrl.split("?")[0];
-    try {
-      cleanRel = decodeURIComponent(cleanRel);
-    } catch {
-      return res.status(400).json({ error: "Invalid asset path" });
+  const BLOCKED_STATIC_EXT_PATTERN = /\.(tar\.gz|tgz|zip|gz|bak|sql|env|pem|key|p12|map|log)$/i;
+  const safeDecodePath = (raw: string): string | null => {
+    let current = raw;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const next = decodeURIComponent(current);
+        if (next === current) return current;
+        current = next;
+      } catch {
+        return null;
+      }
     }
-    if (!isSafeStaticAssetRequest(cleanRel, staticRoot, realStaticRoot)) {
-      return res.status(404).json({
-        error: "Document or static asset not found",
-      });
+    return null;
+  };
+
+  app.use((req, res, next) => {
+    if (req.path.startsWith("/api/")) {
+      return next();
+    }
+    const rawPath = req.originalUrl.split("?")[0];
+    const decoded = safeDecodePath(rawPath);
+    if (decoded === null) {
+      return res.status(400).json({ error: "Invalid request path" });
+    }
+    if (
+      decoded.includes("\0") ||
+      decoded.includes("\\") ||
+      /(^|\/)\.\.(\/|$)/.test(decoded)
+    ) {
+      return res.status(404).json({ error: "Resource not found" });
+    }
+    const isViteDevDep =
+      !env.isProduction &&
+      /^\/node_modules\/\.vite\/deps\/[@a-zA-Z0-9._-]+\.(?:js|mjs|css|wasm|js\.map)$/i.test(
+        decoded
+      );
+    if (
+      !isViteDevDep &&
+      (/(^|\/)\.[^/]+/.test(decoded) || BLOCKED_STATIC_EXT_PATTERN.test(decoded))
+    ) {
+      return res.status(404).json({ error: "Resource not found" });
+    }
+    if (rawPath.startsWith("/documents/") || rawPath.startsWith("/images/")) {
+      if (!isSafeStaticAssetRequest(decoded, staticRoot, realStaticRoot)) {
+        return res.status(404).json({
+          error: "Document or static asset not found",
+        });
+      }
     }
     return next();
   });
@@ -67,16 +104,27 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
+    const distPath = path.resolve(process.cwd(), "dist");
     const indexHtml = path.join(distPath, "index.html");
     if (!fs.existsSync(indexHtml)) {
       throw new Error(
         `Production build missing ${indexHtml}. Run "npm run build" before starting in production mode.`
       );
     }
-    app.use(express.static(distPath));
-    app.use((_req, res) => {
-      res.sendFile(indexHtml);
+    app.use(
+      express.static(distPath, {
+        dotfiles: "deny",
+        index: false,
+      })
+    );
+    app.use((req, res, next) => {
+      if (req.path.startsWith("/api/")) {
+        return next();
+      }
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        return res.status(405).json({ error: "Method not allowed" });
+      }
+      return res.sendFile(indexHtml);
     });
   }
 

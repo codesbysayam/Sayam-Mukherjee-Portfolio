@@ -1,4 +1,5 @@
 import { env } from "../config/env.ts";
+import { fetchWithTimeout } from "../utils/fetchWithTimeout.ts";
 
 export interface FirestoreValue {
   nullValue?: null;
@@ -155,7 +156,7 @@ export async function getFirestoreDoc<T = Record<string, any>>(
     bearerToken
   );
 
-  const res = await fetch(targetUrl, { method: "GET", headers });
+  const res = await fetchWithTimeout(targetUrl, { method: "GET", headers });
   if (res.status === 404) return null;
   if (!res.ok) {
     const text = await res.text();
@@ -208,7 +209,7 @@ export async function createFirestoreDocStrict(
     ];
   }
 
-  const res = await fetch(targetUrl, {
+  const res = await fetchWithTimeout(targetUrl, {
     method: "POST",
     headers,
     body: JSON.stringify({ writes: [writePayload] }),
@@ -245,7 +246,7 @@ export async function upsertFirestoreDoc(
     bearerToken
   );
 
-  const res = await fetch(targetUrl, {
+  const res = await fetchWithTimeout(targetUrl, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -294,7 +295,7 @@ export async function incrementFirestoreCounter(
   }
 
   const { targetUrl, headers } = buildAuth(`${getBaseDocumentsUrl()}:commit`);
-  const res = await fetch(targetUrl, {
+  const res = await fetchWithTimeout(targetUrl, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -365,7 +366,7 @@ export async function patchFirestoreDoc(
     bearerToken
   );
 
-  const res = await fetch(targetUrl, {
+  const res = await fetchWithTimeout(targetUrl, {
     method: "PATCH",
     headers,
     body: JSON.stringify({
@@ -395,7 +396,7 @@ export async function deleteFirestoreDoc(
     bearerToken
   );
 
-  const res = await fetch(targetUrl, { method: "DELETE", headers });
+  const res = await fetchWithTimeout(targetUrl, { method: "DELETE", headers });
   if (res.status === 404) return false;
   if (!res.ok) {
     const text = await res.text();
@@ -445,7 +446,7 @@ export async function queryFirestoreCollection<T = Record<string, any>>(
     options.bearerToken
   );
 
-  const res = await fetch(targetUrl, {
+  const res = await fetchWithTimeout(targetUrl, {
     method: "POST",
     headers,
     body: JSON.stringify({ structuredQuery }),

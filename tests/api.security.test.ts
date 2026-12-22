@@ -27,6 +27,11 @@ import { createRateLimiter } from "../server/middleware/rateLimit.ts";
 import { isSafeStaticAssetRequest } from "../server/middleware/security.ts";
 import { createTurnstileMiddleware } from "../server/middleware/turnstile.ts";
 import { resetInMemoryStoreForTests } from "../server/services/firestoreRest.ts";
+import { fetchWithTimeout } from "../server/utils/fetchWithTimeout.ts";
+import { toSafeHref } from "../src/utils/safeUrl.ts";
+import { portfolioUpdateSchema } from "../server/validation/schemas.ts";
+
+const TEST_UA = "Vitest-Security-Suite/1.0";
 
 describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
   const app = createApp();
@@ -194,7 +199,9 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("rejects unauthenticated requests with 401 across all protected routes", async () => {
       const authApp = createApp({ strictRateLimitMax: 50, globalRateLimitMax: 200 });
       for (const ep of protectedEndpoints) {
-        const res = await (request(authApp)[ep.method](ep.path) as any).send(ep.body ?? {});
+        const res = await (request(authApp)[ep.method](ep.path) as any)
+          .set("User-Agent", TEST_UA)
+          .send(ep.body ?? {});
         expect(res.status, `${ep.method.toUpperCase()} ${ep.path}`).toBe(401);
       }
     });
@@ -214,6 +221,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("retires legacy simulated OTP login endpoint with 410 Gone", async () => {
       const res = await request(app)
         .post("/api/admin/login")
+        .set("User-Agent", TEST_UA)
         .send({ email: "wrickbusiness@gmail.com", password: "test" });
       expect(res.status).toBe(410);
       expect(res.body).not.toHaveProperty("otpSimulated");
@@ -230,12 +238,14 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const badDelete = await request(app)
         .post("/api/admin/subscribers/delete")
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token")
         .send({ id: "../etc/passwd" });
       expect(badDelete.status).toBe(400);
 
       const emptyDelete = await request(app)
         .post("/api/admin/subscribers/delete")
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token")
         .send({ id: "" });
       expect(emptyDelete.status).toBe(400);
@@ -247,6 +257,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       const contactApp = createApp({ trustProxyHops: false });
       const res = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "Aarav Sharma",
           email: "aarav@example.org",
@@ -275,6 +286,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const honeypotRes = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "Bot",
           email: "bot@example.com",
@@ -285,6 +297,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const traversalNameRes = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "User",
           email: "user@example.com",
@@ -298,6 +311,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const badBase64Res = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "User",
           email: "user@example.com",
@@ -312,6 +326,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       const oversizedAttachment = "A".repeat(3 * 1024 * 1024);
       const largeRes = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "User",
           email: "user@example.com",
@@ -321,7 +336,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
           attachmentData: oversizedAttachment,
           clientTimestamp: Date.now() - 5000,
         });
-      expect(largeRes.status).toBe(400);
+      expect([400, 413]).toContain(largeRes.status);
     });
 
     it("ignores spoofed X-Forwarded-For headers when trust proxy is disabled (default) and throttles after 5 requests", async () => {
@@ -329,6 +344,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       for (let i = 0; i < 5; i++) {
         const okRes = await request(contactApp)
           .post("/api/contact")
+          .set("User-Agent", TEST_UA)
           // Rotating spoofed IP on every request must NOT bypass the limiter
           .set("X-Forwarded-For", `203.0.113.${10 + i}`)
           .send({
@@ -344,6 +360,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const throttled = await request(contactApp)
         .post("/api/contact")
+        .set("User-Agent", TEST_UA)
         .set("X-Forwarded-For", "198.51.100.250")
         .send({
           name: "Rate Test",
@@ -410,14 +427,16 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("returns structured JSON for invalid JSON (400), oversized body (413), unsupported Content-Type (415), and unknown API routes (404)", async () => {
       const badJson = await request(app)
         .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
         .set("Content-Type", "application/json")
         .send("{bad json");
       expect(badJson.status).toBe(400);
-      expect(badJson.body.error).toBe("Invalid JSON request body.");
+      expect(badJson.body.error).toBe("Invalid JSON payload");
       expect(JSON.stringify(badJson.body)).not.toContain("SyntaxError");
 
       const oversizedBody = await request(app)
         .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
         .set("Content-Type", "application/json")
         .send({ email: "a@b.com", padding: "x".repeat(4.2 * 1024 * 1024) });
       expect(oversizedBody.status).toBe(413);
@@ -425,6 +444,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const wrongContentType = await request(app)
         .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
         .set("Content-Type", "text/plain")
         .send("hello=world");
       expect(wrongContentType.status).toBe(415);
@@ -457,13 +477,14 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("enforces strict rate limiter on sensitive prefixes (/api/admin, /api/assistant)", async () => {
       const strictApp = createApp({ strictRateLimitMax: 2, globalRateLimitMax: 100 });
       expect(
-        (await request(strictApp).post("/api/assistant/chat").send({ message: "Hi", stream: false })).status
+        (await request(strictApp).post("/api/assistant/chat").set("User-Agent", TEST_UA).send({ message: "Hi", stream: false })).status
       ).toBe(200);
       expect(
-        (await request(strictApp).post("/api/assistant/chat").send({ message: "Hi again", stream: false })).status
+        (await request(strictApp).post("/api/assistant/chat").set("User-Agent", TEST_UA).send({ message: "Hi again", stream: false })).status
       ).toBe(200);
       const blocked = await request(strictApp)
         .post("/api/assistant/chat")
+        .set("User-Agent", TEST_UA)
         .send({ message: "Third", stream: false });
       expect(blocked.status).toBe(429);
       expect(blocked.headers["retry-after"]).toBeDefined();
@@ -566,12 +587,14 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("deduplicates newsletter subscribers deterministically", async () => {
       const first = await request(app)
         .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
         .send({ email: "Reader@Example.com" });
       expect(first.status).toBe(200);
       expect(first.body.already).toBe(false);
 
       const second = await request(app)
         .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
         .send({ email: "reader@example.com" });
       expect(second.status).toBe(200);
       expect(second.body.already).toBe(true);
@@ -580,6 +603,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("keeps newly submitted testimonials pending until admin approves them", async () => {
       const submitRes = await request(app)
         .post("/api/testimonials")
+        .set("User-Agent", TEST_UA)
         .send({
           name: "Priya Sen",
           role: "Hackathon Teammate",
@@ -596,6 +620,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       // Visible to admin & approvable
       const approveRes = await request(app)
         .post("/api/admin/testimonials/action")
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token")
         .send({ id: createdId, action: "approve" });
       expect(approveRes.status).toBe(200);
@@ -607,6 +632,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("supports full admin CRUD on /api/certificates", async () => {
       const created = await request(app)
         .post("/api/certificates")
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token")
         .send({
           title: "Distributed Systems Specialization",
@@ -620,6 +646,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const updated = await request(app)
         .patch(`/api/certificates/${encodeURIComponent(id)}`)
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token")
         .send({ issuer: "Coursera Verified", featured: true });
       expect(updated.status).toBe(200);
@@ -628,6 +655,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
       const del = await request(app)
         .delete(`/api/certificates/${encodeURIComponent(id)}`)
+        .set("User-Agent", TEST_UA)
         .set("Authorization", "Bearer admin-valid-token");
       expect(del.status).toBe(200);
 
@@ -650,25 +678,31 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(emptySummary.body.avgDurationSec).toBe(0);
       expect(emptySummary.body.countryChart).toEqual([]);
 
-      const visitRes = await request(app).post("/api/analytics/visit").send({
-        eventType: "page_view",
-        sessionId: "sess_real_1",
-        page: "PROJECTS Page",
-        device: "Desktop",
-        source: "GitHub",
-        durationSec: 0,
-      });
+      const visitRes = await request(app)
+        .post("/api/analytics/visit")
+        .set("User-Agent", TEST_UA)
+        .send({
+          eventType: "page_view",
+          sessionId: "sess_real_1",
+          page: "PROJECTS Page",
+          device: "Desktop",
+          source: "GitHub",
+          durationSec: 0,
+        });
       expect(visitRes.status).toBe(200);
       expect(visitRes.body.totalVisits).toBe(1);
 
-      await request(app).post("/api/analytics/visit").send({
-        eventType: "session_duration",
-        sessionId: "sess_real_1",
-        page: "PROJECTS Page",
-        device: "Desktop",
-        source: "GitHub",
-        durationSec: 45,
-      });
+      await request(app)
+        .post("/api/analytics/visit")
+        .set("User-Agent", TEST_UA)
+        .send({
+          eventType: "session_duration",
+          sessionId: "sess_real_1",
+          page: "PROJECTS Page",
+          device: "Desktop",
+          source: "GitHub",
+          durationSec: 45,
+        });
 
       const updatedLive = await request(app).get("/api/analytics/live");
       expect(updatedLive.status).toBe(200);
@@ -691,6 +725,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       for (const endpoint of endpoints) {
         const res = await request(app)
           .post(endpoint)
+          .set("User-Agent", TEST_UA)
           .send({ message: "Tell me about OPERON", stream: false });
         expect(res.status, `POST ${endpoint}`).toBe(200);
         expect(typeof res.body.text).toBe("string");
@@ -702,13 +737,182 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     it("rejects empty messages (400) and oversized messages (413) on /api/assistant/chat", async () => {
       const emptyRes = await request(app)
         .post("/api/assistant/chat")
+        .set("User-Agent", TEST_UA)
         .send({ message: "   ", stream: false });
       expect(emptyRes.status).toBe(400);
 
       const longRes = await request(app)
         .post("/api/assistant/chat")
+        .set("User-Agent", TEST_UA)
         .send({ message: "A".repeat(4001), stream: false });
       expect(longRes.status).toBe(413);
+    });
+  });
+
+  describe("Hardened Defense-in-Depth Security Controls", () => {
+    it("disables /api/export-project with 410 Gone and removes source archive & adm-zip", async () => {
+      const resGet = await request(app).get("/api/export-project");
+      expect(resGet.status).toBe(410);
+      expect(resGet.headers["cache-control"]).toBe("no-store");
+
+      const resPost = await request(app)
+        .post("/api/export-project")
+        .set("User-Agent", TEST_UA)
+        .send({});
+      expect(resPost.status).toBe(410);
+
+      expect(fs.existsSync(path.resolve("public/portfolio_source.tar.gz"))).toBe(false);
+      const pkgJson = JSON.parse(fs.readFileSync(path.resolve("package.json"), "utf8"));
+      expect(pkgJson.dependencies?.["adm-zip"]).toBeUndefined();
+      expect(pkgJson.devDependencies?.["adm-zip"]).toBeUndefined();
+    });
+
+    it("enforces POST-only admin authorization on /api/github/sync", async () => {
+      const getRes = await request(app).get("/api/github/sync");
+      expect(getRes.status).toBe(405);
+      expect(getRes.headers["allow"]).toBe("POST");
+
+      const unauthPost = await request(app)
+        .post("/api/github/sync")
+        .set("User-Agent", TEST_UA)
+        .send({});
+      expect(unauthPost.status).toBe(401);
+
+      const nonAdminPost = await request(app)
+        .post("/api/github/sync")
+        .set("User-Agent", TEST_UA)
+        .set("Authorization", "Bearer non-admin-token")
+        .send({});
+      expect(nonAdminPost.status).toBe(403);
+    });
+
+    it("blocks invalid certificate IDs with 400 on GET, PATCH, and DELETE", async () => {
+      const badId = "bad..id!%20$";
+      const getRes = await request(app).get(`/api/certificates/${badId}`);
+      expect(getRes.status).toBe(400);
+
+      const patchRes = await request(app)
+        .patch(`/api/certificates/${badId}`)
+        .set("User-Agent", TEST_UA)
+        .set("Authorization", "Bearer admin-valid-token")
+        .send({ title: "Nope" });
+      expect(patchRes.status).toBe(400);
+
+      const delRes = await request(app)
+        .delete(`/api/certificates/${badId}`)
+        .set("User-Agent", TEST_UA)
+        .set("Authorization", "Bearer admin-valid-token");
+      expect(delRes.status).toBe(400);
+    });
+
+    it("blocks known scanner user agents on /api and empty User-Agent on API writes", async () => {
+      const scannerRes = await request(app)
+        .get("/api/health")
+        .set("User-Agent", "sqlmap/1.7#stable");
+      expect(scannerRes.status).toBe(403);
+
+      const emptyUaWrite = await request(app)
+        .post("/api/newsletter/subscribe")
+        .set("User-Agent", "")
+        .send({ email: "test@example.com" });
+      expect(emptyUaWrite.status).toBe(403);
+    });
+
+    it("emits COOP, DNS-prefetch-off, and CSP Report-Only headers without X-Powered-By", async () => {
+      const res = await request(app).get("/api/health");
+      expect(res.headers["x-powered-by"]).toBeUndefined();
+      expect(res.headers["cross-origin-opener-policy"]).toBe("same-origin-allow-popups");
+      expect(res.headers["x-dns-prefetch-control"]).toBe("off");
+      expect(res.headers["content-security-policy-report-only"]).toBeTruthy();
+    });
+
+    it("enforces tighter 128kb JSON body limit on general API routes while retaining 3mb on /api/contact", async () => {
+      const mediumPayload = { email: "a@b.com", extra: "x".repeat(200 * 1024) };
+      const blockedOnNewsletter = await request(app)
+        .post("/api/newsletter/subscribe")
+        .set("User-Agent", TEST_UA)
+        .set("Content-Type", "application/json")
+        .send(mediumPayload);
+      expect(blockedOnNewsletter.status).toBe(413);
+
+      const allowedOnContact = await request(app)
+        .post("/api/contact")
+        .set("User-Agent", TEST_UA)
+        .set("Content-Type", "application/json")
+        .send({
+          name: "Size Test",
+          email: "size@example.com",
+          message: "Checking contact attachment route body allowance.",
+          clientTimestamp: Date.now() - 5000,
+          attachmentName: "sample.txt",
+          attachmentMimeType: "text/plain",
+          attachmentData: Buffer.from("x".repeat(200 * 1024)).toString("base64"),
+        });
+      expect(allowedOnContact.status).not.toBe(413);
+    });
+
+    it("rejects unsafe URL schemes and malformed targets in toSafeHref", () => {
+      expect(toSafeHref("https://sayammukherjee.in/projects")).toBe("https://sayammukherjee.in/projects");
+      expect(toSafeHref("http://example.com")).toBe("http://example.com");
+      expect(toSafeHref("mailto:sayam@example.com")).toBe("mailto:sayam@example.com");
+      expect(toSafeHref("/documents/resume.pdf")).toBe("/documents/resume.pdf");
+
+      expect(toSafeHref("javascript:alert(1)")).toBeNull();
+      expect(toSafeHref("JaVaScRiPt:alert(1)")).toBeNull();
+      expect(toSafeHref("data:text/html,<script>alert(1)</script>")).toBeNull();
+      expect(toSafeHref("vbscript:msgbox(1)")).toBeNull();
+      expect(toSafeHref("//evil.example/payload")).toBeNull();
+      expect(toSafeHref("https://user:pass@evil.example")).toBeNull();
+      expect(toSafeHref("/path\\evil")).toBeNull();
+      expect(toSafeHref("https://example.com/\u0000evil")).toBeNull();
+    });
+
+    it("rejects prototype pollution keys and overly deep nested payloads in portfolioUpdateSchema", () => {
+      const polluted = JSON.parse('{"achievements":[{"__proto__":{"polluted":true}}]}');
+      const pollutedResult = portfolioUpdateSchema.safeParse(polluted);
+      expect(pollutedResult.success).toBe(false);
+
+      let deep: any = { value: "leaf" };
+      for (let i = 0; i < 10; i++) {
+        deep = { nested: deep };
+      }
+      const deepResult = portfolioUpdateSchema.safeParse({ achievements: [deep] });
+      expect(deepResult.success).toBe(false);
+    });
+
+    it("enforces strict 20 req/min rate limit on /api/assistant/chat (429)", async () => {
+      const rlApp = createApp({ trustProxyHops: false });
+      for (let i = 0; i < 20; i++) {
+        const res = await request(rlApp)
+          .post("/api/assistant/chat")
+          .set("User-Agent", TEST_UA)
+          .send({ message: `Ping ${i}`, stream: false });
+        expect(res.status, `request ${i + 1}`).toBe(200);
+      }
+      const throttled = await request(rlApp)
+        .post("/api/assistant/chat")
+        .set("User-Agent", TEST_UA)
+        .send({ message: "Ping 21", stream: false });
+      expect(throttled.status).toBe(429);
+      expect(throttled.headers["retry-after"]).toBeDefined();
+    });
+
+    it("aborts hung upstream fetches cleanly via fetchWithTimeout", async () => {
+      const server = express();
+      server.get("/slow", (_req, _res) => {
+        // Intentionally never responds
+      });
+      const listener = await new Promise<import("http").Server>((resolve) => {
+        const s = server.listen(0, "127.0.0.1", () => resolve(s));
+      });
+      const address = listener.address() as import("net").AddressInfo;
+      try {
+        await expect(
+          fetchWithTimeout(`http://127.0.0.1:${address.port}/slow`, {}, 100)
+        ).rejects.toThrow();
+      } finally {
+        listener.close();
+      }
     });
   });
 });

@@ -3,7 +3,92 @@ import { z } from "zod";
 const MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024; // 2MB hard ceiling
 const MAX_ATTACHMENT_BASE64_LENGTH = Math.ceil((MAX_ATTACHMENT_BYTES * 4) / 3) + 64;
 const BASE64_PATTERN = /^(?:data:[^;]+;base64,)?[A-Za-z0-9+/=\r\n]+$/;
-const SAFE_DOCUMENT_ID_PATTERN = /^[a-zA-Z0-9_-]{3,120}$/;
+const SAFE_DOCUMENT_ID_PATTERN = /^[a-zA-Z0-9_-]{3,80}$/;
+const DANGEROUS_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+const MAX_PORTFOLIO_SERIALIZED_BYTES = 256 * 1024;
+const MAX_JSON_DEPTH = 6;
+const MAX_JSON_ARRAY_LENGTH = 200;
+const MAX_JSON_OBJECT_KEYS = 60;
+const MAX_JSON_STRING_LENGTH = 10_000;
+
+export const safeDocIdSchema = z
+  .string()
+  .trim()
+  .min(3, "Invalid identifier.")
+  .max(80, "Invalid identifier.")
+  .regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid identifier.");
+
+export const safeUrlSchema = z
+  .string()
+  .trim()
+  .max(500, "URL exceeds maximum length.")
+  .refine((value) => {
+    if (!value) return true;
+
+    if (
+      value.startsWith("//") ||
+      value.startsWith("\\\\") ||
+      /[\u0000-\u001F\u007F]/.test(value)
+    ) {
+      return false;
+    }
+
+    if (value.startsWith("/")) {
+      return true;
+    }
+
+    try {
+      const parsed = new URL(value);
+      return (
+        (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+        !parsed.username &&
+        !parsed.password
+      );
+    } catch {
+      return false;
+    }
+  }, "Invalid or unsafe URL.");
+
+function isBoundedJsonValue(value: unknown, depth = 0): boolean {
+  if (depth > MAX_JSON_DEPTH) return false;
+  if (value === null) return true;
+  if (typeof value === "boolean") return true;
+  if (typeof value === "number") return Number.isFinite(value);
+  if (typeof value === "string") return value.length <= MAX_JSON_STRING_LENGTH;
+
+  if (Array.isArray(value)) {
+    if (value.length > MAX_JSON_ARRAY_LENGTH) return false;
+    return value.every((item) => isBoundedJsonValue(item, depth + 1));
+  }
+
+  if (typeof value === "object") {
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return false;
+    const keys = Object.keys(value as Record<string, unknown>);
+    if (keys.length > MAX_JSON_OBJECT_KEYS) return false;
+    return keys.every((key) => {
+      if (DANGEROUS_OBJECT_KEYS.has(key)) return false;
+      return isBoundedJsonValue((value as Record<string, unknown>)[key], depth + 1);
+    });
+  }
+
+  return false;
+}
+
+const boundedJsonItemSchema = z
+  .unknown()
+  .refine((val) => isBoundedJsonValue(val, 1), {
+    message: "Value exceeds allowed JSON nesting, size, or contains unsupported keys/types.",
+  });
+
+const boundedJsonRecordSchema = z
+  .record(z.string().max(100), boundedJsonItemSchema)
+  .refine(
+    (rec) =>
+      Object.keys(rec).length <= MAX_JSON_OBJECT_KEYS &&
+      Object.keys(rec).every((k) => !DANGEROUS_OBJECT_KEYS.has(k)),
+    { message: "Object contains disallowed keys or exceeds maximum properties." }
+  );
 const ALLOWED_ATTACHMENT_EXTENSIONS = new Set([
   ".pdf",
   ".txt",
@@ -143,7 +228,7 @@ export const testimonialCreateSchema = z.object({
   name: z.string().trim().min(2).max(100),
   role: z.string().trim().min(2).max(120).optional().default("Collaborator"),
   content: z.string().trim().min(10).max(1200),
-  avatar: z.string().trim().max(400).optional().default(""),
+  avatar: safeUrlSchema.max(400).optional().default(""),
 });
 
 export const analyticsEventSchema = z.object({
@@ -160,16 +245,16 @@ export const analyticsEventSchema = z.object({
 });
 
 export const messageActionSchema = z.object({
-  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid message id"),
+  id: safeDocIdSchema,
   action: z.enum(["archive", "delete", "reply"]),
 });
 
 export const subscriberDeleteSchema = z.object({
-  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid subscriber id"),
+  id: safeDocIdSchema,
 });
 
 export const testimonialActionSchema = z.object({
-  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid testimonial id"),
+  id: safeDocIdSchema,
   action: z.enum(["approve", "reject"]),
 });
 
@@ -190,9 +275,9 @@ export const certificateCreateSchema = z.object({
   issueDate: z.string().trim().min(2).max(40),
   description: z.string().trim().max(2000).optional(),
   credentialId: z.string().trim().max(120).optional(),
-  credentialUrl: z.string().trim().max(500).optional(),
-  imageUrl: z.string().trim().max(500).optional(),
-  pdfUrl: z.string().trim().max(500).optional(),
+  credentialUrl: safeUrlSchema.optional(),
+  imageUrl: safeUrlSchema.optional(),
+  pdfUrl: safeUrlSchema.optional(),
   skills: z.array(z.string().trim().min(1).max(80)).max(30).optional().default([]),
   verificationStatus: z
     .enum(["VERIFIED", "LINK AVAILABLE", "NO VERIFICATION LINK"])
@@ -204,14 +289,31 @@ export const certificateCreateSchema = z.object({
 
 export const certificateUpdateSchema = certificateCreateSchema.partial();
 
-export const portfolioUpdateSchema = z.object({
-  projects: z.array(z.any()).max(100).optional(),
-  blogs: z.array(z.any()).max(200).optional(),
-  certifications: z.array(z.any()).max(200).optional(),
-  skills: z.array(z.any()).max(30).optional(),
-  experience: z.array(z.any()).max(50).optional(),
-  achievements: z.array(z.any()).max(100).optional(),
-  learningDashboard: z.record(z.string(), z.any()).optional(),
-  stats: z.record(z.string(), z.any()).optional(),
-  socials: z.record(z.string(), z.any()).optional(),
-});
+export const portfolioUpdateSchema = z
+  .object({
+    projects: z.array(boundedJsonItemSchema).max(100).optional(),
+    blogs: z.array(boundedJsonItemSchema).max(200).optional(),
+    certifications: z.array(boundedJsonItemSchema).max(200).optional(),
+    skills: z.array(boundedJsonItemSchema).max(30).optional(),
+    experience: z.array(boundedJsonItemSchema).max(50).optional(),
+    achievements: z.array(boundedJsonItemSchema).max(100).optional(),
+    learningDashboard: boundedJsonRecordSchema.optional(),
+    stats: boundedJsonRecordSchema.optional(),
+    socials: boundedJsonRecordSchema.optional(),
+  })
+  .superRefine((data, ctx) => {
+    try {
+      const serialized = JSON.stringify(data);
+      if (serialized.length > MAX_PORTFOLIO_SERIALIZED_BYTES) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Portfolio update payload exceeds maximum allowed size.",
+        });
+      }
+    } catch {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Portfolio update payload must be valid JSON.",
+      });
+    }
+  });

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { fetchWithTimeoutAndRetry } from "../utils/fetchWithTimeout.ts";
 
 export const DEFAULT_GITHUB_USERNAME = "codesbysayam";
 export const TELEMETRY_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -234,10 +235,14 @@ function assertGitHubApiUrl(rawUrl: string): URL {
 
 async function fetchGitHubJson<T>(url: string): Promise<{ data: T; linkHeader: string | null }> {
   const safeUrl = assertGitHubApiUrl(url);
-  const res = await fetch(safeUrl.toString(), {
-    headers: getGitHubHeaders(),
-    signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
-  });
+  const res = await fetchWithTimeoutAndRetry(
+    safeUrl.toString(),
+    {
+      method: "GET",
+      headers: getGitHubHeaders(),
+    },
+    { timeoutMs: GITHUB_API_TIMEOUT_MS, retries: 1 }
+  );
 
   const remaining = res.headers.get("x-ratelimit-remaining");
   if (res.status === 403 || res.status === 429 || (remaining !== null && Number(remaining) === 0)) {

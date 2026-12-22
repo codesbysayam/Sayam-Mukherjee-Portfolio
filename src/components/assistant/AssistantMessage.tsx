@@ -2,6 +2,7 @@ import React, { useState, memo } from "react";
 import { Copy, Check, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { AssistantError } from "./AssistantError";
+import { toSafeHref } from "../../utils/safeUrl";
 
 export interface ChatMessage {
   id: string;
@@ -101,17 +102,23 @@ export const AssistantMessage = memo(function AssistantMessage({
                   {children}
                 </code>
               ),
-              a: ({ href, children }) => (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[var(--accent)] hover:underline underline-offset-4 font-semibold transition-colors"
-                >
-                  <span>{children}</span>
-                  <ExternalLink className="w-3 h-3 inline-block opacity-70" aria-hidden="true" />
-                </a>
-              ),
+              a: ({ href, children }) => {
+                const safeHref = toSafeHref(href);
+                if (!safeHref) {
+                  return <span className="text-[var(--text-secondary)]">{children}</span>;
+                }
+                return (
+                  <a
+                    href={safeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[var(--accent)] hover:underline underline-offset-4 font-semibold transition-colors"
+                  >
+                    <span>{children}</span>
+                    <ExternalLink className="w-3 h-3 inline-block opacity-70" aria-hidden="true" />
+                  </a>
+                );
+              },
             }}
           >
             {message.content}

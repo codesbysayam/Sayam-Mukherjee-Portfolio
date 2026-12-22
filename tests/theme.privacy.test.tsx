@@ -66,16 +66,20 @@ describe("Theme Architecture, Color Integrity, Privacy Consent & Accessible Cont
     expect(indexCss).toContain("--accent-contrast: #1D201A;");
     expect(indexCss).toContain("--text: #1D201A;");
 
-    // Synced pre-hydration theme script in index.html
+    // Synced pre-hydration theme script externalized to public/theme-init.js for strict CSP compatibility
+    const themeInitScript = fs.readFileSync(path.join(rootDir, "public", "theme-init.js"), "utf8");
+    expect(indexHtml).toContain('<script src="/theme-init.js"></script>');
     expect(indexHtml).toContain("#1D201A");
-    expect(indexHtml).toContain("#F2F1E8");
-    expect(indexHtml).toContain("sayam_theme");
-    expect(indexHtml).toContain("sayam_remember_theme");
+    expect(themeInitScript).toContain("#1D201A");
+    expect(themeInitScript).toContain("#F2F1E8");
+    expect(themeInitScript).toContain("sayam_theme");
+    expect(themeInitScript).toContain("sayam_remember_theme");
 
     // Zero navy/cyan regressions in primary files
     const forbiddenHexPattern = /#(0B1118|0D1723|111D2A|172638|122334|294154|36566B|38BDF8|0EA5E9|0284C7|0369A1|7DD3FC|075985|F3F8FC|EAF4FC|B7CAD9|06131E)/i;
     expect(indexCss).not.toMatch(forbiddenHexPattern);
     expect(indexHtml).not.toMatch(forbiddenHexPattern);
+    expect(themeInitScript).not.toMatch(forbiddenHexPattern);
   });
 
   it("enforces strict opt-in consent and gates analytics tracking cleanly", () => {

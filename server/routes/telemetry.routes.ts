@@ -1,8 +1,9 @@
 import { Router } from "express";
 import fs from "fs";
 import path from "path";
-import AdmZip from "adm-zip";
-import { env } from "../config/env.ts";
+import { requireAdmin } from "../middleware/auth.ts";
+import { createRateLimiter } from "../middleware/rateLimit.ts";
+import { fetchWithTimeout } from "../utils/fetchWithTimeout.ts";
 import {
   getCanonicalGitHubTelemetry,
   LANGUAGE_PALETTE,
@@ -309,64 +310,18 @@ export async function getDynamicGitHubSnapshot(force = false): Promise<any> {
 export function createTelemetryRouter(): Router {
   const router = Router();
 
-  router.get("/api/export-project", (_req, res) => {
-    if (env.isServerless) {
-      return res.redirect("/portfolio_source.tar.gz");
-    }
-    try {
-      const zip = new AdmZip();
-      const rootDir = process.cwd();
+  const githubSyncLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 20,
+    message: "Too many GitHub sync requests. Please try again in a minute.",
+  });
 
-      const addDirToZip = (dirPath: string, zipPath: string) => {
-        const items = fs.readdirSync(dirPath);
-        items.forEach((item) => {
-          if (
-            item === "node_modules" ||
-            item === "dist" ||
-            item === ".git" ||
-            item === ".github" ||
-            item === ".aistudio" ||
-            item === ".vercel" ||
-            item === "coverage" ||
-            item === ".next" ||
-            item === "package-lock.json" ||
-            item === "data_store.json" ||
-            item === ".env" ||
-            (item.startsWith(".env.") && item !== ".env.example") ||
-            item.endsWith(".pem") ||
-            item.endsWith(".key") ||
-            item.endsWith(".p12") ||
-            item.toLowerCase().includes("service-account") ||
-            item.startsWith("fix_")
-          ) {
-            return;
-          }
-          const fullPath = path.join(dirPath, item);
-          const itemZipPath = zipPath ? `${zipPath}/${item}` : item;
-          const lstat = fs.lstatSync(fullPath);
-          if (lstat.isSymbolicLink()) {
-            return;
-          }
-          if (lstat.isDirectory()) {
-            addDirToZip(fullPath, itemZipPath);
-          } else if (lstat.isFile()) {
-            zip.addLocalFile(fullPath, zipPath);
-          }
-        });
-      };
-
-      addDirToZip(rootDir, "");
-      const zipBuffer = zip.toBuffer();
-      res.setHeader("Content-Type", "application/zip");
-      res.setHeader(
-        "Content-Disposition",
-        "attachment; filename=sayam-mukherjee-portfolio.zip"
-      );
-      return res.send(zipBuffer);
-    } catch (err: any) {
-      console.error("ZIP Generation Failed:", err);
-      return res.status(500).json({ error: "Failed to generate project export ZIP" });
-    }
+  // Disabled permanently to prevent public source-code archive exposure
+  router.all("/api/export-project", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(410).json({
+      error: "Source export endpoint is disabled.",
+    });
   });
 
   router.get(
@@ -383,27 +338,40 @@ export function createTelemetryRouter(): Router {
     }
   );
 
-  router.all("/api/github/sync", async (_req, res) => {
-    try {
-      const snapshot = await getDynamicGitHubSnapshot(true);
-      res.setHeader("Cache-Control", "no-cache");
-      return res.json({
-        success: true,
-        syncedAt: new Date().toISOString(),
-        publicRepos:
-          snapshot?.profile?.public_repos ??
-          snapshot?.repositories?.length ??
-          11,
-        totalStars: snapshot?.totalStars ?? 6,
-        totalForks: snapshot?.totalForks ?? 0,
-        data: snapshot,
-      });
-    } catch {
-      return res.status(500).json({
-        success: false,
-        error: "Real-time GitHub sync failed",
-      });
+  router.post(
+    "/api/github/sync",
+    githubSyncLimiter,
+    requireAdmin,
+    async (_req, res) => {
+      res.setHeader("Cache-Control", "no-store");
+      try {
+        const snapshot = await getDynamicGitHubSnapshot(true);
+        return res.json({
+          success: true,
+          syncedAt: new Date().toISOString(),
+          publicRepos:
+            snapshot?.profile?.public_repos ??
+            snapshot?.repositories?.length ??
+            11,
+          totalStars: snapshot?.totalStars ?? 6,
+          totalForks: snapshot?.totalForks ?? 0,
+          data: snapshot,
+        });
+      } catch {
+        return res.status(500).json({
+          success: false,
+          error: "Real-time GitHub sync failed",
+        });
+      }
     }
+  );
+
+  router.all("/api/github/sync", (_req, res) => {
+    res.setHeader("Allow", "POST");
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(405).json({
+      error: "Method not allowed. Use POST with administrator authentication.",
+    });
   });
 
   router.get("/api/github/telemetry", async (req, res) => {
@@ -834,24 +802,30 @@ export function createTelemetryRouter(): Router {
       };
 
       const [statsRes, subsRes] = await Promise.allSettled([
-        fetch("https://leetcode.com/graphql", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Referer: "https://leetcode.com",
+        fetchWithTimeout(
+          "https://leetcode.com/graphql",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Referer: "https://leetcode.com",
+            },
+            body: JSON.stringify(statsQuery),
           },
-          body: JSON.stringify(statsQuery),
-          signal: AbortSignal.timeout(5000),
-        }),
-        fetch("https://leetcode.com/graphql", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Referer: "https://leetcode.com",
+          5000
+        ),
+        fetchWithTimeout(
+          "https://leetcode.com/graphql",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Referer: "https://leetcode.com",
+            },
+            body: JSON.stringify(subsQuery),
           },
-          body: JSON.stringify(subsQuery),
-          signal: AbortSignal.timeout(5000),
-        }),
+          5000
+        ),
       ]);
 
       let statsJson: any = null;

@@ -279,7 +279,8 @@ Visitors do not need a browser-side GitHub token for static snapshot display. Ke
 │   ├── c/                           # C metrics utility
 │   ├── notebooks/                   # Repository analysis notebook
 │   └── python/                      # Portfolio data validator
-├── .github/workflows/              # GitHub sync automation
+├── project-config/                 # Non-discovery governance & CI documentation
+├── .github/workflows/              # Mandatory GitHub Actions discovery path
 ├── .env.example
 ├── package.json
 ├── server.ts

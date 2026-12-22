@@ -11,3 +11,9 @@ tools/c/portfolio_metrics
 .env.*
 .env*
 !.env.example
+.aistudio/
+.vercel/
+*.pem
+*.key
+*.p12
+*service-account*.json

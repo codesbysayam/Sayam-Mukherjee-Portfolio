@@ -12,7 +12,7 @@ Portfolio Repository (codesbysayam/Sayam-Mukherjee-Portfolio)
     └── github-profile/README.md  (Single Source of Truth)
             │
             ▼ (git push to main)
-    GitHub Actions (.github/workflows/sync-profile-readme.yml)
+    GitHub Actions (.github/workflows/sync-profile.yml)
             │
             ▼ (authenticated via PROFILE_REPO_TOKEN secret)
 Profile Repository (codesbysayam/codesbysayam)

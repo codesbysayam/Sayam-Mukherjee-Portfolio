@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { env, securityConfig } from "../config/env.ts";
+import { fetchWithTimeout } from "../utils/fetchWithTimeout.ts";
 
 export interface TurnstileOptions {
   enforce?: boolean;
@@ -78,7 +79,10 @@ export function createTurnstileMiddleware(options: TurnstileOptions = {}) {
       ? new Set(options.allowedHostnames.map((h) => h.toLowerCase()))
       : buildDefaultAllowedHostnames();
 
-    const fetchFn = options.fetchImpl ?? fetch;
+    const requestInit: RequestInit = {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    };
 
     try {
       const formData = new URLSearchParams();
@@ -87,13 +91,14 @@ export function createTurnstileMiddleware(options: TurnstileOptions = {}) {
       if (req.ip) {
         formData.set("remoteip", req.ip);
       }
+      requestInit.body = formData.toString();
 
-      const verifyRes = await fetchFn(TURNSTILE_VERIFY_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formData.toString(),
-        signal: AbortSignal.timeout(5000),
-      });
+      const verifyRes = options.fetchImpl
+        ? await options.fetchImpl(TURNSTILE_VERIFY_URL, {
+            ...requestInit,
+            signal: AbortSignal.timeout(5000),
+          })
+        : await fetchWithTimeout(TURNSTILE_VERIFY_URL, requestInit, 5000);
 
       if (!verifyRes.ok) {
         res.status(503).json({

@@ -16,6 +16,7 @@ import { TECHNEX26, TechnexAchievement } from "../../data/technex26";
 import { ContourBackground } from "../motion/ContourBackground";
 import { EditorialReveal, StaggerGroup, StaggerItem } from "../../motion/Reveal";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { toSafeHref } from "../../utils/safeUrl";
 
 type HubFilter = "ALL" | TechnexAchievement;
 
@@ -403,21 +404,27 @@ export function TechnexCertificateHub({ onBack }: TechnexCertificateHubProps) {
                     borderColor: "var(--border)",
                   }}
                 >
-                  <a
-                    id={`btn-hub-cert-${event.id}`}
-                    href={event.certificateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`achievement-card__button !min-h-[48px] ${
-                      isFinalist
-                        ? "achievement-card__button--primary"
-                        : "achievement-card__button--secondary border-[var(--border-strong)]"
-                    }`}
-                    aria-label={`View Certificate for ${event.title} (opens in a new tab)`}
-                  >
-                    <span>View Certificate</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </a>
+                  {(() => {
+                    const safeCertUrl = toSafeHref(event.certificateUrl);
+                    if (!safeCertUrl) return null;
+                    return (
+                      <a
+                        id={`btn-hub-cert-${event.id}`}
+                        href={safeCertUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`achievement-card__button !min-h-[48px] ${
+                          isFinalist
+                            ? "achievement-card__button--primary"
+                            : "achievement-card__button--secondary border-[var(--border-strong)]"
+                        }`}
+                        aria-label={`View Certificate for ${event.title} (opens in a new tab)`}
+                      >
+                        <span>View Certificate</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    );
+                  })()}
 
                   <button
                     type="button"
