@@ -10,6 +10,7 @@ interface CacheEntry {
 
 const channelCache = new Map<string, CacheEntry>();
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes cache
+const MAX_CACHE_ENTRIES = 50;
 
 /**
  * Safely queries YouTube Data API v3 for a channel handle.
@@ -89,7 +90,7 @@ export async function getResolvedChannel(channelId: string): Promise<YouTubeChan
     return cached.data;
   }
 
-  // Attempt live API resolution if handle exists
+  // Attempt live API resolution only when YOUTUBE_API_KEY is configured
   const liveData = await fetchChannelFromYouTubeApi(defaultChannel.handle);
 
   const merged: YouTubeChannel = {
@@ -100,10 +101,14 @@ export async function getResolvedChannel(channelId: string): Promise<YouTubeChan
     handle: defaultChannel.handle,
     url: defaultChannel.url,
     category: defaultChannel.category,
-    lastChecked: liveData?.lastChecked || new Date().toISOString(),
+    lastChecked: liveData?.lastChecked || defaultChannel.lastChecked || new Date().toISOString(),
     statisticsSource: liveData ? "live-api" : (defaultChannel.statisticsSource || "unverified"),
   };
 
+  if (channelCache.size >= MAX_CACHE_ENTRIES && !channelCache.has(channelId)) {
+    const oldestKey = channelCache.keys().next().value;
+    if (oldestKey !== undefined) channelCache.delete(oldestKey);
+  }
   channelCache.set(channelId, { timestamp: now, data: merged });
   return merged;
 }
@@ -121,11 +126,11 @@ export async function getAllChannelsHandler(req: Request, res: Response) {
       channels,
       retrievedAt: new Date().toISOString(),
     });
-  } catch (err: any) {
+  } catch {
     return res.status(500).json({
       success: false,
       channels: youtubeChannels,
-      error: err?.message || "Error resolving YouTube channels",
+      error: "Error resolving YouTube channels",
       retrievedAt: new Date().toISOString(),
     });
   }

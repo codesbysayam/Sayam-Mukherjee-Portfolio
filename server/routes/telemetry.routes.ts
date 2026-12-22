@@ -325,21 +325,31 @@ export function createTelemetryRouter(): Router {
             item === "dist" ||
             item === ".git" ||
             item === ".github" ||
+            item === ".aistudio" ||
+            item === ".vercel" ||
+            item === "coverage" ||
             item === ".next" ||
             item === "package-lock.json" ||
             item === "data_store.json" ||
             item === ".env" ||
-            item.startsWith(".env.") && item !== ".env.example" ||
+            (item.startsWith(".env.") && item !== ".env.example") ||
+            item.endsWith(".pem") ||
+            item.endsWith(".key") ||
+            item.endsWith(".p12") ||
+            item.toLowerCase().includes("service-account") ||
             item.startsWith("fix_")
           ) {
             return;
           }
           const fullPath = path.join(dirPath, item);
           const itemZipPath = zipPath ? `${zipPath}/${item}` : item;
-          const stat = fs.statSync(fullPath);
-          if (stat.isDirectory()) {
+          const lstat = fs.lstatSync(fullPath);
+          if (lstat.isSymbolicLink()) {
+            return;
+          }
+          if (lstat.isDirectory()) {
             addDirToZip(fullPath, itemZipPath);
-          } else {
+          } else if (lstat.isFile()) {
             zip.addLocalFile(fullPath, zipPath);
           }
         });
@@ -388,10 +398,10 @@ export function createTelemetryRouter(): Router {
         totalForks: snapshot?.totalForks ?? 0,
         data: snapshot,
       });
-    } catch (err: any) {
+    } catch {
       return res.status(500).json({
         success: false,
-        error: err?.message || "Real-time GitHub sync failed",
+        error: "Real-time GitHub sync failed",
       });
     }
   });
@@ -831,6 +841,7 @@ export function createTelemetryRouter(): Router {
             Referer: "https://leetcode.com",
           },
           body: JSON.stringify(statsQuery),
+          signal: AbortSignal.timeout(5000),
         }),
         fetch("https://leetcode.com/graphql", {
           method: "POST",
@@ -839,6 +850,7 @@ export function createTelemetryRouter(): Router {
             Referer: "https://leetcode.com",
           },
           body: JSON.stringify(subsQuery),
+          signal: AbortSignal.timeout(5000),
         }),
       ]);
 

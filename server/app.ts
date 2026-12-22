@@ -1,5 +1,9 @@
 import express from "express";
-import { env } from "./config/env.ts";
+import {
+  applyErrorGuards,
+  applySecurityHardening,
+  type SecurityOptions,
+} from "./middleware/security.ts";
 import { assistantHandler } from "./routes/assistant.ts";
 import { getAllChannelsHandler } from "./routes/youtube.ts";
 import { createPortfolioRouter } from "./routes/portfolio.routes.ts";
@@ -8,47 +12,18 @@ import { createCommunicationsRouter } from "./routes/communications.routes.ts";
 import { createAdminRouter } from "./routes/admin.routes.ts";
 import { createTelemetryRouter } from "./routes/telemetry.routes.ts";
 
-export function createApp() {
+export function createApp(securityOptions?: SecurityOptions) {
   const app = express();
 
+  // Security headers, trust proxy, strict CORS allowlist, Content-Type checks & rate limiting
+  applySecurityHardening(app, securityOptions);
+
   // Bounded JSON limit (max 4mb to accommodate optional <=2MB contact attachment metadata safely)
-  app.use(express.json({ limit: "4mb" }));
-
-  // Production HTTPS and Security Headers (preserve iframe compatibility for AI Studio preview)
-  app.use((req, res, next) => {
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    res.setHeader(
-      "Permissions-Policy",
-      "camera=(), microphone=(), geolocation=()"
-    );
-
-    const host = String(req.headers.host || "").toLowerCase();
-    const isPreviewOrLocal =
-      !env.isProduction ||
-      Boolean(process.env.DEFAULT_APP_PORT) ||
-      host.includes("localhost") ||
-      host.includes("127.0.0.1") ||
-      host.includes(".run.app");
-
-    if (isPreviewOrLocal) {
-      res.setHeader(
-        "Content-Security-Policy",
-        "frame-ancestors 'self' https://aistudio.google.com https://*.google.com https://*.googleusercontent.com"
-      );
-    } else {
-      res.setHeader("X-Frame-Options", "SAMEORIGIN");
-      res.setHeader(
-        "Strict-Transport-Security",
-        "max-age=31536000; includeSubDomains"
-      );
-      res.setHeader("Content-Security-Policy", "upgrade-insecure-requests");
-    }
-    next();
-  });
+  app.use(express.json({ limit: "4mb", strict: true }));
 
   // Health Check
   app.get("/api/health", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
     res.json({ status: "ok", time: new Date().toISOString() });
   });
 
@@ -65,10 +40,8 @@ export function createApp() {
   app.post("/api/gemini/chat", assistantHandler);
   app.get("/api/youtube/channels", getAllChannelsHandler);
 
-  // Unmatched API endpoint 404 handler (prevents falling through to SPA HTML)
-  app.all("/api/*", (req, res) => {
-    res.status(404).json({ error: "Endpoint not found", path: req.path });
-  });
+  // Unmatched API 404 fallback + central JSON error handler
+  applyErrorGuards(app);
 
   return app;
 }

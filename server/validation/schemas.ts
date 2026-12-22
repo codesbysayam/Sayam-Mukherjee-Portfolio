@@ -1,6 +1,9 @@
 import { z } from "zod";
 
 const MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024; // 2MB hard ceiling
+const MAX_ATTACHMENT_BASE64_LENGTH = Math.ceil((MAX_ATTACHMENT_BYTES * 4) / 3) + 64;
+const BASE64_PATTERN = /^(?:data:[^;]+;base64,)?[A-Za-z0-9+/=\r\n]+$/;
+const SAFE_DOCUMENT_ID_PATTERN = /^[a-zA-Z0-9_-]{3,120}$/;
 const ALLOWED_ATTACHMENT_EXTENSIONS = new Set([
   ".pdf",
   ".txt",
@@ -63,6 +66,17 @@ export const contactSubmissionSchema = z
     }
 
     if (data.attachmentName) {
+      if (
+        data.attachmentName.includes("..") ||
+        data.attachmentName.includes("/") ||
+        data.attachmentName.includes("\\")
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["attachmentName"],
+          message: "Invalid attachment filename.",
+        });
+      }
       const lower = data.attachmentName.toLowerCase();
       const dotIdx = lower.lastIndexOf(".");
       const ext = dotIdx >= 0 ? lower.slice(dotIdx) : "";
@@ -88,7 +102,24 @@ export const contactSubmissionSchema = z
 
     let computedBytes = data.attachmentSizeBytes ?? 0;
     if (data.attachmentData) {
-      computedBytes = Math.ceil((data.attachmentData.length * 3) / 4);
+      if (data.attachmentData.length > MAX_ATTACHMENT_BASE64_LENGTH) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["attachmentData"],
+          message: "Attachment exceeds maximum allowed size of 2MB.",
+        });
+        return;
+      }
+      if (!BASE64_PATTERN.test(data.attachmentData)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["attachmentData"],
+          message: "Attachment data must be valid base64.",
+        });
+        return;
+      }
+      const normalized = data.attachmentData.replace(/^data:[^;]+;base64,/, "");
+      computedBytes = Math.ceil((normalized.length * 3) / 4);
     }
     if (computedBytes > MAX_ATTACHMENT_BYTES) {
       ctx.addIssue({
@@ -129,12 +160,16 @@ export const analyticsEventSchema = z.object({
 });
 
 export const messageActionSchema = z.object({
-  id: z.string().trim().min(3).max(120),
+  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid message id"),
   action: z.enum(["archive", "delete", "reply"]),
 });
 
+export const subscriberDeleteSchema = z.object({
+  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid subscriber id"),
+});
+
 export const testimonialActionSchema = z.object({
-  id: z.string().trim().min(3).max(120),
+  id: z.string().trim().regex(SAFE_DOCUMENT_ID_PATTERN, "Invalid testimonial id"),
   action: z.enum(["approve", "reject"]),
 });
 

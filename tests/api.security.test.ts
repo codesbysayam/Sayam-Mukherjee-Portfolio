@@ -1,15 +1,31 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import fs from "fs";
+import os from "os";
+import path from "path";
+import express from "express";
 import request from "supertest";
 import { createApp } from "../server/app.ts";
 import {
   SERVER_CONFIG,
+  isAllowedOrigin,
+  isTurnstileConfigured,
   validateServerEnvironment,
 } from "../server/config/env.ts";
 import {
   isEmailTransportConfigured,
   sendContactNotification,
 } from "../server/services/email.service.ts";
-import { setTokenVerifierForTesting } from "../server/lib/firebaseAdmin.ts";
+import {
+  setTokenVerifierForTesting,
+  verifyFirebaseToken,
+} from "../server/lib/firebaseAdmin.ts";
+import {
+  createAppCheckMiddleware,
+  setAppCheckVerifierForTesting,
+} from "../server/middleware/appCheck.ts";
+import { createRateLimiter } from "../server/middleware/rateLimit.ts";
+import { isSafeStaticAssetRequest } from "../server/middleware/security.ts";
+import { createTurnstileMiddleware } from "../server/middleware/turnstile.ts";
 import { resetInMemoryStoreForTests } from "../server/services/firestoreRest.ts";
 
 describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
@@ -46,17 +62,69 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
 
   afterEach(() => {
     setTokenVerifierForTesting(null);
+    setAppCheckVerifierForTesting(null);
     delete process.env.ADMIN_EMAIL;
     delete process.env.CONTACT_FROM_EMAIL;
     delete process.env.CONTACT_TO_EMAIL;
+    delete process.env.TRUST_PROXY_HOPS;
+    delete process.env.CORS_ALLOWED_ORIGINS;
+    delete process.env.APP_CHECK_ENFORCE;
+    delete process.env.FIREBASE_CHECK_REVOKED;
+    delete process.env.TURNSTILE_SECRET_KEY;
+    delete process.env.TURNSTILE_ENFORCE;
+    delete process.env.YOUTUBE_API_KEY;
   });
 
   describe("Environment Configuration & Credential-Free Email Abstraction", () => {
-    it("passes mandatory validation cleanly with zero email API credentials", () => {
+    it("passes mandatory validation cleanly with zero optional secrets and emits non-blocking optionalWarnings", () => {
       const diag = validateServerEnvironment();
       expect(diag.mandatoryOk).toBe(true);
       expect(diag.missingMandatory).toEqual([]);
+      expect(diag.optionalWarnings.length).toBeGreaterThanOrEqual(4);
+      expect(isTurnstileConfigured()).toBe(false);
       expect(isEmailTransportConfigured()).toBe(false);
+    });
+
+    it("flags missing TURNSTILE_SECRET_KEY as a configuration error only when TURNSTILE_ENFORCE=true", () => {
+      process.env.TURNSTILE_ENFORCE = "true";
+      delete process.env.TURNSTILE_SECRET_KEY;
+
+      const diag = validateServerEnvironment();
+      expect(diag.mandatoryOk).toBe(false);
+      expect(diag.missingMandatory.some((m) => m.includes("TURNSTILE_SECRET_KEY"))).toBe(true);
+      expect(isTurnstileConfigured()).toBe(false);
+
+      process.env.TURNSTILE_SECRET_KEY = "unit-test-secret";
+      const okDiag = validateServerEnvironment();
+      expect(okDiag.mandatoryOk).toBe(true);
+      expect(isTurnstileConfigured()).toBe(true);
+    });
+
+    it("enforces strict production origin matching via isAllowedOrigin without broad preview wildcards", () => {
+      expect(isAllowedOrigin("https://sayammukherjee.in", true)).toBe(true);
+      expect(isAllowedOrigin("https://www.sayammukherjee.in", true)).toBe(true);
+      expect(isAllowedOrigin("http://localhost:3000", true)).toBe(false);
+      expect(isAllowedOrigin("https://random-app.run.app", true)).toBe(false);
+      expect(isAllowedOrigin("https://arbitrary.googleusercontent.com", true)).toBe(false);
+      expect(isAllowedOrigin("http://localhost:3000", false)).toBe(true);
+    });
+
+    it("rejects empty Firebase tokens in verifyFirebaseToken", async () => {
+      await expect(verifyFirebaseToken("")).rejects.toThrow(/required/i);
+      await expect(verifyFirebaseToken("   ")).rejects.toThrow(/required/i);
+    });
+
+    it("returns bundled YouTube channel data cleanly with preserved statisticsSource when YOUTUBE_API_KEY is absent", async () => {
+      delete process.env.YOUTUBE_API_KEY;
+      const ytRes = await request(app).get("/api/youtube/channels");
+      expect(ytRes.status).toBe(200);
+      expect(ytRes.body.success).toBe(true);
+      expect(Array.isArray(ytRes.body.channels)).toBe(true);
+      expect(ytRes.body.channels.length).toBeGreaterThanOrEqual(3);
+      const obsidian = ytRes.body.channels.find((c: any) => c.id === "obsidianoptics");
+      expect(obsidian).toBeDefined();
+      expect(obsidian.statisticsSource).toBe("YouTube Studio screenshot snapshot (21 Oct 2026)");
+      expect(obsidian.lastChecked).toBe("2026-10-21");
     });
 
     it("stores fixed non-secret email addresses in SERVER_CONFIG and ignores obsolete email env vars", () => {
@@ -124,8 +192,9 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
     ];
 
     it("rejects unauthenticated requests with 401 across all protected routes", async () => {
+      const authApp = createApp({ strictRateLimitMax: 50, globalRateLimitMax: 200 });
       for (const ep of protectedEndpoints) {
-        const res = await (request(app)[ep.method](ep.path) as any).send(ep.body ?? {});
+        const res = await (request(authApp)[ep.method](ep.path) as any).send(ep.body ?? {});
         expect(res.status, `${ep.method.toUpperCase()} ${ep.path}`).toBe(401);
       }
     });
@@ -151,21 +220,33 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(res.body).not.toHaveProperty("tempToken");
     });
 
-    it("allows verified owner token on admin routes", async () => {
+    it("allows verified owner token on admin routes and validates subscriber delete IDs", async () => {
       const res = await request(app)
         .get("/api/admin/session")
         .set("Authorization", "Bearer admin-valid-token");
       expect(res.status).toBe(200);
       expect(res.body.authenticated).toBe(true);
       expect(res.body.email).toBe("wrickbusiness@gmail.com");
+
+      const badDelete = await request(app)
+        .post("/api/admin/subscribers/delete")
+        .set("Authorization", "Bearer admin-valid-token")
+        .send({ id: "../etc/passwd" });
+      expect(badDelete.status).toBe(400);
+
+      const emptyDelete = await request(app)
+        .post("/api/admin/subscribers/delete")
+        .set("Authorization", "Bearer admin-valid-token")
+        .send({ id: "" });
+      expect(emptyDelete.status).toBe(400);
     });
   });
 
   describe("Contact Form Validation, Rate Limiting & Persistence", () => {
     it("persists valid contact submissions and reports honest delivery status without an external email provider", async () => {
-      const res = await request(app)
+      const contactApp = createApp({ trustProxyHops: false });
+      const res = await request(contactApp)
         .post("/api/contact")
-        .set("X-Forwarded-For", "198.51.100.10")
         .send({
           name: "Aarav Sharma",
           email: "aarav@example.org",
@@ -181,7 +262,7 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(res.body.delivered).toBe(false);
       expect(res.body.deliveryStatus).toBe("stored_pending_email_config");
 
-      const adminMsgs = await request(app)
+      const adminMsgs = await request(contactApp)
         .get("/api/admin/messages")
         .set("Authorization", "Bearer admin-valid-token");
       expect(adminMsgs.status).toBe(200);
@@ -189,10 +270,11 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(adminMsgs.body[0].id).toBe(res.body.submissionId);
     });
 
-    it("rejects honeypot spam, rapid submissions, and >2MB attachments", async () => {
-      const honeypotRes = await request(app)
+    it("rejects honeypot spam, path-traversal attachment names, invalid base64, and >2MB attachments", async () => {
+      const contactApp = createApp({ trustProxyHops: false });
+
+      const honeypotRes = await request(contactApp)
         .post("/api/contact")
-        .set("X-Forwarded-For", "198.51.100.11")
         .send({
           name: "Bot",
           email: "bot@example.com",
@@ -201,10 +283,35 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
         });
       expect(honeypotRes.status).toBe(400);
 
-      const oversizedAttachment = "A".repeat(3 * 1024 * 1024);
-      const largeRes = await request(app)
+      const traversalNameRes = await request(contactApp)
         .post("/api/contact")
-        .set("X-Forwarded-For", "198.51.100.12")
+        .send({
+          name: "User",
+          email: "user@example.com",
+          message: "Message with traversal filename attempt.",
+          attachmentName: "../../secret.pdf",
+          attachmentMimeType: "application/pdf",
+          attachmentData: "JVBERi0xLjQK",
+          clientTimestamp: Date.now() - 5000,
+        });
+      expect(traversalNameRes.status).toBe(400);
+
+      const badBase64Res = await request(contactApp)
+        .post("/api/contact")
+        .send({
+          name: "User",
+          email: "user@example.com",
+          message: "Message with invalid base64 payload.",
+          attachmentName: "notes.txt",
+          attachmentMimeType: "text/plain",
+          attachmentData: "not-valid-base64!!!$$$",
+          clientTimestamp: Date.now() - 5000,
+        });
+      expect(badBase64Res.status).toBe(400);
+
+      const oversizedAttachment = "A".repeat(3 * 1024 * 1024);
+      const largeRes = await request(contactApp)
+        .post("/api/contact")
         .send({
           name: "User",
           email: "user@example.com",
@@ -217,12 +324,13 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
       expect(largeRes.status).toBe(400);
     });
 
-    it("throttles repeated contact submissions from the same IP after 5 requests (429)", async () => {
-      const ip = "203.0.113.42";
+    it("ignores spoofed X-Forwarded-For headers when trust proxy is disabled (default) and throttles after 5 requests", async () => {
+      const contactApp = createApp({ trustProxyHops: false });
       for (let i = 0; i < 5; i++) {
-        const okRes = await request(app)
+        const okRes = await request(contactApp)
           .post("/api/contact")
-          .set("X-Forwarded-For", ip)
+          // Rotating spoofed IP on every request must NOT bypass the limiter
+          .set("X-Forwarded-For", `203.0.113.${10 + i}`)
           .send({
             name: "Rate Test",
             email: "rate@example.com",
@@ -230,18 +338,227 @@ describe("Portfolio Security, Auth, Validation & Environment API Suite", () => {
             clientTimestamp: Date.now() - 5000,
           });
         expect(okRes.status).toBe(200);
+        expect(okRes.headers["ratelimit-limit"]).toBe("5");
+        expect(okRes.headers["ratelimit-remaining"]).toBe(String(4 - i));
       }
 
-      const throttled = await request(app)
+      const throttled = await request(contactApp)
         .post("/api/contact")
-        .set("X-Forwarded-For", ip)
+        .set("X-Forwarded-For", "198.51.100.250")
         .send({
           name: "Rate Test",
           email: "rate@example.com",
-          message: "Sixth inquiry that should trigger rate limiter.",
+          message: "Sixth inquiry with spoofed IP that must still be rate limited.",
           clientTimestamp: Date.now() - 5000,
         });
       expect(throttled.status).toBe(429);
+      expect(throttled.headers["retry-after"]).toBeDefined();
+    });
+  });
+
+  describe("Layered Security Middleware Controls (CORS, Headers, Parsing, Errors, App Check, Turnstile, Static Guard)", () => {
+    it("strips X-Powered-By, adds X-Request-ID and security headers, and enforces no-store on /api/health", async () => {
+      const res = await request(app).get("/api/health");
+      expect(res.status).toBe(200);
+      expect(res.headers["x-powered-by"]).toBeUndefined();
+      expect(res.headers["x-request-id"]).toBeTruthy();
+      expect(res.headers["x-content-type-options"]).toBe("nosniff");
+      expect(res.headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+      expect(res.headers["cache-control"]).toBe("no-store");
+    });
+
+    it("enforces strict CORS origin allowlist and validates preflight methods and headers", async () => {
+      const allowedRes = await request(app)
+        .get("/api/health")
+        .set("Origin", "https://sayammukherjee.in");
+      expect(allowedRes.status).toBe(200);
+      expect(allowedRes.headers["access-control-allow-origin"]).toBe(
+        "https://sayammukherjee.in"
+      );
+      expect(allowedRes.headers["access-control-allow-origin"]).not.toBe("*");
+      expect(allowedRes.headers["vary"]).toContain("Origin");
+
+      const deniedRes = await request(app)
+        .get("/api/health")
+        .set("Origin", "https://evil.example");
+      expect(deniedRes.status).toBe(403);
+
+      const goodPreflight = await request(app)
+        .options("/api/contact")
+        .set("Origin", "https://www.sayammukherjee.in")
+        .set("Access-Control-Request-Method", "POST")
+        .set("Access-Control-Request-Headers", "Content-Type, Authorization");
+      expect(goodPreflight.status).toBe(204);
+      expect(goodPreflight.headers["access-control-allow-origin"]).toBe(
+        "https://www.sayammukherjee.in"
+      );
+
+      const badMethodPreflight = await request(app)
+        .options("/api/contact")
+        .set("Origin", "https://sayammukherjee.in")
+        .set("Access-Control-Request-Method", "TRACE");
+      expect(badMethodPreflight.status).toBe(403);
+
+      const badHeaderPreflight = await request(app)
+        .options("/api/contact")
+        .set("Origin", "https://sayammukherjee.in")
+        .set("Access-Control-Request-Method", "POST")
+        .set("Access-Control-Request-Headers", "X-Untrusted-Header");
+      expect(badHeaderPreflight.status).toBe(403);
+    });
+
+    it("returns structured JSON for invalid JSON (400), oversized body (413), unsupported Content-Type (415), and unknown API routes (404)", async () => {
+      const badJson = await request(app)
+        .post("/api/newsletter/subscribe")
+        .set("Content-Type", "application/json")
+        .send("{bad json");
+      expect(badJson.status).toBe(400);
+      expect(badJson.body.error).toBe("Invalid JSON request body.");
+      expect(JSON.stringify(badJson.body)).not.toContain("SyntaxError");
+
+      const oversizedBody = await request(app)
+        .post("/api/newsletter/subscribe")
+        .set("Content-Type", "application/json")
+        .send({ email: "a@b.com", padding: "x".repeat(4.2 * 1024 * 1024) });
+      expect(oversizedBody.status).toBe(413);
+      expect(JSON.stringify(oversizedBody.body)).not.toContain("node_modules");
+
+      const wrongContentType = await request(app)
+        .post("/api/newsletter/subscribe")
+        .set("Content-Type", "text/plain")
+        .send("hello=world");
+      expect(wrongContentType.status).toBe(415);
+
+      const notFound = await request(app).get("/api/does-not-exist");
+      expect(notFound.status).toBe(404);
+      expect(notFound.body.error).toBe("Endpoint not found");
+    });
+
+    it("fails closed with 503 when bounded rate limiter reaches maxKeys capacity", async () => {
+      const miniApp = express();
+      miniApp.set("trust proxy", 1);
+      miniApp.use(
+        createRateLimiter({
+          windowMs: 60_000,
+          max: 5,
+          maxKeys: 2,
+          message: "Limited",
+        })
+      );
+      miniApp.get("/ping", (_req, res) => res.json({ ok: true }));
+
+      expect((await request(miniApp).get("/ping").set("X-Forwarded-For", "10.0.0.1")).status).toBe(200);
+      expect((await request(miniApp).get("/ping").set("X-Forwarded-For", "10.0.0.2")).status).toBe(200);
+      const saturated = await request(miniApp).get("/ping").set("X-Forwarded-For", "10.0.0.3");
+      expect(saturated.status).toBe(503);
+      expect(saturated.headers["retry-after"]).toBeDefined();
+    });
+
+    it("enforces strict rate limiter on sensitive prefixes (/api/admin, /api/assistant)", async () => {
+      const strictApp = createApp({ strictRateLimitMax: 2, globalRateLimitMax: 100 });
+      expect(
+        (await request(strictApp).post("/api/assistant/chat").send({ message: "Hi", stream: false })).status
+      ).toBe(200);
+      expect(
+        (await request(strictApp).post("/api/assistant/chat").send({ message: "Hi again", stream: false })).status
+      ).toBe(200);
+      const blocked = await request(strictApp)
+        .post("/api/assistant/chat")
+        .send({ message: "Third", stream: false });
+      expect(blocked.status).toBe(429);
+      expect(blocked.headers["retry-after"]).toBeDefined();
+    });
+
+    it("verifies Firebase App Check tokens cryptographically when enforcement is enabled", async () => {
+      setAppCheckVerifierForTesting(async (token) => {
+        if (token === "valid-appcheck") return { appId: "1:123:web:abc" };
+        throw new Error("Invalid App Check");
+      });
+
+      const miniApp = express();
+      miniApp.use(createAppCheckMiddleware({ enforce: true }));
+      miniApp.get("/check", (_req, res) => res.json({ ok: true }));
+
+      expect((await request(miniApp).get("/check")).status).toBe(401);
+      expect(
+        (await request(miniApp).get("/check").set("X-Firebase-AppCheck", "bad")).status
+      ).toBe(401);
+      expect(
+        (await request(miniApp).get("/check").set("X-Firebase-AppCheck", "valid-appcheck")).status
+      ).toBe(200);
+    });
+
+    it("verifies Cloudflare Turnstile fail-closed behavior when enforced", async () => {
+      const unconfigured = express();
+      unconfigured.use(express.json());
+      unconfigured.post("/submit", createTurnstileMiddleware({ enforce: true, secretKey: "" }), (_req, res) =>
+        res.json({ ok: true })
+      );
+      expect((await request(unconfigured).post("/submit").send({ turnstileToken: "abc" })).status).toBe(503);
+
+      const mockFetch = async (_url: any, init: any) => {
+        const params = new URLSearchParams(String(init?.body || ""));
+        const resp = params.get("response");
+        if (resp === "good-token") {
+          return new Response(
+            JSON.stringify({ success: true, hostname: "sayammukherjee.in" }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        if (resp === "wrong-host") {
+          return new Response(
+            JSON.stringify({ success: true, hostname: "attacker.example" }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+        return new Response(JSON.stringify({ success: false }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      };
+
+      const configured = express();
+      configured.use(express.json());
+      configured.post(
+        "/submit",
+        createTurnstileMiddleware({
+          enforce: true,
+          secretKey: "test-secret",
+          allowedHostnames: ["sayammukherjee.in"],
+          fetchImpl: mockFetch as typeof fetch,
+        }),
+        (_req, res) => res.json({ ok: true })
+      );
+
+      expect((await request(configured).post("/submit").send({})).status).toBe(400);
+      expect((await request(configured).post("/submit").send({ turnstileToken: "wrong-host" })).status).toBe(400);
+      expect((await request(configured).post("/submit").send({ turnstileToken: "invalid" })).status).toBe(400);
+      expect((await request(configured).post("/submit").send({ turnstileToken: "good-token" })).status).toBe(200);
+    });
+
+    it("blocks traversal, dotfiles, and symlink escapes in static asset guard", () => {
+      const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-sec-"));
+      const rootDir = path.join(tmpBase, "public");
+      const docsDir = path.join(rootDir, "documents");
+      const outsideDir = path.join(tmpBase, "outside");
+      fs.mkdirSync(docsDir, { recursive: true });
+      fs.mkdirSync(outsideDir, { recursive: true });
+      fs.writeFileSync(path.join(docsDir, "resume.pdf"), "pdf");
+      fs.writeFileSync(path.join(docsDir, ".env"), "SECRET=1");
+      fs.writeFileSync(path.join(outsideDir, "secret.txt"), "topsecret");
+      const linkPath = path.join(docsDir, "escape.txt");
+      fs.symlinkSync(path.join(outsideDir, "secret.txt"), linkPath);
+
+      try {
+        const realRoot = fs.realpathSync(rootDir);
+        expect(isSafeStaticAssetRequest("/documents/resume.pdf", rootDir, realRoot)).toBe(true);
+        expect(isSafeStaticAssetRequest("/documents/../outside/secret.txt", rootDir, realRoot)).toBe(false);
+        expect(isSafeStaticAssetRequest("/documents/.env", rootDir, realRoot)).toBe(false);
+        expect(isSafeStaticAssetRequest("/documents/escape.txt", rootDir, realRoot)).toBe(false);
+        expect(isSafeStaticAssetRequest("/documents/a\\b.pdf", rootDir, realRoot)).toBe(false);
+      } finally {
+        fs.rmSync(tmpBase, { recursive: true, force: true });
+      }
     });
   });
 

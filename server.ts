@@ -4,6 +4,7 @@ import http from "http";
 import path from "path";
 import { env, logEnvironmentDiagnostics, validateServerEnvironment } from "./server/config/env.ts";
 import { createApp } from "./server/app.ts";
+import { isSafeStaticAssetRequest } from "./server/middleware/security.ts";
 import { CACHE_TTL_MS, getDynamicGitHubSnapshot } from "./server/routes/telemetry.routes.ts";
 
 const app = createApp();
@@ -23,11 +24,18 @@ async function startServer() {
   }
 
   const httpServer = http.createServer(app);
+  // Bounded HTTP timeouts mitigate slow-header and slow-body resource exhaustion
+  httpServer.headersTimeout = 15_000;
+  httpServer.requestTimeout = 30_000;
+  httpServer.keepAliveTimeout = 5_000;
 
-  // Guard /documents and /images so missing files never fall back to SPA index.html
+  // Guard /documents and /images with dotfile, traversal, and realpath symlink containment checks
   const staticRoot = env.isProduction
     ? path.resolve(process.cwd(), "dist")
     : path.resolve(process.cwd(), "public");
+  const realStaticRoot = fs.existsSync(staticRoot)
+    ? fs.realpathSync(staticRoot)
+    : staticRoot;
 
   app.use(["/documents", "/images"], (req, res, next) => {
     let cleanRel = req.originalUrl.split("?")[0];
@@ -36,15 +44,9 @@ async function startServer() {
     } catch {
       return res.status(400).json({ error: "Invalid asset path" });
     }
-    const targetPath = path.resolve(staticRoot, "." + cleanRel);
-    if (
-      !targetPath.startsWith(staticRoot + path.sep) ||
-      !fs.existsSync(targetPath) ||
-      !fs.statSync(targetPath).isFile()
-    ) {
+    if (!isSafeStaticAssetRequest(cleanRel, staticRoot, realStaticRoot)) {
       return res.status(404).json({
         error: "Document or static asset not found",
-        path: cleanRel,
       });
     }
     return next();
@@ -81,11 +83,42 @@ async function startServer() {
   getDynamicGitHubSnapshot(true).catch((e) =>
     console.warn("Initial GitHub warmup error:", e)
   );
-  setInterval(() => {
+  const syncInterval = setInterval(() => {
     getDynamicGitHubSnapshot(true).catch((e) =>
       console.warn("Periodic GitHub sync error:", e)
     );
   }, CACHE_TTL_MS);
+  syncInterval.unref?.();
+
+  let shuttingDown = false;
+  const shutdown = (reason: string, exitCode: number) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    clearInterval(syncInterval);
+    console.error(`[Server] Initiating graceful shutdown (${reason}), exitCode=${exitCode}`);
+
+    const forceTimer = setTimeout(() => {
+      console.error("[Server] Graceful shutdown timed out; forcing exit.");
+      process.exit(exitCode || 1);
+    }, 10_000);
+    forceTimer.unref?.();
+
+    httpServer.close(() => {
+      clearTimeout(forceTimer);
+      process.exit(exitCode);
+    });
+  };
+
+  process.on("SIGTERM", () => shutdown("SIGTERM", 0));
+  process.on("SIGINT", () => shutdown("SIGINT", 0));
+  process.on("uncaughtException", (err) => {
+    console.error("[Server] Uncaught exception:", err?.name || "Error", err?.message || err);
+    shutdown("uncaughtException", 1);
+  });
+  process.on("unhandledRejection", (reason) => {
+    console.error("[Server] Unhandled promise rejection:", reason);
+    shutdown("unhandledRejection", 1);
+  });
 
   httpServer.on("error", (err: any) => {
     if (err.code === "EADDRINUSE" && !env.isProduction) {
@@ -95,9 +128,7 @@ async function startServer() {
       return;
     }
     console.error("[Server] Fatal HTTP server error:", err);
-    if (env.isProduction) {
-      process.exit(1);
-    }
+    shutdown("httpServerError", 1);
   });
 
   httpServer.listen(env.port, "0.0.0.0", () => {

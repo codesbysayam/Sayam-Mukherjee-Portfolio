@@ -1,8 +1,8 @@
 import { initializeApp, getApps, getApp } from "firebase-admin/app";
 import { getAuth, DecodedIdToken } from "firebase-admin/auth";
-import { env } from "../config/env.ts";
+import { env, securityConfig } from "../config/env.ts";
 
-const adminApp =
+export const adminApp =
   getApps().length > 0
     ? getApp()
     : initializeApp({ projectId: env.firebase.projectId });
@@ -16,10 +16,16 @@ export type VerifiedTokenClaims = {
   name?: string;
 };
 
-type TokenVerifier = (idToken: string) => Promise<VerifiedTokenClaims>;
+type TokenVerifier = (
+  idToken: string,
+  checkRevoked?: boolean
+) => Promise<VerifiedTokenClaims>;
 
-const defaultVerifier: TokenVerifier = async (idToken: string) => {
-  const decoded: DecodedIdToken = await adminAuth.verifyIdToken(idToken);
+const defaultVerifier: TokenVerifier = async (
+  idToken: string,
+  checkRevoked = securityConfig.firebaseCheckRevoked
+) => {
+  const decoded: DecodedIdToken = await adminAuth.verifyIdToken(idToken, checkRevoked);
   return {
     uid: decoded.uid,
     email: decoded.email,
@@ -31,14 +37,18 @@ const defaultVerifier: TokenVerifier = async (idToken: string) => {
 let activeVerifier: TokenVerifier = defaultVerifier;
 
 export function setTokenVerifierForTesting(verifier: TokenVerifier | null): void {
-  if (process.env.NODE_ENV !== "test" && !process.env.VITEST) {
+  if (!env.isTest) {
     throw new Error("Token verifier override is restricted to test environments.");
   }
   activeVerifier = verifier ?? defaultVerifier;
 }
 
 export async function verifyFirebaseToken(
-  idToken: string
+  idToken: string,
+  checkRevoked = securityConfig.firebaseCheckRevoked
 ): Promise<VerifiedTokenClaims> {
-  return activeVerifier(idToken);
+  if (!idToken?.trim()) {
+    throw new Error("Authentication token is required.");
+  }
+  return activeVerifier(idToken.trim(), checkRevoked);
 }

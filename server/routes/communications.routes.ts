@@ -1,6 +1,8 @@
 import crypto from "crypto";
 import { Router } from "express";
 import { createRateLimiter } from "../middleware/rateLimit.ts";
+import { verifyAppCheck } from "../middleware/appCheck.ts";
+import { verifyTurnstile } from "../middleware/turnstile.ts";
 import {
   analyticsEventSchema,
   contactSubmissionSchema,
@@ -45,7 +47,7 @@ export function createCommunicationsRouter(): Router {
     message: "Analytics rate limit exceeded.",
   });
 
-  router.post("/api/contact", contactLimiter, async (req, res) => {
+  router.post("/api/contact", contactLimiter, verifyAppCheck, verifyTurnstile, async (req, res) => {
     const honeypot = req.body?.website || req.body?.phone_hp || req.body?.honeypot;
     if (honeypot && String(honeypot).trim().length > 0) {
       return res.status(400).json({ error: "Spam submission detected and rejected." });
@@ -125,7 +127,7 @@ export function createCommunicationsRouter(): Router {
     }
   });
 
-  router.post("/api/newsletter/subscribe", subscribeLimiter, async (req, res) => {
+  router.post("/api/newsletter/subscribe", subscribeLimiter, verifyAppCheck, verifyTurnstile, async (req, res) => {
     const parsed = newsletterSubscribeSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({
@@ -149,7 +151,7 @@ export function createCommunicationsRouter(): Router {
     }
   });
 
-  router.post("/api/testimonials", testimonialLimiter, async (req, res) => {
+  router.post("/api/testimonials", testimonialLimiter, verifyAppCheck, verifyTurnstile, async (req, res) => {
     const parsed = testimonialCreateSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({

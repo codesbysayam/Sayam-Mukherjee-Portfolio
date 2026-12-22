@@ -13,8 +13,27 @@ import { getAdminAnalyticsSummary } from "../repositories/analytics.repository.t
 import {
   messageActionSchema,
   newsletterBroadcastSchema,
+  subscriberDeleteSchema,
   testimonialActionSchema,
 } from "../validation/schemas.ts";
+import type { RequestWithId } from "../middleware/security.ts";
+
+function logAdminAction(
+  req: AuthenticatedAdminRequest & RequestWithId,
+  action: string,
+  targetId?: string
+): void {
+  console.info(
+    JSON.stringify({
+      event: "admin_audit",
+      action,
+      actorUid: req.adminUser?.uid || "unknown",
+      ...(targetId ? { targetId } : {}),
+      requestId: req.requestId || null,
+      timestamp: new Date().toISOString(),
+    })
+  );
+}
 
 export function createAdminRouter(): Router {
   const router = Router();
@@ -73,6 +92,7 @@ export function createAdminRouter(): Router {
           parsed.data.action,
           req.adminUser!.bearerToken
         );
+        logAdminAction(req, `message_${parsed.data.action}`, parsed.data.id);
         return res.json({ success: true, messages });
       } catch (err) {
         console.error("POST /api/admin/messages/action error:", err);
@@ -100,16 +120,19 @@ export function createAdminRouter(): Router {
     "/api/admin/subscribers/delete",
     requireAdmin,
     async (req: AuthenticatedAdminRequest, res) => {
-      const id = String(req.body?.id || "").trim();
-      if (!id) {
-        return res.status(400).json({ error: "Missing subscriber id" });
+      const parsed = subscriberDeleteSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({
+          error: parsed.error.issues[0]?.message || "Invalid subscriber id",
+        });
       }
 
       try {
         const subscribers = await deleteSubscriber(
-          id,
+          parsed.data.id,
           req.adminUser!.bearerToken
         );
+        logAdminAction(req, "subscriber_delete", parsed.data.id);
         return res.json({ success: true, subscribers });
       } catch (err) {
         console.error("POST /api/admin/subscribers/delete error:", err);
@@ -136,6 +159,7 @@ export function createAdminRouter(): Router {
           parsed.data.body,
           req.adminUser!.bearerToken
         );
+        logAdminAction(req, "newsletter_broadcast");
         return res.status(result.success ? 200 : 422).json(result);
       } catch (err) {
         console.error("POST /api/admin/newsletter/broadcast error:", err);
@@ -179,6 +203,7 @@ export function createAdminRouter(): Router {
           parsed.data.action,
           req.adminUser!.bearerToken
         );
+        logAdminAction(req, `testimonial_${parsed.data.action}`, parsed.data.id);
         return res.json({ success: true, testimonials });
       } catch (err) {
         console.error("POST /api/admin/testimonials/action error:", err);
