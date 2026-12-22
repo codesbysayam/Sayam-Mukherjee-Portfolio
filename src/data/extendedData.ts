@@ -168,24 +168,7 @@ export const EXTENDED_DATA = {
       iconName: 'Award'
     }
   ] as AchievementItem[],
-  youtubeVideos: [
-    {
-      id: 'video-1',
-      title: 'How I Built a Real-Time Perimetric AI Alert System',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=400',
-      views: '12K',
-      duration: '14:25',
-      watchUrl: 'https://www.youtube.com/@ObsidianOptics_in'
-    },
-    {
-      id: 'video-2',
-      title: 'Financial NLP Sentiment Models with Python & FinBERT',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=400',
-      views: '8.4K',
-      duration: '18:10',
-      watchUrl: 'https://www.youtube.com/@dailydecipher'
-    }
-  ] as YouTubeVideo[],
+  youtubeVideos: [] as YouTubeVideo[],
   freelanceServices: [
     {
       id: 'service-thumbnail',

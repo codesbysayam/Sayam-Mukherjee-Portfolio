@@ -7,21 +7,110 @@ import { EditorialReveal, LineReveal } from "../motion/Reveal";
 import { usePrefersReducedMotion } from "../motion/tokens";
 import { scrollWindowToTop, useSmoothScroll } from "../motion/SmoothScrollProvider";
 
+type FooterTab =
+  | "home"
+  | "about"
+  | "projects"
+  | "skills"
+  | "ecosystem"
+  | "certificates"
+  | "journal"
+  | "github"
+  | "contact"
+  | "privacy"
+  | "terms";
+
+type FooterLink =
+  | {
+      label: string;
+      href: string;
+      tab: FooterTab;
+      external?: false;
+    }
+  | {
+      label: string;
+      href: string;
+      external: true;
+      ariaLabel: string;
+    };
+
+type FooterGroup = {
+  title: string;
+  links: FooterLink[];
+};
+
+const FOOTER_GROUPS: readonly FooterGroup[] = [
+  {
+    title: "EXPLORE",
+    links: [
+      { label: "Home", tab: "home", href: "/" },
+      { label: "About", tab: "about", href: "/about" },
+      { label: "Skills", tab: "skills", href: "/skills" },
+      { label: "Ecosystem", tab: "ecosystem", href: "/ecosystem" },
+    ],
+  },
+  {
+    title: "WORK",
+    links: [
+      { label: "Projects", tab: "projects", href: "/projects" },
+      { label: "Certificates", tab: "certificates", href: "/certificates" },
+      { label: "Journal", tab: "journal", href: "/journal" },
+      { label: "GitHub Telemetry", tab: "github", href: "/github" },
+    ],
+  },
+  {
+    title: "PROFILES",
+    links: [
+      {
+        label: "GitHub",
+        href: SOCIAL_LINKS.github,
+        external: true,
+        ariaLabel: "GitHub profile (opens in a new tab)",
+      },
+      {
+        label: "LinkedIn",
+        href: SOCIAL_LINKS.linkedin,
+        external: true,
+        ariaLabel: "LinkedIn profile (opens in a new tab)",
+      },
+      {
+        label: "LeetCode",
+        href: SOCIAL_LINKS.leetcode,
+        external: true,
+        ariaLabel: "LeetCode profile (opens in a new tab)",
+      },
+      {
+        label: "Codolio",
+        href: SOCIAL_LINKS.codolio,
+        external: true,
+        ariaLabel: "Codolio profile (opens in a new tab)",
+      },
+      {
+        label: "YouTube",
+        href: SOCIAL_LINKS.youtube,
+        external: true,
+        ariaLabel: "YouTube channel (opens in a new tab)",
+      },
+      {
+        label: "Instagram",
+        href: SOCIAL_LINKS.instagram,
+        external: true,
+        ariaLabel: "Instagram profile (opens in a new tab)",
+      },
+    ],
+  },
+  {
+    title: "INFORMATION",
+    links: [
+      { label: "Contact", tab: "contact", href: "/contact" },
+      { label: "Privacy", tab: "privacy", href: "/privacy" },
+      { label: "Terms", tab: "terms", href: "/terms" },
+    ],
+  },
+];
+
 export interface SiteFooterProps {
-  onNavigateTab: (
-    tab:
-      | "home"
-      | "about"
-      | "projects"
-      | "skills"
-      | "ecosystem"
-      | "certificates"
-      | "journal"
-      | "github"
-      | "contact"
-      | "privacy"
-      | "terms"
-  ) => void;
+  onNavigateTab: (tab: FooterTab) => void;
   activeTab?: string;
   theme?: "dark" | "light";
   toggleTheme?: () => void;
@@ -159,123 +248,93 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({
           <LineReveal className="!bg-[#3A4031]" />
         </EditorialReveal>
 
-        {/* NAVIGATION & SOCIAL LINKS */}
+        {/* CATEGORY-WISE DIRECTORY TABLE */}
         <EditorialReveal delay={0.06} distance={12}>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#3A4031] text-sm">
-            <div className="md:col-span-4 space-y-2">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(210px,0.75fr)_minmax(0,2fr)] xl:grid-cols-[minmax(240px,0.85fr)_minmax(0,2fr)] gap-10 lg:gap-10 xl:gap-16 pb-10 border-b border-[#3A4031] items-start">
+            {/* LEFT — BRAND IDENTITY */}
+            <div className="max-w-[360px] space-y-3 min-w-0">
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, "home")}
-                className="font-display font-extrabold text-base tracking-tight text-[#F2F1E8] hover:text-[#C7F04A] transition-colors inline-block"
+                className="font-display font-extrabold text-[1.05rem] sm:text-lg tracking-[-0.02em] text-[#F2F1E8] hover:text-[#C7F04A] transition-colors inline-block rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7F04A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#171B14]"
               >
                 SAYAM MUKHERJEE
               </a>
-              <p className="text-xs text-[#A6A99A] leading-relaxed max-w-xs">
-                B.Tech CSE (AI &amp; ML) undergraduate at KIIT University exploring full-stack engineering, machine learning, and algorithms.
-              </p>
+              <div className="space-y-1.5 text-[0.875rem] leading-[1.68] text-[#A6A99A]">
+                <p className="text-[#C3C5B8] font-medium">
+                  B.Tech CSE (AI &amp; ML) undergraduate at KIIT University.
+                </p>
+                <p>
+                  Exploring full-stack engineering, machine learning, and algorithms.
+                </p>
+              </div>
             </div>
 
-            <div className="md:col-span-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A99A] mb-3">
-                Sections
-              </div>
-              <nav
-                aria-label="Footer Navigation"
-                className="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-4 text-xs font-medium"
-              >
-                {(
-                  [
-                    ["home", "Home"],
-                    ["about", "About"],
-                    ["projects", "Projects"],
-                    ["skills", "Skills"],
-                    ["ecosystem", "Ecosystem"],
-                    ["certificates", "Certificates"],
-                    ["journal", "Journal"],
-                    ["github", "GitHub Telemetry"],
-                    ["contact", "Contact"],
-                    ["privacy", "Privacy"],
-                    ["terms", "Terms"],
-                  ] as const
-                ).map(([tab, label]) => (
-                  <a
-                    key={tab}
-                    href={tab === "home" ? "/" : `/${tab}`}
-                    onClick={(e) => handleLinkClick(e, tab)}
-                    className={`py-1 transition-colors ${
-                      activeTab === tab
-                        ? "text-[#C7F04A] font-bold"
-                        : "text-[#C3C5B8] hover:text-[#C7F04A]"
-                    }`}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-            </div>
+            {/* RIGHT — FOUR-CATEGORY NAVIGATION DIRECTORY */}
+            <nav
+              aria-label="Footer navigation"
+              className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7 min-[360px]:gap-x-6 sm:gap-x-8 sm:gap-y-8 lg:gap-x-6 xl:gap-x-9 items-start min-w-0"
+            >
+              {FOOTER_GROUPS.map((group) => (
+                <div key={group.title} className="min-w-0">
+                  <h3 className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A6A99A]">
+                    {group.title}
+                  </h3>
+                  <div
+                    className="w-full h-px bg-[#3A4031] my-3.5"
+                    aria-hidden="true"
+                  />
+                  <ul className="m-0 p-0 list-none grid gap-0.5">
+                    {group.links.map((link) => {
+                      if (link.external === true) {
+                        return (
+                          <li key={`${group.title}-${link.label}`} className="min-w-0">
+                            <a
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={link.ariaLabel}
+                              className="group min-h-[38px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 flex items-center justify-between gap-2 text-[0.875rem] leading-[1.45] text-[#C3C5B8] hover:text-[#C7F04A] active:text-[#C7F04A] transition-colors duration-200 rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7F04A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171B14]"
+                            >
+                              <span className="min-w-0 break-words">{link.label}</span>
+                              <ArrowUpRight
+                                className="w-3.5 h-3.5 shrink-0 text-[#858A7A] group-hover:text-[#C7F04A] group-hover:translate-x-[2px] group-hover:-translate-y-[2px] transition-all duration-200"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          </li>
+                        );
+                      }
 
-            <div className="md:col-span-3">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A99A] mb-3">
-                Profiles
-              </div>
-              <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs font-mono">
-                <a
-                  href={SOCIAL_LINKS.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  LinkedIn ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  LeetCode ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.codolio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  Codolio ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  YouTube ↗
-                </a>
-                <a
-                  href={SOCIAL_LINKS.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C3C5B8] hover:text-[#C7F04A] py-1 transition-colors"
-                >
-                  Instagram ↗
-                </a>
-              </div>
-            </div>
+                      const isActive = activeTab === link.tab;
+                      return (
+                        <li key={`${group.title}-${link.label}`} className="min-w-0">
+                          <a
+                            href={link.href}
+                            onClick={(e) => handleLinkClick(e, link.tab)}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`min-h-[38px] [@media(pointer:coarse)]:min-h-[44px] py-1.5 flex items-center text-[0.875rem] leading-[1.45] transition-colors duration-200 rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7F04A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171B14] break-words ${
+                              isActive
+                                ? "text-[#C7F04A] font-semibold"
+                                : "text-[#C3C5B8] hover:text-[#C7F04A] active:text-[#C7F04A]"
+                            }`}
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </nav>
           </div>
         </EditorialReveal>
 
-        {/* BOTTOM LINE */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-[#A6A99A] tabular-nums">
-          <span>© {currentYear} Sayam Mukherjee · Built with clarity.</span>
-          <span className="tracking-wider">sayammukherjee.in</span>
+        {/* BOTTOM FOOTER BAR */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 text-xs font-mono text-[#A6A99A] tabular-nums">
+          <span>© {currentYear} Sayam Mukherjee</span>
+          <span className="text-[#858A7A]">Designed with intent · Built with precision</span>
         </div>
       </div>
 

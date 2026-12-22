@@ -740,8 +740,15 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     expect(codingHtml).toContain("LeetCode Challenges");
 
     const creatorHtml = renderWithProviders(<ContentCreatorSection />);
-    expect(creatorHtml).toContain("153,049");
-    expect(creatorHtml).toContain("3.5K hrs");
+    expect(creatorHtml).toContain("Selected channels and work.");
+    expect(creatorHtml).toContain("Obsidian Optics");
+    expect(creatorHtml).toContain("https://www.youtube.com/@ObsidianOptics_in");
+    expect(creatorHtml).toContain("Visit Channel");
+    expect(creatorHtml).not.toContain("Daily Decipher");
+    expect(creatorHtml).not.toContain("BEASTIFIED");
+    expect(creatorHtml).not.toContain("153,049");
+    expect(creatorHtml).not.toContain("unsplash.com");
+    expect(creatorHtml).not.toContain("Featured videos");
   });
 
   it("renders the dedicated Technex'26 Event & Certificate Hub and consolidated card route accurately with zero duplicates, zero images, and exact 5 Finalist / 1 First Round distinction", async () => {
