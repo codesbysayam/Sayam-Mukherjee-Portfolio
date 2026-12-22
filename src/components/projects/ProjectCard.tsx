@@ -6,6 +6,7 @@ import { GitHubRepo, formatRelativeTime } from "../../services/github";
 import { calculateReadingTime } from "../../utils/readingTime";
 import { computeProjectLifecycle } from "../../utils/projectLifecycle";
 import { ProjectMedia } from "./ProjectMedia";
+import { EntranceMotion, InteractiveMotion } from "../../motion/SeamlessMotion";
 import {
   Star, GitFork, ExternalLink, Github, ArrowRight,
   Clock, Share2, Check, GitBranch
@@ -118,26 +119,32 @@ function ProjectCardComponent({
   };
 
   return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="h-full [perspective:1000px]"
+    <EntranceMotion
+      delay={typeof index === "number" ? Math.min(index * 0.05, 0.25) : 0}
+      y={16}
+      className="h-full"
     >
-      <motion.article
-        style={canHover ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
-        whileHover={canHover ? { y: -2 } : undefined}
-        transition={{ duration: 0.18 }}
-        className="card card-interactive project-card h-full relative focus-within:border-[var(--accent)] active:border-[var(--accent)] group"
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="h-full [perspective:1000px]"
       >
-        <ProjectMedia
-          project={project}
-          media={media}
-          repo={repo}
-          isFeaturedCandidate={isFeaturedCandidate}
-          onPreview={() => onSelectCaseStudy(project)}
-          imgClassName="group-hover:scale-[1.03]"
-        />
+        <InteractiveMotion liftY={-3} hoverScale={1.008} tapScale={0.992} className="h-full">
+          <motion.article
+            style={canHover ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
+            className="card card-interactive card-hover-frame hover-border-accent project-card h-full relative focus-within:border-[var(--accent)] active:border-[var(--accent)] group"
+          >
+            <div className="media-zoom-wrap">
+              <ProjectMedia
+                project={project}
+                media={media}
+                repo={repo}
+                isFeaturedCandidate={isFeaturedCandidate}
+                onPreview={() => onSelectCaseStudy(project)}
+                imgClassName="group-hover:scale-[1.045]"
+              />
+            </div>
 
         <div className="project-content p-5 sm:p-6 flex-1 space-y-4">
           {/* Unboxed Metadata Line */}
@@ -306,16 +313,18 @@ function ProjectCardComponent({
               <button
                 type="button"
                 onClick={() => onSelectCaseStudy(project)}
-                className="btn btn-primary !min-h-[44px] sm:!min-h-[38px] !py-1.5 !px-3.5 !text-xs group/cs active:scale-[0.98]"
+                className="btn btn-primary hover-icon-r press-scale !min-h-[44px] sm:!min-h-[38px] !py-1.5 !px-3.5 !text-xs group/cs"
               >
                 <span>Case Study</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/cs:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 anim-icon" aria-hidden="true" />
               </button>
             </div>
           </div>
         </div>
-      </motion.article>
-    </div>
+          </motion.article>
+        </InteractiveMotion>
+      </div>
+    </EntranceMotion>
   );
 }
 

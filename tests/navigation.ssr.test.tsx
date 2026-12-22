@@ -84,8 +84,8 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     );
     expect(html).toContain("SAYAM");
     expect(html).toContain("MUKHERJEE");
-    expect(html).toContain("LIVE VISITS");
-    expect(html).toContain("AUDIO CUE");
+    expect(html).not.toContain("LIVE VISITS");
+    expect(html).not.toContain("AUDIO CUE");
     expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("Engineering with intent.");
     expect(html).toContain("Scroll to Explore");

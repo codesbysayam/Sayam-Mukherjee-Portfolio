@@ -37,6 +37,7 @@ import {
 } from "./motion/SmoothScrollProvider";
 import { useBodyScrollLock } from "./hooks/useBodyScrollLock";
 import { EditorialReveal } from "./motion/Reveal";
+import { EntranceMotion, InteractiveMotion } from "./motion/SeamlessMotion";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "./motion/tokens";
 
 const ProjectsShowcase = lazyWithRetry(() => import("./components/ProjectsShowcase"));
@@ -96,6 +97,7 @@ const ROUTE_CHAPTERS: Partial<Record<string, ChapterAnchor[]>> = {
     { id: "ecosystem-pipeline", code: "01", label: "Workflow" },
     { id: "ecosystem-patterns", code: "02", label: "Patterns" },
     { id: "ecosystem-boundaries", code: "03", label: "Practices" },
+    { id: "ecosystem-api-tester", code: "04", label: "API Tester" },
   ],
   projects: [
     { id: "projects-header", code: "00", label: "Archive" },
@@ -613,87 +615,96 @@ function AppContent() {
 
             {/* Right Controls */}
             <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsCommandMenuOpen(true)}
-                className="hidden sm:flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-2.5 border border-[var(--border-strong)] rounded-[6px] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--text)] active:scale-[0.97] active:bg-[var(--surface)] transition-all cursor-pointer"
-                title="Search Workspace (Ctrl+K or ⌘K)"
-                aria-label="Search Workspace"
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline">⌘K</span>
-              </button>
+              <InteractiveMotion liftY={-2} hoverScale={1.03} tapScale={0.96}>
+                <button
+                  type="button"
+                  onClick={() => setIsCommandMenuOpen(true)}
+                  className="hidden sm:flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-2.5 border border-[var(--border-strong)] rounded-[6px] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--text)] active:bg-[var(--surface)] transition-colors cursor-pointer"
+                  title="Search Workspace (Ctrl+K or ⌘K)"
+                  aria-label="Search Workspace"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span className="hidden xl:inline">⌘K</span>
+                </button>
+              </InteractiveMotion>
 
-              <motion.button
-                type="button"
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
-                onClick={toggleTheme}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center border border-[var(--border-strong)] rounded-[6px] text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer overflow-hidden"
-                title={theme === "dark" ? "Switch to Paper theme" : "Switch to Ink theme"}
-                aria-label="Toggle visual theme"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  {theme === "dark" ? (
-                    <motion.span
-                      key="sun"
-                      initial={prefersReducedMotion ? false : { rotate: -35, opacity: 0, scale: 0.8 }}
-                      animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? undefined : { rotate: 35, opacity: 0, scale: 0.8 }}
-                      transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.out }}
-                      className="flex items-center justify-center"
-                    >
-                      <Sun className="w-4 h-4 text-[var(--accent)]" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="moon"
-                      initial={prefersReducedMotion ? false : { rotate: 35, opacity: 0, scale: 0.8 }}
-                      animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? undefined : { rotate: -35, opacity: 0, scale: 0.8 }}
-                      transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.out }}
-                      className="flex items-center justify-center"
-                    >
-                      <Moon className="w-4 h-4 text-[var(--text)]" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+              <InteractiveMotion liftY={-2} hoverScale={1.03} tapScale={0.96}>
+                <motion.button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center border border-[var(--border-strong)] rounded-[6px] text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer overflow-hidden"
+                  title={theme === "dark" ? "Switch to Paper theme" : "Switch to Ink theme"}
+                  aria-label="Toggle visual theme"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {theme === "dark" ? (
+                      <motion.span
+                        key="sun"
+                        initial={prefersReducedMotion ? false : { rotate: -35, opacity: 0, scale: 0.8 }}
+                        animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { rotate: 35, opacity: 0, scale: 0.8 }}
+                        transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.out }}
+                        className="flex items-center justify-center"
+                      >
+                        <Sun className="w-4 h-4 text-[var(--accent)]" />
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="moon"
+                        initial={prefersReducedMotion ? false : { rotate: 35, opacity: 0, scale: 0.8 }}
+                        animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { rotate: -35, opacity: 0, scale: 0.8 }}
+                        transition={{ duration: MOTION_DURATION.fast, ease: MOTION_EASE.out }}
+                        className="flex items-center justify-center"
+                      >
+                        <Moon className="w-4 h-4 text-[var(--text)]" />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </InteractiveMotion>
 
-              <button
-                type="button"
-                onClick={() => setIsResumeModalOpen(true)}
-                className="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 xl:px-3 border border-[var(--border-strong)] rounded-[6px] text-xs font-semibold text-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] active:scale-[0.97] active:bg-[var(--surface-3)] transition-all cursor-pointer"
-                aria-label="Open official verified resume viewer"
-                title="View Verified Résumé"
-              >
-                <ResumeGlyph className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden xl:inline">Résumé</span>
-              </button>
+              <InteractiveMotion liftY={-2} hoverScale={1.03} tapScale={0.96}>
+                <button
+                  type="button"
+                  onClick={() => setIsResumeModalOpen(true)}
+                  className="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 xl:px-3 border border-[var(--border-strong)] rounded-[6px] text-xs font-semibold text-[var(--text)] hover:bg-[var(--text)] hover:text-[var(--bg)] active:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                  aria-label="Open official verified resume viewer"
+                  title="View Verified Résumé"
+                >
+                  <ResumeGlyph className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden xl:inline">Résumé</span>
+                </button>
+              </InteractiveMotion>
 
-              <button
-                type="button"
-                onClick={() => navigateToTab("contact")}
-                className={`hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 xl:px-4 rounded-[6px] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-[0.97] ${
-                  activeTab === "contact"
-                    ? "bg-[var(--text)] text-[var(--bg)]"
-                    : "bg-[var(--accent-fill)] text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)]"
-                }`}
-              >
-                Contact
-              </button>
+              <InteractiveMotion liftY={-2} hoverScale={1.03} tapScale={0.96}>
+                <button
+                  type="button"
+                  onClick={() => navigateToTab("contact")}
+                  className={`hidden sm:inline-flex items-center justify-center min-h-[44px] px-3 xl:px-4 rounded-[6px] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    activeTab === "contact"
+                      ? "bg-[var(--text)] text-[var(--bg)]"
+                      : "bg-[var(--accent-fill)] text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)]"
+                  }`}
+                >
+                  Contact
+                </button>
+              </InteractiveMotion>
 
-              <button
-                ref={mobileMenuButtonRef}
-                type="button"
-                onClick={() => setIsMenuOpen(true)}
-                aria-expanded={isMenuOpen}
-                aria-controls="fullscreen-navigation-overlay"
-                className="min-h-[44px] min-w-[44px] px-2.5 xl:px-3 flex items-center justify-center gap-2 border border-[var(--border-strong)] rounded-[6px] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--text)] active:scale-[0.95] cursor-pointer transition-all font-mono text-xs font-semibold uppercase tracking-wider"
-                aria-label="Open full-screen navigation menu"
-              >
-                <Menu className="w-4 h-4" />
-                <span className="hidden sm:inline lg:hidden xl:inline">Menu</span>
-              </button>
+              <InteractiveMotion liftY={-2} hoverScale={1.03} tapScale={0.96}>
+                <button
+                  ref={mobileMenuButtonRef}
+                  type="button"
+                  onClick={() => setIsMenuOpen(true)}
+                  aria-expanded={isMenuOpen}
+                  aria-controls="fullscreen-navigation-overlay"
+                  className="min-h-[44px] min-w-[44px] px-2.5 xl:px-3 flex items-center justify-center gap-2 border border-[var(--border-strong)] rounded-[6px] bg-[var(--surface)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--text)] cursor-pointer transition-colors font-mono text-xs font-semibold uppercase tracking-wider"
+                  aria-label="Open full-screen navigation menu"
+                >
+                  <Menu className="w-4 h-4" />
+                  <span className="hidden sm:inline lg:hidden xl:inline">Menu</span>
+                </button>
+              </InteractiveMotion>
             </div>
           </div>
         </header>
@@ -736,9 +747,11 @@ function AppContent() {
                     onNavigateContact={() => navigateToTab("contact")}
                   />
 
-                  <HomeEditorialChapters
-                    onNavigateTab={(tab) => navigateToTab(tab)}
-                  />
+                  <EntranceMotion y={14} delay={0.04} className="w-full">
+                    <HomeEditorialChapters
+                      onNavigateTab={(tab) => navigateToTab(tab)}
+                    />
+                  </EntranceMotion>
                 </div>
               </ErrorBoundary>
             )}
@@ -772,22 +785,24 @@ function AppContent() {
             >
               <Suspense fallback={<PageLoading />}>
                 {activeTab === "about" && (
-                  <ErrorBoundary sectionName="About Section">
-                    <div className="space-y-12 py-2">
-                      <AboutSection
-                        onNavigateTab={(tab) => navigateToTab(tab)}
-                      />
-                      <EditorialReveal delay={0.08}>
-                        <ExperienceSection
-                          onNavigateToShowcase={() => navigateToTab("showcase")}
+                  <EntranceMotion key="route-about" immediate y={14} className="w-full">
+                    <ErrorBoundary sectionName="About Section">
+                      <div className="space-y-12 py-2">
+                        <AboutSection
+                          onNavigateTab={(tab) => navigateToTab(tab)}
                         />
-                      </EditorialReveal>
-                    </div>
-                  </ErrorBoundary>
+                        <EditorialReveal delay={0.08}>
+                          <ExperienceSection
+                            onNavigateToShowcase={() => navigateToTab("showcase")}
+                          />
+                        </EditorialReveal>
+                      </div>
+                    </ErrorBoundary>
+                  </EntranceMotion>
                 )}
 
                 {activeTab === "skills" && (
-                  <div className="py-2">
+                  <EntranceMotion key="route-skills" immediate y={14} className="w-full py-2">
                     <ErrorBoundary sectionName="Skills & Technical Stack">
                       <SkillsSection
                         onNavigateToProject={(projectId) => {
@@ -796,34 +811,34 @@ function AppContent() {
                         }}
                       />
                     </ErrorBoundary>
-                  </div>
+                  </EntranceMotion>
                 )}
 
                 {activeTab === "ecosystem" && (
-                  <div className="py-2">
+                  <EntranceMotion key="route-ecosystem" immediate y={14} className="w-full py-2">
                     <ErrorBoundary sectionName="Engineering Ecosystem">
                       <EcosystemSection />
                     </ErrorBoundary>
-                  </div>
+                  </EntranceMotion>
                 )}
 
                 {activeTab === "projects" && (
-                  <div className="py-2">
+                  <EntranceMotion key="route-projects" immediate y={14} className="w-full py-2">
                     <ErrorBoundary sectionName="Projects Showcase">
                       <ProjectsShowcase
                         initialProjectId={focusedProjectId}
                         onClearInitialProject={() => setFocusedProjectId(null)}
                       />
                     </ErrorBoundary>
-                  </div>
+                  </EntranceMotion>
                 )}
 
                 {activeTab === "certificates" && (
-                  <div className="py-2">
+                  <EntranceMotion key="route-certificates" immediate y={14} className="w-full py-2">
                     <ErrorBoundary sectionName="Certificates & Credentials">
                       <CertificatesPage />
                     </ErrorBoundary>
-                  </div>
+                  </EntranceMotion>
                 )}
 
                 {activeTab === "github" && (

@@ -11,6 +11,7 @@ import { EditorialSectionHeader } from "../common/EditorialSectionHeader";
 import { ContourBackground } from "../motion/ContourBackground";
 import { EditorialReveal, StaggerGroup, StaggerItem } from "../../motion/Reveal";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { ApiTestingTool } from "./ApiTestingTool";
 
 type PatternId =
   | "api-boundaries"
@@ -624,6 +625,9 @@ export function EcosystemPage() {
           })}
         </StaggerGroup>
       </section>
+
+      {/* 4. INTERACTIVE API TESTING TOOL & TELEMETRY HEADERS */}
+      <ApiTestingTool />
 
     </div>
   );

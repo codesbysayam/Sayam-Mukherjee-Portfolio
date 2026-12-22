@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState, Suspense } from "react";
+import { memo, useEffect, useRef, useState, Suspense } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -6,25 +6,15 @@ import {
   Cpu,
   UserCheck,
   Mail,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { siteContent, SOCIAL_LINKS } from "../data/siteContent";
 import { ContourBackground } from "./motion/ContourBackground";
 import { lazyWithRetry } from "../utils/lazyWithRetry";
-import { useLiveAnalyticsCounter } from "../hooks/useLiveAnalyticsCounter";
-import {
-  playHeroHoverCue,
-  readAudioCuePreference,
-  unlockHeroAudioCue,
-  writeAudioCuePreference,
-} from "../utils/audioCue";
 import {
   ImageCurtainReveal,
   LineReveal,
   MagneticAction,
   PointerReactiveVisual,
-  RollingNumber,
   TextMaskReveal,
 } from "../motion/Reveal";
 import {
@@ -58,35 +48,12 @@ function HeroSectionComponent({
   const lenis = useSmoothScroll();
   const [stageMode, setStageMode] = useState<"portrait" | "orbital">("portrait");
   const [portraitFailed, setPortraitFailed] = useState(false);
-  const [audioCueEnabled, setAudioCueEnabled] = useState(false);
-  const { totalVisits, isLive: isCounterLive } = useLiveAnalyticsCounter();
   const heroSectionRef = useRef<HTMLElement>(null);
   const bgParallaxRef = useRef<HTMLDivElement>(null);
   const midParallaxRef = useRef<HTMLDivElement>(null);
   const stagePinRef = useRef<HTMLDivElement>(null);
   const fgStageParallaxRef = useRef<HTMLDivElement>(null);
   const heroProgressRef = useRef(0);
-
-  useEffect(() => {
-    setAudioCueEnabled(readAudioCuePreference());
-  }, []);
-
-  const handleToggleAudioCue = useCallback(() => {
-    setAudioCueEnabled((prev) => {
-      const next = !prev;
-      writeAudioCuePreference(next);
-      if (next && !reduced) {
-        unlockHeroAudioCue();
-        playHeroHoverCue({ force: true });
-      }
-      return next;
-    });
-  }, [reduced]);
-
-  const handleBadgeHoverCue = useCallback(() => {
-    if (!audioCueEnabled || reduced || !finePointer) return;
-    playHeroHoverCue();
-  }, [audioCueEnabled, finePointer, reduced]);
 
   useEffect(() => {
     const heroEl = heroSectionRef.current;
@@ -187,7 +154,6 @@ function HeroSectionComponent({
           <motion.span
             initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            onHoverStart={handleBadgeHoverCue}
             whileHover={
               reduced || !finePointer
                 ? undefined
@@ -213,69 +179,12 @@ function HeroSectionComponent({
               className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
             />
           </motion.span>
-
-          <span className="hidden sm:inline text-[var(--border-strong)] select-none" aria-hidden="true">
-            ·
-          </span>
-
-          {/* Real-Time Analytics Counter Title Badge */}
-          <motion.span
-            initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            onHoverStart={handleBadgeHoverCue}
-            whileHover={
-              reduced || !finePointer
-                ? undefined
-                : {
-                    y: -2,
-                    scale: 1.015,
-                    transition: { type: "spring", stiffness: 460, damping: 22, mass: 0.4 },
-                  }
-            }
-            transition={{
-              opacity: { duration: MOTION_DURATION.normal, delay: 0.08, ease: MOTION_EASE.out },
-              default: { type: "spring", stiffness: 250, damping: 20, mass: 0.72, delay: 0.08 },
-            }}
-            aria-live="polite"
-            aria-label={
-              totalVisits !== null
-                ? `Live visits recorded: ${totalVisits.toLocaleString("en-US")}`
-                : "Live visits telemetry connecting"
-            }
-            title="Real-time aggregate visits synchronized via Firestore"
-            className="group relative inline-flex items-center gap-2 whitespace-nowrap editorial-overline text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 cursor-default will-change-transform"
-          >
-            <span
-              aria-hidden="true"
-              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                isCounterLive
-                  ? "bg-[var(--accent)] animate-pulse"
-                  : "bg-[var(--text-muted)]/60"
-              }`}
-            />
-            <span>LIVE VISITS</span>
-            <span className="text-[var(--accent)]" aria-hidden="true">
-              ·
-            </span>
-            <span className="tabular-nums font-semibold text-[var(--text)]">
-              {totalVisits !== null ? (
-                <RollingNumber value={totalVisits} locale="en-US" immediate />
-              ) : (
-                "—"
-              )}
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
-            />
-          </motion.span>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0">
           <motion.span
             initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            onHoverStart={handleBadgeHoverCue}
             whileHover={
               reduced || !finePointer
                 ? undefined
@@ -297,65 +206,6 @@ function HeroSectionComponent({
               className="pointer-events-none absolute -bottom-1 left-0 right-0 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
             />
           </motion.span>
-
-          <span className="hidden sm:inline text-[var(--border-strong)] select-none" aria-hidden="true">
-            ·
-          </span>
-
-          {/* Optional Subtle Hover Audio Cue Toggle */}
-          <motion.button
-            type="button"
-            onClick={handleToggleAudioCue}
-            aria-pressed={audioCueEnabled}
-            aria-label={
-              audioCueEnabled
-                ? "Disable subtle hover audio cue for hero title badges"
-                : "Enable subtle hover audio cue for hero title badges"
-            }
-            initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            whileHover={
-              reduced || !finePointer
-                ? undefined
-                : {
-                    y: -2,
-                    scale: 1.015,
-                    transition: { type: "spring", stiffness: 460, damping: 22, mass: 0.4 },
-                  }
-            }
-            transition={{
-              opacity: { duration: MOTION_DURATION.normal, delay: 0.12, ease: MOTION_EASE.out },
-              default: { type: "spring", stiffness: 250, damping: 20, mass: 0.72, delay: 0.12 },
-            }}
-            className={`group relative inline-flex items-center gap-1.5 min-h-[36px] [@media(pointer:coarse)]:min-h-[44px] whitespace-nowrap editorial-overline transition-colors duration-150 cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded px-1 ${
-              audioCueEnabled
-                ? "text-[var(--text)]"
-                : "text-[var(--text-muted)] hover:text-[var(--text)]"
-            }`}
-          >
-            {audioCueEnabled ? (
-              <Volume2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
-            )}
-            <span>AUDIO CUE</span>
-            <span className="text-[var(--accent)]" aria-hidden="true">
-              ·
-            </span>
-            <span
-              className={
-                audioCueEnabled
-                  ? "text-[var(--accent)] font-semibold"
-                  : "text-[var(--text-muted)]"
-              }
-            >
-              {audioCueEnabled ? "ON" : "OFF"}
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-0.5 left-1 right-1 h-px origin-left scale-x-0 bg-[var(--accent)]/60 transition-transform duration-200 group-hover:scale-x-100"
-            />
-          </motion.button>
         </div>
       </motion.div>
 
@@ -369,7 +219,6 @@ function HeroSectionComponent({
             <motion.p
               initial={reduced ? false : { opacity: 0, y: 14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              onHoverStart={handleBadgeHoverCue}
               whileHover={
                 reduced || !finePointer
                   ? undefined
