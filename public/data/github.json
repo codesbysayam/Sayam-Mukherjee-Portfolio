@@ -334,8 +334,8 @@
       "createdAt": "2026-09-13T09:39:25Z",
       "updated_at": "2026-11-23T17:52:18Z",
       "updatedAt": "2026-11-23T17:52:18Z",
-      "pushed_at": "2026-12-21T10:28:04Z",
-      "pushedAt": "2026-12-21T10:28:04Z",
+      "pushed_at": "2026-12-22T10:06:21Z",
+      "pushedAt": "2026-12-22T10:06:21Z",
       "topics": [
         "artificial-intelligence",
         "computer-science",
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-21T22:28:04Z",
-      "pushedAt": "2026-12-21T22:28:04Z",
+      "pushed_at": "2026-12-22T09:42:43Z",
+      "pushedAt": "2026-12-22T09:42:43Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,48 @@
     }
   ],
   "events": [
+    {
+      "id": "30939380736",
+      "type": "PushEvent",
+      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
+      "created_at": "2026-12-22T05:10:35Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1355576736,
+        "push_id": 55895318526,
+        "ref": "refs/heads/main",
+        "head": "7d1f9f494fe554f66fabd64016f65c5e900cce92",
+        "before": "37e9dff8364dc8419b25358b908da41e5e473b3a"
+      }
+    },
+    {
+      "id": "30924236351",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-20T20:10:26Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 55662333574,
+        "ref": "refs/heads/main",
+        "head": "66d1f5d89612abfd4ffb769a58d2742ba15942ae",
+        "before": "9f11655a5cf7bb88d2b2c69227806d8807bcc915"
+      }
+    },
+    {
+      "id": "30921156284",
+      "type": "PushEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-20T09:27:04Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1368247830,
+        "push_id": 55601125394,
+        "ref": "refs/heads/main",
+        "head": "d7b3d8ee176b28f445ec721d7dfef64ba48bd27b",
+        "before": "360f2f632aa6f7e30ac2513befd547e8c6674fa9"
+      }
+    },
     {
       "id": "30920425447",
       "type": "PushEvent",
@@ -816,51 +858,51 @@
         "head": "e452c70da0d978198e06c9503134a9e755b7ef04",
         "before": "1fe2139f9152419aec64651a1ee8976425d9b292"
       }
-    },
-    {
-      "id": "30429262507",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-15T19:32:43Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 54881033334,
-        "ref": "refs/heads/main",
-        "head": "d78d1ae107369c69e2a2a59d872f8e44ea321faf",
-        "before": "218c94f8c65923ad455ecd4b5677ab323a4dfeb0"
-      }
-    },
-    {
-      "id": "30429195205",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-15T19:32:16Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 54880971471,
-        "ref": "refs/heads/main",
-        "head": "57cd8603b510a8f1239f28ec9caf26a687f702d8",
-        "before": "906372e0d6ee4d51bc6c3f6fd430fe12548b0673"
-      }
-    },
-    {
-      "id": "30429006778",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-15T19:31:02Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 54880800409,
-        "ref": "refs/heads/main",
-        "head": "d71b60a1d9a2010f409ab28ee965453691cbcef9",
-        "before": "6b80c6e1cb66fb228e27e72498674574dcc1965d"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "30939380736",
+      "type": "PushEvent",
+      "createdAt": "2026-12-22T05:10:35Z",
+      "created_at": "2026-12-22T05:10:35Z",
+      "repoName": "Sayam-Mukherjee-Portfolio",
+      "repo": {
+        "id": 1355576736,
+        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
+        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30924236351",
+      "type": "PushEvent",
+      "createdAt": "2026-12-20T20:10:26Z",
+      "created_at": "2026-12-20T20:10:26Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "30921156284",
+      "type": "PushEvent",
+      "createdAt": "2026-12-20T09:27:04Z",
+      "created_at": "2026-12-20T09:27:04Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
     {
       "id": "30920425447",
       "type": "PushEvent",
@@ -1238,48 +1280,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30429262507",
-      "type": "PushEvent",
-      "createdAt": "2026-12-15T19:32:43Z",
-      "created_at": "2026-12-15T19:32:43Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30429195205",
-      "type": "PushEvent",
-      "createdAt": "2026-12-15T19:32:16Z",
-      "created_at": "2026-12-15T19:32:16Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30429006778",
-      "type": "PushEvent",
-      "createdAt": "2026-12-15T19:31:02Z",
-      "created_at": "2026-12-15T19:31:02Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1340,8 +1340,8 @@
       "Makefile": 1358
     },
     "codesbysayam/Sayam-Mukherjee-Portfolio": {
-      "TypeScript": 2311545,
-      "CSS": 50897,
+      "TypeScript": 2461881,
+      "CSS": 76621,
       "JavaScript": 38874,
       "Python": 8166,
       "C": 7035,
@@ -1354,10 +1354,10 @@
     "C++": 1
   },
   "languageBytes": {
-    "TypeScript": 18549790,
+    "TypeScript": 18700126,
     "Python": 421389,
     "JavaScript": 227627,
-    "CSS": 475616,
+    "CSS": 501340,
     "Makefile": 5282,
     "Shell": 613,
     "C++": 2037,
@@ -1366,9 +1366,9 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-21T22:28:04Z",
+  "latestPush": "2026-12-22T10:06:21Z",
   "contributionCalendar": {
-    "totalContributions": 529,
+    "totalContributions": 537,
     "weeks": [
       {
         "contributionDays": [
@@ -3407,14 +3407,14 @@
           },
           {
             "date": "2026-12-22",
-            "count": 1,
+            "count": 9,
             "color": "#9be9a8"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2026-12-22T03:45:38.229Z",
-  "syncedAt": "2026-12-22T03:45:38.229Z",
+  "fetchedAt": "2026-12-22T11:16:22.335Z",
+  "syncedAt": "2026-12-22T11:16:22.335Z",
   "status": "ok"
 }
