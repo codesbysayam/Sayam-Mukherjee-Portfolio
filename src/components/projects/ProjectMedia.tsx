@@ -55,7 +55,7 @@ export function ProjectMedia({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={handleImageError}
-      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${fitClass} ${posClass} ${imgClassName}`}
+      className={`will-change-transform backface-hidden transition-transform duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${fitClass} ${posClass} ${imgClassName}`}
     />
   ) : (
     <div className="w-full h-full flex flex-col items-center justify-center gap-1 p-4 bg-[#171B14] text-center">
@@ -71,14 +71,18 @@ export function ProjectMedia({
           type="button"
           onClick={onPreview}
           aria-label={`Open ${project.title} case study`}
-          className="relative block h-full w-full cursor-pointer text-left"
+          className="relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
         >
           {mediaVisual}
           <span
             aria-hidden="true"
-            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#C7F04A] text-[#171B14] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171B14]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 w-9 h-9 rounded-[6px] bg-[#C7F04A] text-[#171B14] flex items-center justify-center opacity-0 translate-y-2 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-lg will-change-transform"
           >
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </button>
       ) : (

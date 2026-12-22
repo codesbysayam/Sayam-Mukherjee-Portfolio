@@ -285,7 +285,7 @@ function FeaturedProjectComponent({
               ) : null
             }
           >
-            <div className="overflow-hidden bg-[#171B14]">
+            <div className="media-zoom-wrap group overflow-hidden bg-[#171B14]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={project.id}
@@ -308,6 +308,7 @@ function FeaturedProjectComponent({
                     duration: MOTION_DURATION.enter,
                     ease: MOTION_EASE.emphasis,
                   }}
+                  className="overflow-hidden"
                 >
                   {!imgError ? (
                     <img
@@ -315,7 +316,7 @@ function FeaturedProjectComponent({
                       alt={media.alt}
                       referrerPolicy="no-referrer"
                       onError={handleImageError}
-                      className={`project-screenshot w-full aspect-[16/10] h-full ${
+                      className={`project-screenshot w-full aspect-[16/10] h-full will-change-transform transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.055] ${
                         media.objectFit === "contain" ? "!object-contain bg-[#171B14]" : "object-cover"
                       } ${media.objectPosition || "object-top"}`}
                     />

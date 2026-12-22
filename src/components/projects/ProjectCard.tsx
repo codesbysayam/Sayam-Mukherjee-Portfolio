@@ -6,7 +6,7 @@ import { GitHubRepo, formatRelativeTime } from "../../services/github";
 import { calculateReadingTime } from "../../utils/readingTime";
 import { computeProjectLifecycle } from "../../utils/projectLifecycle";
 import { ProjectMedia } from "./ProjectMedia";
-import { EntranceMotion, InteractiveMotion } from "../../motion/SeamlessMotion";
+import { EntranceMotion } from "../../motion/SeamlessMotion";
 import {
   Star, GitFork, ExternalLink, Github, ArrowRight,
   Clock, Share2, Check, GitBranch
@@ -55,6 +55,7 @@ function ProjectCardComponent({
 
   const cardRef = useRef<HTMLDivElement>(null);
   const [canHover, setCanHover] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [shared, setShared] = useState(false);
 
   const handleShare = async () => {
@@ -98,12 +99,21 @@ function ProjectCardComponent({
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springConfig = { damping: 25, stiffness: 220, mass: 0.5 };
+  const springConfig = { damping: 24, stiffness: 280, mass: 0.45 };
   const mouseXSpring = useSpring(x, springConfig);
   const mouseYSpring = useSpring(y, springConfig);
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [3, -3]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-3, 3]);
+  // Smooth GPU-composited 3D tilt-shift driven by pointer position
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [5.5, -5.5]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-5.5, 5.5]);
+
+  // Subtle counter-parallax for the media frame to create layered depth
+  const mediaX = useTransform(mouseXSpring, [-0.5, 0.5], [7, -7]);
+  const mediaY = useTransform(mouseYSpring, [-0.5, 0.5], [5, -5]);
+
+  // Specular highlight tracks pointer purely via transform (no repaint/layout)
+  const sheenX = useTransform(mouseXSpring, [-0.5, 0.5], ["-28%", "28%"]);
+  const sheenY = useTransform(mouseYSpring, [-0.5, 0.5], ["-28%", "28%"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!canHover || !cardRef.current) return;
@@ -113,7 +123,13 @@ function ProjectCardComponent({
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
+  const handleMouseEnter = () => {
+    if (!canHover) return;
+    setIsHovered(true);
+  };
+
   const handleMouseLeave = () => {
+    setIsHovered(false);
     x.set(0);
     y.set(0);
   };
@@ -127,26 +143,66 @@ function ProjectCardComponent({
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
+        onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="h-full [perspective:1000px]"
+        className="h-full"
       >
-        <InteractiveMotion liftY={-3} hoverScale={1.008} tapScale={0.992} className="h-full">
-          <motion.article
-            style={canHover ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
-            className="card card-interactive card-hover-frame hover-border-accent project-card h-full relative focus-within:border-[var(--accent)] active:border-[var(--accent)] group"
-          >
-            <div className="media-zoom-wrap">
+        <motion.article
+          animate={
+            canHover
+              ? {
+                  y: isHovered ? -7 : 0,
+                  scale: isHovered ? 1.012 : 1,
+                }
+              : undefined
+          }
+          whileTap={canHover ? { scale: 0.988, y: -2 } : undefined}
+          transition={{
+            y: { type: "spring", stiffness: 320, damping: 26, mass: 0.5 },
+            scale: { type: "spring", stiffness: 340, damping: 26, mass: 0.5 },
+          }}
+          style={
+            canHover
+              ? {
+                  transformPerspective: 1100,
+                  rotateX,
+                  rotateY,
+                }
+              : undefined
+          }
+          className="card project-card project-card-surface h-full relative cursor-pointer focus-within:border-[var(--accent)] group"
+        >
+          {/* GPU-composited pointer-reactive specular sheen */}
+          {canHover && (
+            <motion.div
+              aria-hidden="true"
+              style={{ x: sheenX, y: sheenY }}
+              animate={{ opacity: isHovered ? 1 : 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="project-card-sheen pointer-events-none absolute -inset-[30%] z-20 rounded-full"
+            />
+          )}
+
+          {/* Media container with overflow clip + subtle counter-parallax + smooth zoom */}
+          <div className="media-zoom-wrap relative overflow-hidden bg-[#171B14]">
+            <motion.div
+              style={canHover ? { x: mediaX, y: mediaY } : undefined}
+              animate={canHover ? { scale: isHovered ? 1.04 : 1 } : undefined}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="will-change-transform"
+            >
               <ProjectMedia
                 project={project}
                 media={media}
                 repo={repo}
                 isFeaturedCandidate={isFeaturedCandidate}
                 onPreview={() => onSelectCaseStudy(project)}
-                imgClassName="group-hover:scale-[1.045]"
+                imgClassName="group-hover:scale-[1.065]"
               />
-            </div>
+            </motion.div>
+          </div>
 
-        <div className="project-content p-5 sm:p-6 flex-1 space-y-4">
+        <div className="project-content relative z-10 p-5 sm:p-6 flex-1 space-y-4">
           {/* Unboxed Metadata Line */}
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)] flex-wrap">
@@ -321,8 +377,7 @@ function ProjectCardComponent({
             </div>
           </div>
         </div>
-          </motion.article>
-        </InteractiveMotion>
+        </motion.article>
       </div>
     </EntranceMotion>
   );

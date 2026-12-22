@@ -286,9 +286,9 @@ function ProjectsShowcaseComponent({
       return {
         id: project.id,
         render: () => (
-          <article className="card bg-[var(--surface-2)] border-[var(--border-strong)] shadow-xl overflow-hidden">
+          <article className="card project-card-stack group bg-[var(--surface-2)] border-[var(--border-strong)] shadow-xl overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 bg-[#1D201A] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col justify-between">
+              <div className="media-zoom-wrap lg:col-span-5 bg-[#1D201A] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col justify-between overflow-hidden">
                 <ProjectMedia
                   project={project}
                   media={media}
@@ -296,6 +296,7 @@ function ProjectsShowcaseComponent({
                   isFeaturedCandidate={isLead}
                   onPreview={() => setSelectedCaseStudy(project)}
                   className="h-full !border-b-0"
+                  imgClassName="group-hover:scale-[1.065]"
                 />
               </div>
 
@@ -325,7 +326,7 @@ function ProjectsShowcaseComponent({
                   </div>
 
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[var(--text)] tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[var(--text)] tracking-tight group-hover:text-[var(--accent)] transition-colors duration-200">
                       {project.title}
                     </h3>
                     {project.subtitle && (
@@ -394,10 +395,10 @@ function ProjectsShowcaseComponent({
                     <button
                       type="button"
                       onClick={() => setSelectedCaseStudy(project)}
-                      className="btn btn-primary !min-h-[44px] sm:!min-h-[40px] !py-1.5 !px-4 !text-xs group"
+                      className="btn btn-primary !min-h-[44px] sm:!min-h-[40px] !py-1.5 !px-4 !text-xs group/stack-cs"
                     >
                       <span>Case Study</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/stack-cs:translate-x-0.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
