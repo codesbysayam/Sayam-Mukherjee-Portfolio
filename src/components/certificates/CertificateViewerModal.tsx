@@ -5,6 +5,8 @@ import ModalPortal from "../common/ModalPortal";
 import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import { ProjectMetricsSummary } from "../projects/ProjectMetricsSummary";
 import { MOTION_DURATION, MOTION_EASE, usePrefersReducedMotion } from "../../motion/tokens";
+import { isTechnexParentRecord } from "../../data/technex26";
+import { Technex26ExpandedSection } from "./Technex26Details";
 import {
   X,
   ZoomIn,
@@ -96,6 +98,7 @@ export default function CertificateViewerModal({
       (certificate?.imageUrl && certificate.imageUrl.toLowerCase().endsWith(".pdf"))
   );
   const fileUrl = certificate?.imageUrl || (isPdfFile ? certificate?.pdfUrl : undefined);
+  const isTechnexRecord = isTechnexParentRecord(certificate);
   const modalSourceUrl = (
     certificate?.certificateUrl ||
     certificate?.pdfUrl ||
@@ -190,7 +193,9 @@ export default function CertificateViewerModal({
               className={`relative w-full ${
                 isFullscreen
                   ? "h-screen max-w-none rounded-none"
-                  : "certificate-modal max-w-3xl rounded-[10px]"
+                  : isTechnexRecord
+                    ? "certificate-modal max-w-5xl rounded-[10px]"
+                    : "certificate-modal max-w-3xl rounded-[10px]"
               } border shadow-2xl flex flex-col overflow-hidden`}
               style={{
                 backgroundColor: "var(--surface-2)",
@@ -852,6 +857,12 @@ export default function CertificateViewerModal({
                   >
                     {certificate.contribution}
                   </div>
+                </div>
+              )}
+
+              {isTechnexRecord && (
+                <div className="pt-2">
+                  <Technex26ExpandedSection />
                 </div>
               )}
 

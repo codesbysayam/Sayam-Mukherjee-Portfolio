@@ -1,6 +1,7 @@
 import React from "react";
 import { AchievementRecord } from "../../types/certificates";
-import { ExternalLink, Eye, FileSearch } from "lucide-react";
+import { isTechnexParentRecord, TECHNEX26_ROUTE } from "../../data/technex26";
+import { ExternalLink, Eye, FileSearch, ArrowRight } from "lucide-react";
 
 interface AchievementActionsProps {
   record: AchievementRecord;
@@ -16,6 +17,7 @@ export function AchievementActions({
   className = "",
 }: AchievementActionsProps) {
   const { id, title, credentialUrl, verificationUrl, certificateUrl, pdfUrl } = record;
+  const isTechnexParent = isTechnexParentRecord(record);
 
   const rawSourceUrl = (
     certificateUrl ||
@@ -29,6 +31,18 @@ export function AchievementActions({
 
   const handleViewDetails = onViewDetails || onInspect;
   const handleInspect = onInspect || onViewDetails;
+
+  const handleOpenTechnexHub = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    window.dispatchEvent(
+      new CustomEvent("portfolio-navigate-route", {
+        detail: { tab: "technex26", path: TECHNEX26_ROUTE },
+      })
+    );
+  };
 
   return (
     <footer
@@ -60,7 +74,18 @@ export function AchievementActions({
         <span>Inspect Record</span>
       </button>
 
-      {hasValidSourceUrl ? (
+      {isTechnexParent ? (
+        <a
+          id={`btn-all-events-${id}`}
+          href={TECHNEX26_ROUTE}
+          onClick={handleOpenTechnexHub}
+          className="achievement-card__button achievement-card__button--secondary"
+          aria-label="Open All Events and Certificates for Technex'26"
+        >
+          <span>All Events &amp; Certificates</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </a>
+      ) : hasValidSourceUrl ? (
         <a
           id={`btn-open-source-${id}`}
           href={rawSourceUrl}

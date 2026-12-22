@@ -8,3 +8,5 @@ export * from "./CertificateCard";
 export * from "./CertificateViewerModal";
 export * from "./CertificatesPage";
 export * from "./CredentialsHomePreview";
+export * from "./Technex26Details";
+export * from "./TechnexCertificateHub";

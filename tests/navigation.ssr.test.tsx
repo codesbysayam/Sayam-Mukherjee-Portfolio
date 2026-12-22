@@ -49,6 +49,9 @@ import {
   mergeCertificateRecords,
 } from "../src/data/initialCertificates.ts";
 import { validateAchievementRecords } from "../src/types/certificates.ts";
+import { TECHNEX26, TECHNEX26_ROUTE, matchesTechnexSearch } from "../src/data/technex26.ts";
+import { Technex26ExpandedSection } from "../src/components/certificates/Technex26Details.tsx";
+import { TechnexCertificateHub } from "../src/components/certificates/TechnexCertificateHub.tsx";
 import { listCertificates } from "../server/repositories/certificates.repository.ts";
 import { RollingNumber, formatRollingValue } from "../src/components/motion/RollingNumber.tsx";
 import { decomposeBytesCompact } from "../src/services/githubTelemetry.ts";
@@ -414,7 +417,12 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
       expect(cardHtml).toContain("Record Details");
       expect(cardHtml).toContain("View Details");
       expect(cardHtml).toContain("Inspect Record");
-      expect(cardHtml).toContain("Open Source");
+      if (record.id === "comp-technex-iit-bhu") {
+        expect(cardHtml).toContain("All Events &amp; Certificates");
+        expect(cardHtml).toContain(`href="${TECHNEX26_ROUTE}"`);
+      } else {
+        expect(cardHtml).toContain("Open Source");
+      }
       expect(cardHtml).not.toContain("<img");
       expect(cardHtml).not.toContain("Associated Project");
       expect(cardHtml).not.toContain("Recipient: SAYAM MUKHERJEE");
@@ -734,5 +742,159 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     const creatorHtml = renderWithProviders(<ContentCreatorSection />);
     expect(creatorHtml).toContain("153,049");
     expect(creatorHtml).toContain("3.5K hrs");
+  });
+
+  it("renders the dedicated Technex'26 Event & Certificate Hub and consolidated card route accurately with zero duplicates, zero images, and exact 5 Finalist / 1 First Round distinction", async () => {
+    expect(TECHNEX26_ROUTE).toBe("/certificates/technex-26");
+    expect(TECHNEX26.events).toHaveLength(6);
+    expect(TECHNEX26.stats).toEqual({ total: 6, finalist: 5, firstRound: 1 });
+    expect(TECHNEX26.datesDisplay).toBe("13–15 March 2026");
+
+    const finalists = TECHNEX26.events.filter((e) => e.achievement === "Finalist");
+    const firstRound = TECHNEX26.events.filter((e) => e.achievement === "First Round");
+    expect(finalists).toHaveLength(5);
+    expect(firstRound).toHaveLength(1);
+    expect(firstRound[0].title).toBe("Hack-It-Out");
+
+    const expectedEvents = [
+      {
+        index: "01",
+        title: "Stellar Analytics",
+        team: "The Insight Nebula",
+        leader: "Sounak Chowdhury",
+        memberCount: 2,
+        achievement: "Finalist",
+        url: "https://psychological-olive-kwbatb84.edgeone.dev",
+      },
+      {
+        index: "02",
+        title: "Dune Hall Extreme",
+        team: "RoboGeeks",
+        leader: "Sounak Chowdhury",
+        memberCount: 4,
+        achievement: "Finalist",
+        url: "https://awkward-scarlet-bpplylmx.edgeone.dev",
+      },
+      {
+        index: "03",
+        title: "AstroQuiz",
+        team: "EarthisFlat",
+        leader: "Sounak Chowdhury",
+        memberCount: 2,
+        achievement: "Finalist",
+        url: "https://thoughtful-fuchsia-qdohdhkq.edgeone.dev",
+      },
+      {
+        index: "04",
+        title: "Star-Hopping",
+        team: "LowkeyLeapers",
+        leader: "Sounak Chowdhury",
+        memberCount: 2,
+        achievement: "Finalist",
+        url: "https://shared-sapphire-cjozqgvk.edgeone.dev",
+      },
+      {
+        index: "05",
+        title: "Eureka – Varanasi Sustainability Case Challenge",
+        team: "PATANJALI",
+        leader: "MD. Najmus Sakib Pervej",
+        memberCount: 2,
+        achievement: "Finalist",
+        url: "https://inevitable-sapphire-wvb9ljt1.edgeone.dev",
+      },
+      {
+        index: "06",
+        title: "Hack-It-Out",
+        team: "Tech Titans",
+        leader: "Sounak Chowdhury",
+        memberCount: 4,
+        achievement: "First Round",
+        url: "https://secure-blue-9ikr9mjj.edgeone.dev",
+      },
+    ];
+
+    for (const expected of expectedEvents) {
+      const actual = TECHNEX26.events.find((e) => e.title === expected.title);
+      expect(actual).toBeDefined();
+      expect(actual!.index).toBe(expected.index);
+      expect(actual!.team).toBe(expected.team);
+      expect(actual!.leader).toBe(expected.leader);
+      expect(actual!.role).toBe("Team Member");
+      expect(actual!.memberCount).toBe(expected.memberCount);
+      expect(actual!.achievement).toBe(expected.achievement);
+      expect(actual!.certificateUrl).toBe(expected.url);
+    }
+
+    // Ensure exactly one Technex'26 record exists in both baseline and repository listings
+    const technexInInitial = INITIAL_CERTIFICATES.filter((c) =>
+      c.title.toLowerCase().includes("technex")
+    );
+    expect(technexInInitial).toHaveLength(1);
+    expect(technexInInitial[0].id).toBe("comp-technex-iit-bhu");
+
+    const parentCardHtml = renderWithProviders(
+      <AchievementCard record={technexInInitial[0]} onViewDetails={() => {}} onInspect={() => {}} />
+    );
+    expect(parentCardHtml).toContain("All Events &amp; Certificates");
+    expect(parentCardHtml).toContain(`href="${TECHNEX26_ROUTE}"`);
+    expect(parentCardHtml).toContain("View Details");
+    expect(parentCardHtml).toContain("Inspect Record");
+    expect(parentCardHtml).not.toContain("Open Source");
+
+    const repoAll = await listCertificates();
+    expect(repoAll.filter((c) => c.title.toLowerCase().includes("technex"))).toHaveLength(1);
+    const repoSearch = await listCertificates({ search: "LowkeyLeapers" });
+    expect(repoSearch.map((c) => c.id)).toContain("comp-technex-iit-bhu");
+    expect(matchesTechnexSearch("PATANJALI")).toBe(true);
+    expect(matchesTechnexSearch("Hack-It-Out")).toBe(true);
+    expect(matchesTechnexSearch("NonExistentEventXYZ")).toBe(false);
+
+    // Ensure dedicated Event & Certificate Hub page renders accurately with zero raw visible URLs
+    const hubHtml = renderWithProviders(<TechnexCertificateHub />);
+    const normalizedHub = hubHtml.replace(/<!-- -->/g, "");
+    expect(normalizedHub).toContain("TECHNEX&#x27;26");
+    expect(normalizedHub).toContain("Event &amp;");
+    expect(normalizedHub).toContain("Certificate Hub");
+    expect(normalizedHub).toContain("TX-2026-IITBHU");
+    expect(normalizedHub).toContain("06");
+    expect(normalizedHub).toContain("05");
+    expect(normalizedHub).toContain("01");
+    expect(normalizedHub).toContain("Competitions");
+    expect(normalizedHub).toContain("Finalist achievements");
+    expect(normalizedHub).toContain("First-round participation");
+    expect(normalizedHub).toContain("Role: Team Member");
+    expect(normalizedHub).toContain("Event Details");
+    expect(normalizedHub).toContain('aria-expanded="false"');
+    expect(normalizedHub).toContain("View Certificate");
+    expect(normalizedHub).toContain('target="_blank"');
+    expect(normalizedHub).toContain('rel="noopener noreferrer"');
+    expect(normalizedHub).toContain("Back to Certificates");
+    expect(hubHtml).not.toContain("<img");
+    expect(hubHtml).not.toContain(">https://");
+    expect(hubHtml).not.toContain(">Download<");
+
+    for (const ev of expectedEvents) {
+      expect(normalizedHub).toContain(`EVENT ${ev.index}`);
+      expect(normalizedHub).toContain(ev.title);
+      expect(normalizedHub).toContain(ev.team);
+      expect(normalizedHub).toContain(`Team Leader: ${ev.leader}`);
+      expect(normalizedHub).toContain(`${ev.memberCount} Members`);
+      expect(normalizedHub).toContain(`href="${ev.url}"`);
+    }
+
+    // Ensure expanded modal view stays in sync with updated central dataset
+    const expandedHtml = renderWithProviders(<Technex26ExpandedSection />);
+    const normalizedExpanded = expandedHtml.replace(/<!-- -->/g, "");
+    expect(normalizedExpanded).toContain("6 events");
+    expect(normalizedExpanded).toContain("5/6");
+    expect(normalizedExpanded).toContain("1/6");
+    expect(normalizedExpanded).toContain("Open Dedicated Hub");
+    expect(normalizedExpanded).toContain(`href="${TECHNEX26_ROUTE}"`);
+    expect(expandedHtml).not.toContain("<img");
+    expect(expandedHtml).not.toContain(">https://");
+
+    const appSource = fs.readFileSync(path.resolve("src/App.tsx"), "utf8");
+    expect(appSource).toContain('"/certificates/technex-26"');
+    expect(appSource).toContain("TechnexCertificateHub");
   });
 });

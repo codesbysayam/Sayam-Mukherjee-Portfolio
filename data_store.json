@@ -5902,19 +5902,35 @@
       "id": "comp-technex-iit-bhu",
       "title": "Multi-Event Finalist | Technex'26",
       "issuer": "IIT (BHU) Varanasi",
+      "event": "Technex'26",
+      "organizer": "IIT (BHU) Varanasi",
+      "venue": "IIT (BHU), Varanasi, Uttar Pradesh, India",
+      "format": "Annual Techno-Management Fest",
       "category": "COMPETITIONS",
-      "description": "Qualified for the final rounds across 5 out of 6 technical challenges in Technex, the annual technical festival of IIT (BHU).",
+      "description": "Consolidated Technex'26 record spanning 6 competitions at IIT (BHU) Varanasi (13–15 March 2026): 5 Finalist achievements and 1 First-Round participation (Hack-It-Out).",
+      "overview": "Consolidated Technex'26 record spanning 6 competitions at IIT (BHU) Varanasi (13–15 March 2026): 5 Finalist achievements and 1 First-Round participation (Hack-It-Out).",
+      "fullDescription": "Participated across 6 technical, sustainability, analytics, and astronomy competitions during Technex'26, the annual techno-management fest of IIT (BHU), Varanasi (13–15 March 2026). Achieved Finalist standing in 5 competitions (Dune Hall Extreme, Eureka – Varanasi Sustainability Case Challenge, AstroQuiz, Stellar Analytics, and Star-Hopping) and reached the First Round in Hack-It-Out.",
+      "sourceNote": "Consolidated into one parent archive entry to avoid duplicate Technex'26 listings. Hack-It-Out is recorded as First-Round participation and is not counted as a Finalist achievement. Individual competition certificate links are provided as supplied external URLs; no unverified ranks, prizes, or individual certificate IDs are listed.",
       "issueDate": "2026",
+      "year": 2026,
+      "date": "13–15 March 2026",
+      "eventDateDisplay": "13–15 March 2026",
       "credentialId": "TX-2026-IITBHU",
       "skills": [
         "Algorithmic Logic",
         "Data Analysis",
         "System Design"
       ],
+      "tags": [
+        "6 Events",
+        "5 Finalist",
+        "1 First Round",
+        "IIT (BHU) Varanasi"
+      ],
       "verificationStatus": "VERIFIED",
       "featured": true,
-      "createdAt": "2026-02-01T00:00:00.000Z",
-      "updatedAt": "2026-02-01T00:00:00.000Z"
+      "createdAt": "2026-03-15T00:00:00.000Z",
+      "updatedAt": "2026-03-15T00:00:00.000Z"
     },
     {
       "id": "kiit-grade-report-2025-26",

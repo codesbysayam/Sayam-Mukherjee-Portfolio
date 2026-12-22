@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Certificate, CertificateCategory, CertificateStats } from "../../types/certificates";
 import { INITIAL_CERTIFICATES } from "../../data/initialCertificates";
+import { isTechnexParentRecord, matchesTechnexSearch } from "../../data/technex26";
 import AchievementGrid from "./AchievementGrid";
 import CertificateViewerModal from "./CertificateViewerModal";
 import AcademicRecord from "../AcademicRecord";
@@ -166,6 +167,7 @@ export default function CertificatesPage() {
         const allTags = cert.tags || cert.skills || [];
         const matchesSkill = allTags.some((s) => s.toLowerCase().includes(q));
         const matchesId = cert.credentialId ? cert.credentialId.toLowerCase().includes(q) : false;
+        const matchesTechnex = isTechnexParentRecord(cert) && matchesTechnexSearch(q);
 
         if (
           !matchesTitle &&
@@ -182,6 +184,7 @@ export default function CertificatesPage() {
           !matchesTheme &&
           !matchesSkill &&
           !matchesId &&
+          !matchesTechnex &&
           !matchesSession &&
           !matchesCredentialType &&
           !matchesSubjects &&

@@ -43,6 +43,7 @@ export default defineConfig(() => {
         'gsap',
         'gsap/ScrollTrigger',
         'gsap/Flip',
+        'lenis',
       ],
     },
     server: {

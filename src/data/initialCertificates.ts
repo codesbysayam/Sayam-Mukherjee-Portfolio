@@ -1,4 +1,5 @@
 import { Certificate } from "../types/certificates";
+import { TECHNEX26 } from "./technex26";
 
 /**
  * ============================================================================
@@ -322,18 +323,29 @@ export const EXISTING_CERTIFICATES: Certificate[] = [
     updatedAt: "2026-09-25T00:00:00.000Z"
   },
   {
-    id: "comp-technex-iit-bhu",
-    title: "Multi-Event Finalist | Technex'26",
-    issuer: "IIT (BHU) Varanasi",
+    id: TECHNEX26.id,
+    title: TECHNEX26.title,
+    issuer: TECHNEX26.organizer,
+    event: TECHNEX26.festivalName,
+    organizer: TECHNEX26.organizer,
+    venue: TECHNEX26.venue,
+    format: TECHNEX26.eventType,
     category: "COMPETITIONS",
-    description: "Qualified for the final rounds across 5 out of 6 technical challenges in Technex, the annual technical festival of IIT (BHU).",
-    issueDate: "2026",
+    description: TECHNEX26.summary,
+    overview: TECHNEX26.summary,
+    fullDescription: TECHNEX26.fullDescription,
+    sourceNote: TECHNEX26.recordNote,
+    issueDate: String(TECHNEX26.year),
+    year: TECHNEX26.year,
+    date: TECHNEX26.datesDisplay,
+    eventDateDisplay: TECHNEX26.datesDisplay,
     credentialId: "TX-2026-IITBHU",
     skills: ["Algorithmic Logic", "Data Analysis", "System Design"],
+    tags: ["6 Events", "5 Finalist", "1 First Round", "IIT (BHU) Varanasi"],
     verificationStatus: "VERIFIED",
     featured: true,
-    createdAt: "2026-02-01T00:00:00.000Z",
-    updatedAt: "2026-02-01T00:00:00.000Z"
+    createdAt: "2026-03-15T00:00:00.000Z",
+    updatedAt: "2026-03-15T00:00:00.000Z"
   },
   {
     id: "kiit-grade-report-2025-26",

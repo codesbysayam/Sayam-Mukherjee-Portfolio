@@ -50,6 +50,7 @@ const AdminDashboard = lazyWithRetry(() => import("./components/AdminDashboard")
 import ResumeModal from "./components/ResumeModal";
 const CommandMenu = lazyWithRetry(() => import("./components/CommandMenu"));
 const CertificatesPage = lazyWithRetry(() => import("./components/certificates/CertificatesPage"));
+const TechnexCertificateHub = lazyWithRetry(() => import("./components/certificates/TechnexCertificateHub"));
 const GitHubStats = lazyWithRetry(() => import("./components/GitHubStats"));
 import PrivacyPage from "./pages/Privacy";
 import TermsPage from "./pages/Terms";
@@ -231,6 +232,7 @@ function AppContent() {
     | "ecosystem"
     | "projects"
     | "certificates"
+    | "technex26"
     | "journal"
     | "contact"
     | "privacy"
@@ -255,6 +257,8 @@ function AppContent() {
       return "showcase";
     if (path === "/privacy" || path.startsWith("/privacy/")) return "privacy";
     if (path === "/terms" || path.startsWith("/terms/")) return "terms";
+    if (path === "/certificates/technex-26" || path.startsWith("/certificates/technex-26/"))
+      return "technex26";
     if (
       path === "/certificates" ||
       path === "/certificate" ||
@@ -314,7 +318,14 @@ function AppContent() {
     tab: TabType,
     options?: { customPath?: string; preserveJournalSlug?: boolean }
   ) => {
-    const defaultPath = tab === "home" ? "/" : tab === "404" ? "/404" : `/${tab}`;
+    const defaultPath =
+      tab === "home"
+        ? "/"
+        : tab === "404"
+          ? "/404"
+          : tab === "technex26"
+            ? "/certificates/technex-26"
+            : `/${tab}`;
     const targetPath = options?.customPath || defaultPath;
     const isSameTab = activeTab === tab;
 
@@ -841,6 +852,16 @@ function AppContent() {
                   </EntranceMotion>
                 )}
 
+                {activeTab === "technex26" && (
+                  <EntranceMotion key="route-technex26" immediate y={14} className="w-full py-2">
+                    <ErrorBoundary sectionName="Technex'26 Event & Certificate Hub">
+                      <TechnexCertificateHub
+                        onBack={() => navigateToTab("certificates")}
+                      />
+                    </ErrorBoundary>
+                  </EntranceMotion>
+                )}
+
                 {activeTab === "github" && (
                   <div className="space-y-12 py-2">
                     <ErrorBoundary sectionName="GitHub Repositories & Telemetry">
@@ -943,7 +964,7 @@ function AppContent() {
                 />
                 <BackToTop />
                 <MobileBottomNav
-                  activeTab={activeTab}
+                  activeTab={activeTab === "technex26" ? "certificates" : activeTab}
                   onNavigate={(tab) => navigateToTab(tab)}
                   onOpenSearch={() => setIsCommandMenuOpen(true)}
                 />

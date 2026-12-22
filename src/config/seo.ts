@@ -84,6 +84,17 @@ export const SEO_CONFIG: Record<string, RouteSEO> = {
     twitterTitle: "Credentials & Certifications | Sayam Mukherjee",
     twitterDescription: "Verified academic and technical certifications of Sayam Mukherjee."
   },
+  technex26: {
+    title: "Technex'26 Event & Certificate Hub | Sayam Mukherjee",
+    description: "Consolidated archive of six Technex'26 competitions at IIT (BHU) Varanasi (13–15 March 2026): five finalist achievements, one first-round participation, and external certificate access.",
+    canonicalPath: "/certificates/technex-26",
+    robots: "index, follow",
+    ogTitle: "Technex'26 Event & Certificate Hub | Sayam Mukherjee",
+    ogDescription: "Six competitions, five finalist achievements, one first-round participation (Hack-It-Out), and verified external certificate links at IIT (BHU) Varanasi.",
+    ogType: "website",
+    twitterTitle: "Technex'26 Event & Certificate Hub | Sayam Mukherjee",
+    twitterDescription: "Consolidated record of six competitions and certificates from Technex'26, IIT (BHU) Varanasi."
+  },
   journal: {
     title: "Engineering Journal | Sayam Mukherjee",
     description: "Technical writings, architectural post-mortems, and engineering insights by Sayam Mukherjee on algorithms, AI models, and software design.",

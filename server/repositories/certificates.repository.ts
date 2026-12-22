@@ -1,5 +1,6 @@
 import { Certificate, CertificateStats, StorageStatus } from "../../src/types/certificates.ts";
 import { INITIAL_CERTIFICATES } from "../../src/data/initialCertificates.ts";
+import { isTechnexParentRecord, matchesTechnexSearch } from "../../src/data/technex26.ts";
 import {
   deleteFirestoreDoc,
   getFirestoreDoc,
@@ -121,7 +122,8 @@ export async function listCertificates(filters?: {
         Boolean(c.project && c.project.toLowerCase().includes(q)) ||
         Boolean(c.track && c.track.toLowerCase().includes(q)) ||
         c.skills.some((s) => s.toLowerCase().includes(q)) ||
-        Boolean(c.credentialId && c.credentialId.toLowerCase().includes(q))
+        Boolean(c.credentialId && c.credentialId.toLowerCase().includes(q)) ||
+        (isTechnexParentRecord(c) && matchesTechnexSearch(q))
     );
   }
 
