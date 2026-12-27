@@ -44,14 +44,14 @@
       "isFork": false,
       "archived": false,
       "isArchived": false,
-      "open_issues_count": 0,
+      "open_issues_count": 1,
       "default_branch": "main",
       "created_at": "2026-10-05T19:18:39Z",
       "createdAt": "2026-10-05T19:18:39Z",
       "updated_at": "2026-12-02T07:23:07Z",
       "updatedAt": "2026-12-02T07:23:07Z",
-      "pushed_at": "2026-12-20T09:01:22Z",
-      "pushedAt": "2026-12-20T09:01:22Z",
+      "pushed_at": "2026-12-27T20:32:29Z",
+      "pushedAt": "2026-12-27T20:32:29Z",
       "topics": []
     },
     {
@@ -191,14 +191,14 @@
       "isFork": false,
       "archived": false,
       "isArchived": false,
-      "open_issues_count": 0,
+      "open_issues_count": 1,
       "default_branch": "main",
       "created_at": "2026-09-30T18:20:33Z",
       "createdAt": "2026-09-30T18:20:33Z",
       "updated_at": "2026-11-23T17:52:28Z",
       "updatedAt": "2026-11-23T17:52:28Z",
-      "pushed_at": "2026-09-30T18:22:07Z",
-      "pushedAt": "2026-09-30T18:22:07Z",
+      "pushed_at": "2026-12-27T20:42:53Z",
+      "pushedAt": "2026-12-27T20:42:53Z",
       "topics": []
     },
     {
@@ -383,8 +383,8 @@
       "createdAt": "2026-11-17T17:31:45Z",
       "updated_at": "2026-11-23T17:52:16Z",
       "updatedAt": "2026-11-23T17:52:16Z",
-      "pushed_at": "2026-12-27T18:12:11Z",
-      "pushedAt": "2026-12-27T18:12:11Z",
+      "pushed_at": "2026-12-27T20:31:23Z",
+      "pushedAt": "2026-12-27T20:31:23Z",
       "topics": []
     },
     {
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-27T14:26:06Z",
-      "pushedAt": "2026-12-27T14:26:06Z",
+      "pushed_at": "2026-12-27T19:33:09Z",
+      "pushedAt": "2026-12-27T19:33:09Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,88 @@
     }
   ],
   "events": [
+    {
+      "id": "31511860401",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-27T15:56:52Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 56975874450,
+        "ref": "refs/heads/main",
+        "head": "531c1a164de5ddbee9725c91e1f07bcb77f580a5",
+        "before": "a2aef4bf53ffd18f07a324b9c461575235a110df"
+      }
+    },
+    {
+      "id": "25085726161",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/mausam_sample",
+      "created_at": "2026-12-27T20:42:59Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 1,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/mausam_sample/pulls/1",
+          "id": 6085328753,
+          "number": 1,
+          "head": {
+            "ref": "test/normalization-regressions",
+            "sha": "d297e1e2ceef44e2cec087b5b5cbc77217803adf",
+            "repo": {
+              "id": 1398584204,
+              "url": "https://api.github.com/repos/codesbysayam/mausam_sample",
+              "name": "mausam_sample"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "6453268dc2db64e5c8cc0337889ddf3412f68ea6",
+            "repo": {
+              "id": 1398584204,
+              "url": "https://api.github.com/repos/codesbysayam/mausam_sample",
+              "name": "mausam_sample"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25084980052",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-27T20:32:35Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 1,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/1",
+          "id": 6085203476,
+          "number": 1,
+          "head": {
+            "ref": "test/person-tracker-regressions",
+            "sha": "698ffbe95dd99717d77f26d8d8737fe27b48ad88",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
     {
       "id": "31370774782",
       "type": "PushEvent",
@@ -816,51 +898,51 @@
         "head": "29252bb2f2c397432d6f7210291593b8801ef211",
         "before": "3c7a1d4809d7f475637e320f03975d3d17e43106"
       }
-    },
-    {
-      "id": "30867168201",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-20T09:06:25Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 55599376419,
-        "ref": "refs/heads/main",
-        "head": "f4e851cc9bfc385b56c59b3eba4999a9825b377e",
-        "before": "228e0b8abd815ca9f20c571d1c54ee692603cc38"
-      }
-    },
-    {
-      "id": "30866508219",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Memory-in-Motion",
-      "created_at": "2026-12-20T08:57:53Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1361090226,
-        "push_id": 55598634686,
-        "ref": "refs/heads/main",
-        "head": "2345d1b1d1e5082f566154dd42eff73df7be125f",
-        "before": "b99df4c7a44939d5192c1fe6a232d35392c9fcec"
-      }
-    },
-    {
-      "id": "30814435795",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-20T09:08:45Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 55599572718,
-        "ref": "refs/heads/main",
-        "head": "00a16e41a8914ad8f2d53d4efea7354e28917ecf",
-        "before": "fafc65338fb0f06762ef5dc64fede8de409144fa"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "31511860401",
+      "type": "PushEvent",
+      "createdAt": "2026-12-27T15:56:52Z",
+      "created_at": "2026-12-27T15:56:52Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25085726161",
+      "type": "PullRequestEvent",
+      "createdAt": "2026-12-27T20:42:59Z",
+      "created_at": "2026-12-27T20:42:59Z",
+      "repoName": "mausam_sample",
+      "repo": {
+        "id": 1398584204,
+        "name": "codesbysayam/mausam_sample",
+        "url": "https://github.com/codesbysayam/mausam_sample"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25084980052",
+      "type": "PullRequestEvent",
+      "createdAt": "2026-12-27T20:32:35Z",
+      "created_at": "2026-12-27T20:32:35Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
     {
       "id": "31370774782",
       "type": "PushEvent",
@@ -1238,48 +1320,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30867168201",
-      "type": "PushEvent",
-      "createdAt": "2026-12-20T09:06:25Z",
-      "created_at": "2026-12-20T09:06:25Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30866508219",
-      "type": "PushEvent",
-      "createdAt": "2026-12-20T08:57:53Z",
-      "created_at": "2026-12-20T08:57:53Z",
-      "repoName": "Memory-in-Motion",
-      "repo": {
-        "id": 1361090226,
-        "name": "codesbysayam/Memory-in-Motion",
-        "url": "https://github.com/codesbysayam/Memory-in-Motion"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "30814435795",
-      "type": "PushEvent",
-      "createdAt": "2026-12-20T09:08:45Z",
-      "created_at": "2026-12-20T09:08:45Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1329,10 +1369,10 @@
     },
     "codesbysayam/codesbysayam": {},
     "codesbysayam/mausam_sih-26": {
-      "TypeScript": 7423911,
+      "TypeScript": 7464409,
       "HTML": 560809,
-      "CSS": 273271,
-      "Python": 184089,
+      "CSS": 283301,
+      "Python": 190524,
       "JavaScript": 71868,
       "C": 31107,
       "Jupyter Notebook": 14149,
@@ -1354,10 +1394,10 @@
     "C++": 1
   },
   "languageBytes": {
-    "TypeScript": 19176532,
-    "Python": 486899,
+    "TypeScript": 19217030,
+    "Python": 493334,
     "JavaScript": 235386,
-    "CSS": 586530,
+    "CSS": 596560,
     "Makefile": 5282,
     "Shell": 613,
     "C++": 2037,
@@ -1366,7 +1406,7 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-27T18:12:11Z",
+  "latestPush": "2026-12-27T20:42:53Z",
   "contributionCalendar": {
     "totalContributions": 551,
     "weeks": [
@@ -3409,7 +3449,7 @@
       }
     ]
   },
-  "fetchedAt": "2026-12-27T19:33:08.130Z",
-  "syncedAt": "2026-12-27T19:33:08.130Z",
+  "fetchedAt": "2026-12-27T23:38:39.454Z",
+  "syncedAt": "2026-12-27T23:38:39.454Z",
   "status": "ok"
 }
