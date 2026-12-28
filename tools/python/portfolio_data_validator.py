@@ -40,7 +40,6 @@ def extract_projects_from_ts(ts_path: str) -> list:
         raise ValueError("Could not locate PROJECTS array in src/data/projects.ts")
 
     array_body = match.group(1)
-    # Split top-level 2-space-indented objects cleanly
     blocks = re.split(r"\n  \},\n  \{", array_body.strip())
     projects = []
 
@@ -83,6 +82,21 @@ def extract_projects_from_ts(ts_path: str) -> list:
     return projects
 
 
+def _load_json_object(path: str, label: str, errors: list) -> dict | None:
+    """Load a JSON object and report malformed JSON or an unexpected root type."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            value = json.load(f)
+    except json.JSONDecodeError as exc:
+        errors.append(f"{label} is not valid JSON: {exc}")
+        return None
+
+    if not isinstance(value, dict):
+        errors.append(f"{label} must contain a JSON object at the root")
+        return None
+    return value
+
+
 def run_validation(
     projects_ts_path: str,
     github_json_path: str,
@@ -104,7 +118,6 @@ def run_validation(
         print(f"[ERROR] {errors[-1]}")
         return False
 
-    # 1. Project Validation
     seen_project_ids = set()
     duplicate_ids = 0
     broken_references = 0
@@ -144,52 +157,46 @@ def run_validation(
                 errors.append(f"Project '{title}' has malformed URL in '{url_field}': '{u}'")
                 broken_references += 1
 
-    # 2. GitHub Telemetry Validation
     repo_count = 0
     if not os.path.isfile(github_json_path):
         warnings.append(f"GitHub snapshot missing at {github_json_path}")
     else:
-        with open(github_json_path, "r", encoding="utf-8") as f:
-            try:
-                gh = json.load(f)
-                repos = gh.get("repositories", [])
+        gh = _load_json_object(github_json_path, "GitHub snapshot", errors)
+        if gh is not None:
+            repos = gh.get("repositories", [])
+            if not isinstance(repos, list):
+                errors.append("GitHub snapshot field 'repositories' must be an array")
+            else:
                 repo_count = len(repos)
                 if not repos:
                     warnings.append("public/data/github.json has empty repositories list")
-                for repo in repos:
+                for index, repo in enumerate(repos):
+                    if not isinstance(repo, dict):
+                        errors.append(f"GitHub snapshot repository at index {index} must be a JSON object")
+                        continue
                     url = repo.get("html_url") or repo.get("url")
                     if url and not validate_url(url):
                         errors.append(f"GitHub repository '{repo.get('name')}' has malformed URL: '{url}'")
                         broken_references += 1
-            except json.JSONDecodeError as exc:
-                errors.append(f"Invalid JSON syntax in {github_json_path}: {exc}")
 
-    # 3. Metadata & Firebase Config validation
     if os.path.isfile(metadata_path):
-        with open(metadata_path, "r", encoding="utf-8") as f:
-            try:
-                meta = json.load(f)
-                if not meta.get("name"):
-                    errors.append("metadata.json missing 'name' attribute")
-                if not meta.get("description"):
-                    errors.append("metadata.json missing 'description' attribute")
-            except json.JSONDecodeError:
-                errors.append("metadata.json is not valid JSON")
+        meta = _load_json_object(metadata_path, "metadata.json", errors)
+        if meta is not None:
+            for field in ("name", "description"):
+                if not isinstance(meta.get(field), str) or not meta[field].strip():
+                    errors.append(f"metadata.json missing a non-empty string '{field}' attribute")
     else:
         errors.append("metadata.json not found")
 
     if os.path.isfile(firebase_config_path):
-        with open(firebase_config_path, "r", encoding="utf-8") as f:
-            try:
-                fb = json.load(f)
-                if not fb.get("projectId") or not fb.get("apiKey"):
-                    errors.append("firebase-applet-config.json missing projectId or apiKey")
-            except json.JSONDecodeError:
-                errors.append("firebase-applet-config.json is not valid JSON")
+        fb = _load_json_object(firebase_config_path, "firebase-applet-config.json", errors)
+        if fb is not None:
+            for field in ("projectId", "apiKey"):
+                if not isinstance(fb.get(field), str) or not fb[field].strip():
+                    errors.append(f"firebase-applet-config.json missing a non-empty string '{field}'")
     else:
         errors.append("firebase-applet-config.json not found")
 
-    # Output structured report
     print("Portfolio Data Validation")
     print("-------------------------")
     print(f"Projects verified (TS registry): {len(projects)}")
@@ -201,13 +208,13 @@ def run_validation(
 
     if warnings:
         print("\nWarnings:")
-        for w in warnings:
-            print(f"  [WARN] {w}")
+        for warning in warnings:
+            print(f"  [WARN] {warning}")
 
     if errors:
         print("\nValidation Errors:")
-        for e in errors:
-            print(f"  [ERROR] {e}")
+        for error in errors:
+            print(f"  [ERROR] {error}")
         print("\nValidation: FAIL")
         return False
 
