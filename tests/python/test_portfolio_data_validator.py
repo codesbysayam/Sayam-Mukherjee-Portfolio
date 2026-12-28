@@ -21,15 +21,15 @@ class PortfolioValidatorTests(unittest.TestCase):
         self.metadata = self.root / "metadata.json"
         self.firebase = self.root / "firebase.json"
         self.projects.write_text(
-            'export const PROJECTS: ProjectItem[] = [\\n'
-            '  {\\n'
-            '    id: "demo",\\n'
-            '    title: "Demo Project",\\n'
-            '    shortDescription: "A valid project.",\\n'
-            '    tags: ["TypeScript"],\\n'
-            '    githubUrl: "https://github.com/example/demo",\\n'
-            '  }\\n'
-            '];\\n',
+            'export const PROJECTS: ProjectItem[] = [\n'
+            '  {\n'
+            '    id: "demo",\n'
+            '    title: "Demo Project",\n'
+            '    shortDescription: "A valid project.",\n'
+            '    tags: ["TypeScript"],\n'
+            '    githubUrl: "https://github.com/example/demo",\n'
+            '  }\n'
+            '];\n',
             encoding="utf-8",
         )
         self.github.write_text(json.dumps({"repositories": [{"name": "demo", "html_url": "https://github.com/example/demo"}]}), encoding="utf-8")
