@@ -383,8 +383,8 @@
       "createdAt": "2026-11-17T17:31:45Z",
       "updated_at": "2026-11-23T17:52:16Z",
       "updatedAt": "2026-11-23T17:52:16Z",
-      "pushed_at": "2026-12-28T18:10:12Z",
-      "pushedAt": "2026-12-28T18:10:12Z",
+      "pushed_at": "2026-12-29T20:46:44Z",
+      "pushedAt": "2026-12-29T20:46:44Z",
       "topics": []
     },
     {
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-29T08:00:37Z",
-      "pushedAt": "2026-12-29T08:00:37Z",
+      "pushed_at": "2026-12-29T17:03:49Z",
+      "pushedAt": "2026-12-29T17:03:49Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,177 @@
     }
   ],
   "events": [
+    {
+      "id": "31735871659",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/codesbysayam",
+      "created_at": "2026-12-28T18:12:04Z",
+      "public": true,
+      "payload": {
+        "ref": "fix/profile-readme-factual-accuracy",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/fix/profile-readme-factual-accuracy",
+        "master_branch": "main",
+        "description": "👨‍💻 Developer portfolio and GitHub profile of Sayam Mukherjee, a Computer Science student passionate about software development, web technologies, DSA, machine learning, open source, and building practical projects. 🚀💻 | Code • Create • Learn • Build |",
+        "pusher_type": "user"
+      }
+    },
+    {
+      "id": "31735564205",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-29T17:28:34Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 57391944126,
+        "ref": "refs/heads/main",
+        "head": "bef3ae698393bdb45c0e448881db691e03eb44d9",
+        "before": "2b2478c5994f0acea3803c1ece7d4757f6e68e32"
+      }
+    },
+    {
+      "id": "31734890613",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-28T18:06:11Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57189443257,
+        "ref": "refs/heads/test/person-tracker-regressions",
+        "head": "84daf5b082a2e23b4aeeacd4d8237a21342a1f4c",
+        "before": "c1658f03f5f60bb5cf73410923473be9bb6a3cfe"
+      }
+    },
+    {
+      "id": "31734866976",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-28T18:06:03Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57189421575,
+        "ref": "refs/heads/test/person-tracker-regressions",
+        "head": "e86541312a1a68a20641a712d51f004aa4587987",
+        "before": "a385bbe3b6b9772ebece4c96c307d42c26dd5f12"
+      }
+    },
+    {
+      "id": "31734840520",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-28T18:05:54Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57189397882,
+        "ref": "refs/heads/test/tracker-lifecycle-failures",
+        "head": "9a188466237f7fa82071100b1e9516e4fb4ce5bf",
+        "before": "04d934e30ae24ec533570e1ce67ea1e4190c03b1"
+      }
+    },
+    {
+      "id": "31734688146",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-28T18:04:56Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 57189239667,
+        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
+        "head": "e1c7640e8e3eca0ac961a77af3a314deafdc2eb2",
+        "before": "34b55d5b822eae3d07555b85430f3e68f872b499"
+      }
+    },
+    {
+      "id": "31734556263",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-28T18:04:04Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 57189103166,
+        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
+        "head": "85eda66438152fc4c50d9815903bd24053f3f4f5",
+        "before": "5dcbb8e999a718b56bf28a50e5dd403590ad4e8f"
+      }
+    },
+    {
+      "id": "31734183425",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-28T18:01:38Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 57188708225,
+        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
+        "head": "1ae8b8fd0034afa3a4155bae63dee73f7eedd16e",
+        "before": "4939405e72ac2ecf6107ea7826b58863c73d8dad"
+      }
+    },
+    {
+      "id": "31733592008",
+      "type": "PushEvent",
+      "repo": "codesbysayam/Memory-in-Motion",
+      "created_at": "2026-12-28T17:58:05Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1361090226,
+        "push_id": 57188133002,
+        "ref": "refs/heads/fix/memory-decay-stable-candidates",
+        "head": "87646998c14b47bd207849df15af8411c0ea5065",
+        "before": "ea39d891b6ad41f086766fca06966d6893050086"
+      }
+    },
+    {
+      "id": "31733269364",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-28T17:56:04Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57187824241,
+        "ref": "refs/heads/test/person-tracker-regressions",
+        "head": "37da3ba505cdaf7361ec3aad90f9e05ebda95d22",
+        "before": "99cd7ab92cca98d148c1a4c63b33e31347fc6536"
+      }
+    },
+    {
+      "id": "31718427368",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/Operon",
+      "created_at": "2026-12-28T16:26:50Z",
+      "public": true,
+      "payload": {
+        "ref": "fix/live-mode-no-demo-fallback",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/fix/live-mode-no-demo-fallback",
+        "master_branch": "main",
+        "description": "🤖 Operon is an autonomous operations platform built for intelligent, human-controlled workflows across Support, Finance, HR, and Operations. 🧠⚙️🔄 🚀 Combining multi-agent AI with human-in-the-loop governance to automate complex processes, improve efficiency, and keep critical decisions under human control. 🛡️👨‍💻✨ 🌐📊 Built for modern teams.",
+        "pusher_type": "user"
+      }
+    },
+    {
+      "id": "31709793326",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-28T15:35:19Z",
+      "public": true,
+      "payload": {
+        "ref": "feat/analyze-classic-workspace-enrichment",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/feat/analyze-classic-workspace-enrichment",
+        "master_branch": "main",
+        "description": "🌦️ Mausam is a smart weather intelligence platform built for SIH 2026 by Team Algnite. 🇮🇳 Get real-time weather, AQI, UV index, humidity, wind, pollen, sea conditions, tides & soil moisture in one place. 📊 Explore clear, location-based insights and make smarter, safer decisions. 🚀 Built to simplify weather data and improve awareness.",
+        "pusher_type": "user"
+      }
+    },
     {
       "id": "31703709243",
       "type": "PushEvent",
@@ -793,177 +964,177 @@
         "head": "c7f21f4545bf30ebedafb8b9fa349be77541149c",
         "before": "673f5d301eff58f8936a85a9a048c3286e449d90"
       }
-    },
-    {
-      "id": "31632166972",
-      "type": "PushEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-28T18:12:39Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1368247830,
-        "push_id": 57190461348,
-        "ref": "refs/heads/fix/profile-readme-factual-accuracy",
-        "head": "a2b805d5f2ace5500eb10228a1765551565bf891",
-        "before": "c8958d4ead143ecb33389744760971f12662c9ef"
-      }
-    },
-    {
-      "id": "31631882789",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Operon",
-      "created_at": "2026-12-28T17:57:54Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1350807639,
-        "push_id": 57188105210,
-        "ref": "refs/heads/test/policy-invariant-boundaries",
-        "head": "bc91f868a1c9c468d283898f3876ce838697b104",
-        "before": "463d8cd0cb31269f26e2092369520e99d4206c5e"
-      }
-    },
-    {
-      "id": "31631863076",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T17:57:44Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57188081309,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "4939405e72ac2ecf6107ea7826b58863c73d8dad",
-        "before": "519382c2cefae0dfb7c2883cb0018812571a3c9e"
-      }
-    },
-    {
-      "id": "31631488835",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T17:55:06Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57187671756,
-        "ref": "refs/heads/test/tracker-lifecycle-failures",
-        "head": "a79f5068aa07792efa98b0227355b73b9899f37a",
-        "before": "891d42b25d44878038c572b3c5725d87d8ba3c43"
-      }
-    },
-    {
-      "id": "31631348734",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sample",
-      "created_at": "2026-12-28T17:54:13Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1398584204,
-        "push_id": 57187535553,
-        "ref": "refs/heads/test/normalization-regressions",
-        "head": "bbdf9448fa972b52da3a3377dac575ad56a37081",
-        "before": "d297e1e2ceef44e2cec087b5b5cbc77217803adf"
-      }
-    },
-    {
-      "id": "31631300348",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:06:59Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189569287,
-        "ref": "refs/heads/test/tracker-lifecycle-failures",
-        "head": "f48cc06f4dee2ccc438716f7d781d5cabe33b039",
-        "before": "893db854d4959a550a3c10eaa07ed6173a4e4d85"
-      }
-    },
-    {
-      "id": "31631149604",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:06:06Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189430194,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "c1658f03f5f60bb5cf73410923473be9bb6a3cfe",
-        "before": "e86541312a1a68a20641a712d51f004aa4587987"
-      }
-    },
-    {
-      "id": "31630508209",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:01:54Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57188753295,
-        "ref": "refs/heads/test/tracker-lifecycle-regressions",
-        "head": "2f1d822171a4fcb2ab138d3ea156ac8c2e45821e",
-        "before": "db7646ddfc2c11cfc3d39252df8604c902d9123b"
-      }
-    },
-    {
-      "id": "31630382601",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:01:16Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57188647439,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "9d5126e1199fd80a5416daf062ccc0baf83a067b",
-        "before": "b60fa762aaf8a7bd96aaed7bedbcba53f134d732"
-      }
-    },
-    {
-      "id": "31629792717",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Operon",
-      "created_at": "2026-12-28T17:44:13Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1350807639,
-        "push_id": 57185974272,
-        "ref": "refs/heads/test/policy-invariant-boundaries",
-        "head": "463d8cd0cb31269f26e2092369520e99d4206c5e",
-        "before": "f00b0fafab3e6c10e9b2886a8939ab21237361f5"
-      }
-    },
-    {
-      "id": "31629699626",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T17:57:17Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57188012147,
-        "ref": "refs/heads/test/tracker-lifecycle-failures",
-        "head": "890479bc6098805264565c51c22b860315df185c",
-        "before": "babc9c9bcb5b4a13fe7cfe7ea11c3e87965dcadb"
-      }
-    },
-    {
-      "id": "31625017273",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-28T18:30:14Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 57193180606,
-        "ref": "refs/heads/fix/project-cover-playwright-ci",
-        "head": "a0f60aba40886178a1a20518312de6655c85f210",
-        "before": "0fb0c22efacf4afc6f1e3c85978e1c7ef1fcf2fd"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "31735871659",
+      "type": "CreateEvent",
+      "createdAt": "2026-12-28T18:12:04Z",
+      "created_at": "2026-12-28T18:12:04Z",
+      "repoName": "codesbysayam",
+      "repo": {
+        "id": 1368247830,
+        "name": "codesbysayam/codesbysayam",
+        "url": "https://github.com/codesbysayam/codesbysayam"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'fix/profile-readme-factual-accuracy'"
+    },
+    {
+      "id": "31735564205",
+      "type": "PushEvent",
+      "createdAt": "2026-12-29T17:28:34Z",
+      "created_at": "2026-12-29T17:28:34Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734890613",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:06:11Z",
+      "created_at": "2026-12-28T18:06:11Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734866976",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:06:03Z",
+      "created_at": "2026-12-28T18:06:03Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734840520",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:05:54Z",
+      "created_at": "2026-12-28T18:05:54Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734688146",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:04:56Z",
+      "created_at": "2026-12-28T18:04:56Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734556263",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:04:04Z",
+      "created_at": "2026-12-28T18:04:04Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31734183425",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T18:01:38Z",
+      "created_at": "2026-12-28T18:01:38Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31733592008",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T17:58:05Z",
+      "created_at": "2026-12-28T17:58:05Z",
+      "repoName": "Memory-in-Motion",
+      "repo": {
+        "id": 1361090226,
+        "name": "codesbysayam/Memory-in-Motion",
+        "url": "https://github.com/codesbysayam/Memory-in-Motion"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31733269364",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T17:56:04Z",
+      "created_at": "2026-12-28T17:56:04Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31718427368",
+      "type": "CreateEvent",
+      "createdAt": "2026-12-28T16:26:50Z",
+      "created_at": "2026-12-28T16:26:50Z",
+      "repoName": "Operon",
+      "repo": {
+        "id": 1350807639,
+        "name": "codesbysayam/Operon",
+        "url": "https://github.com/codesbysayam/Operon"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'fix/live-mode-no-demo-fallback'"
+    },
+    {
+      "id": "31709793326",
+      "type": "CreateEvent",
+      "createdAt": "2026-12-28T15:35:19Z",
+      "created_at": "2026-12-28T15:35:19Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'feat/analyze-classic-workspace-enrichment'"
+    },
     {
       "id": "31703709243",
       "type": "PushEvent",
@@ -1215,174 +1386,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31632166972",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:12:39Z",
-      "created_at": "2026-12-28T18:12:39Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631882789",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:57:54Z",
-      "created_at": "2026-12-28T17:57:54Z",
-      "repoName": "Operon",
-      "repo": {
-        "id": 1350807639,
-        "name": "codesbysayam/Operon",
-        "url": "https://github.com/codesbysayam/Operon"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631863076",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:57:44Z",
-      "created_at": "2026-12-28T17:57:44Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631488835",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:55:06Z",
-      "created_at": "2026-12-28T17:55:06Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631348734",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:54:13Z",
-      "created_at": "2026-12-28T17:54:13Z",
-      "repoName": "mausam_sample",
-      "repo": {
-        "id": 1398584204,
-        "name": "codesbysayam/mausam_sample",
-        "url": "https://github.com/codesbysayam/mausam_sample"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631300348",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:06:59Z",
-      "created_at": "2026-12-28T18:06:59Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31631149604",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:06:06Z",
-      "created_at": "2026-12-28T18:06:06Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31630508209",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:01:54Z",
-      "created_at": "2026-12-28T18:01:54Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31630382601",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:01:16Z",
-      "created_at": "2026-12-28T18:01:16Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31629792717",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:44:13Z",
-      "created_at": "2026-12-28T17:44:13Z",
-      "repoName": "Operon",
-      "repo": {
-        "id": 1350807639,
-        "name": "codesbysayam/Operon",
-        "url": "https://github.com/codesbysayam/Operon"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31629699626",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:57:17Z",
-      "created_at": "2026-12-28T17:57:17Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31625017273",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:30:14Z",
-      "created_at": "2026-12-28T18:30:14Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1432,11 +1435,11 @@
     },
     "codesbysayam/codesbysayam": {},
     "codesbysayam/mausam_sih-26": {
-      "TypeScript": 7464924,
+      "TypeScript": 7853750,
       "HTML": 560809,
-      "CSS": 291963,
+      "CSS": 296859,
       "Python": 190524,
-      "JavaScript": 71868,
+      "JavaScript": 75171,
       "C": 31107,
       "Jupyter Notebook": 14149,
       "PLpgSQL": 3057,
@@ -1457,10 +1460,10 @@
     "C++": 1
   },
   "languageBytes": {
-    "TypeScript": 19217545,
+    "TypeScript": 19606371,
     "Python": 493334,
-    "JavaScript": 235386,
-    "CSS": 605222,
+    "JavaScript": 238689,
+    "CSS": 610118,
     "Makefile": 5282,
     "Shell": 613,
     "C++": 2037,
@@ -1469,9 +1472,9 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-29T10:53:20Z",
+  "latestPush": "2026-12-29T20:46:44Z",
   "contributionCalendar": {
-    "totalContributions": 576,
+    "totalContributions": 577,
     "weeks": [
       {
         "contributionDays": [
@@ -3510,14 +3513,14 @@
           },
           {
             "date": "2026-12-29",
-            "count": 13,
-            "color": "#9be9a8"
+            "count": 14,
+            "color": "#40c463"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2026-12-29T17:03:48.864Z",
-  "syncedAt": "2026-12-29T17:03:48.864Z",
+  "fetchedAt": "2026-12-29T23:22:33.173Z",
+  "syncedAt": "2026-12-29T23:22:33.173Z",
   "status": "ok"
 }
