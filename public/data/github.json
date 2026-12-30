@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-29T17:03:49Z",
-      "pushedAt": "2026-12-29T17:03:49Z",
+      "pushed_at": "2026-12-29T23:22:34Z",
+      "pushedAt": "2026-12-29T23:22:34Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,63 @@
     }
   ],
   "events": [
+    {
+      "id": "31760950114",
+      "type": "PushEvent",
+      "repo": "codesbysayam/mausam_sih-26",
+      "created_at": "2026-12-29T20:05:53Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1461749225,
+        "push_id": 57417002718,
+        "ref": "refs/heads/main",
+        "head": "101a0f19149a71cc87f27366000875210460ce57",
+        "before": "bef3ae698393bdb45c0e448881db691e03eb44d9"
+      }
+    },
+    {
+      "id": "31755317828",
+      "type": "PushEvent",
+      "repo": "codesbysayam/Operon",
+      "created_at": "2026-12-28T16:26:53Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1350807639,
+        "push_id": 57173625241,
+        "ref": "refs/heads/fix/live-mode-no-demo-fallback",
+        "head": "467bec6c8fbdc25431ad133c9b1f0829c1f6222b",
+        "before": "55bd5c698e708d6458bb13fdeb8f6a872c6c11e4"
+      }
+    },
+    {
+      "id": "31742633408",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-29T07:31:06Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57299199589,
+        "ref": "refs/heads/fix/health-readiness-http-status",
+        "head": "55b7957af2e7f081136dd053273e3ef12b3a8274",
+        "before": "4906e08e098b26381377ae929b4669fae4475d74"
+      }
+    },
+    {
+      "id": "31742621794",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2026-12-29T07:31:01Z",
+      "public": true,
+      "payload": {
+        "ref": "fix/health-readiness-http-status",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/fix/health-readiness-http-status",
+        "master_branch": "main",
+        "description": "YOLOv8 Edge CV Pipeline",
+        "pusher_type": "user"
+      }
+    },
     {
       "id": "31735871659",
       "type": "CreateEvent",
@@ -907,66 +964,65 @@
         "head": "5203a8dad9427c36c80a60d35263d1260cd2e01c",
         "before": "4ce88b369e8046d86537bd6d7d8b73526f39b52c"
       }
-    },
-    {
-      "id": "31634996824",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-28T18:29:48Z",
-      "public": true,
-      "payload": {
-        "ref": "fix/project-cover-playwright-ci",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/fix/project-cover-playwright-ci",
-        "master_branch": "main",
-        "description": "💻 An interactive AI-powered portfolio showcasing Sayam Mukherjee’s skills, projects, achievements, experience, and learning journey. 🚀🧠📂 🌐 A living digital ecosystem combining modern web technology, AI, creativity, and personal branding into one immersive portfolio experience. 🎨⚡✨ 🔗 Discover, explore, and connect with my work. 🚀🌟",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31633535597",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:09:39Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189989649,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "a9f54b217dddd8391d27e6cfbbe77af1e0bdf37f",
-        "before": "7a322f644199f62d73c6758e152267b82d49a6e9"
-      }
-    },
-    {
-      "id": "31632790190",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T18:04:30Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57189172937,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "d3fe12687ac50623c4d283bf248acbffae156d58",
-        "before": "b0ff6e61f97bc178479c55b857397ca63778ffa6"
-      }
-    },
-    {
-      "id": "31632316143",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:00:55Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57188588091,
-        "ref": "refs/heads/test/tracker-lifecycle-failures",
-        "head": "c7f21f4545bf30ebedafb8b9fa349be77541149c",
-        "before": "673f5d301eff58f8936a85a9a048c3286e449d90"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "31760950114",
+      "type": "PushEvent",
+      "createdAt": "2026-12-29T20:05:53Z",
+      "created_at": "2026-12-29T20:05:53Z",
+      "repoName": "mausam_sih-26",
+      "repo": {
+        "id": 1461749225,
+        "name": "codesbysayam/mausam_sih-26",
+        "url": "https://github.com/codesbysayam/mausam_sih-26"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31755317828",
+      "type": "PushEvent",
+      "createdAt": "2026-12-28T16:26:53Z",
+      "created_at": "2026-12-28T16:26:53Z",
+      "repoName": "Operon",
+      "repo": {
+        "id": 1350807639,
+        "name": "codesbysayam/Operon",
+        "url": "https://github.com/codesbysayam/Operon"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31742633408",
+      "type": "PushEvent",
+      "createdAt": "2026-12-29T07:31:06Z",
+      "created_at": "2026-12-29T07:31:06Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "31742621794",
+      "type": "CreateEvent",
+      "createdAt": "2026-12-29T07:31:01Z",
+      "created_at": "2026-12-29T07:31:01Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'fix/health-readiness-http-status'"
+    },
     {
       "id": "31735871659",
       "type": "CreateEvent",
@@ -1330,62 +1386,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31634996824",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-28T18:29:48Z",
-      "created_at": "2026-12-28T18:29:48Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'fix/project-cover-playwright-ci'"
-    },
-    {
-      "id": "31633535597",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:09:39Z",
-      "created_at": "2026-12-28T18:09:39Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31632790190",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:04:30Z",
-      "created_at": "2026-12-28T18:04:30Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31632316143",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:00:55Z",
-      "created_at": "2026-12-28T18:00:55Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1472,17 +1472,12 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-29T20:46:44Z",
+  "latestPush": "2026-12-29T23:22:34Z",
   "contributionCalendar": {
-    "totalContributions": 577,
+    "totalContributions": 579,
     "weeks": [
       {
         "contributionDays": [
-          {
-            "date": "2025-12-29",
-            "count": 0,
-            "color": "#ebedf0"
-          },
           {
             "date": "2025-12-30",
             "count": 0,
@@ -3515,12 +3510,17 @@
             "date": "2026-12-29",
             "count": 14,
             "color": "#40c463"
+          },
+          {
+            "date": "2026-12-30",
+            "count": 2,
+            "color": "#9be9a8"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2026-12-29T23:22:33.173Z",
-  "syncedAt": "2026-12-29T23:22:33.173Z",
+  "fetchedAt": "2026-12-30T05:53:33.109Z",
+  "syncedAt": "2026-12-30T05:53:33.109Z",
   "status": "ok"
 }
