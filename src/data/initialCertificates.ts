@@ -714,6 +714,55 @@ export const ADDITIONAL_CERTIFICATES: Certificate[] = [
     featured: false,
     createdAt: "2026-03-07T00:00:00.000Z",
     updatedAt: "2026-03-07T00:00:00.000Z"
+  },
+  {
+    id: "holocron-hackathon-2026",
+    title: "Holocron: The Hackathon",
+    issuer: "AlgoZenith KIIT Chapter × Kodewreck",
+    event: "Holocron: The Hackathon",
+    format: "Hackathon",
+    category: "COMPETITIONS",
+    credentialType: "Certificate of Participation",
+    issueDate: "2026",
+    date: "12 December 2026",
+    eventDateDisplay: "12 December 2026",
+    year: 2026,
+    venue: "Campus 25, KIIT",
+    organizer: "AlgoZenith KIIT Chapter",
+    coOrganizer: "Kodewreck",
+    associatedOrganizer: "Kodewreck",
+    recipient: "Sayam Mukherjee",
+    participant: "Sayam Mukherjee",
+    role: "Participant",
+    participants: [
+      "Sayam Mukherjee",
+      "Aarush Roy"
+    ],
+    overview:
+      "Participated in Holocron: The Hackathon, organized by AlgoZenith KIIT Chapter in collaboration with Kodewreck on 12 December 2026 at Campus 25, KIIT.",
+    description:
+      "Participated in Holocron: The Hackathon, organized by AlgoZenith KIIT Chapter in collaboration with Kodewreck on 12 December 2026 at Campus 25, KIIT.",
+    fullDescription:
+      "Participated in Holocron: The Hackathon, organized by AlgoZenith KIIT Chapter in collaboration with Kodewreck on 12 December 2026 at Campus 25, KIIT.",
+    skills: [
+      "Hackathon",
+      "Participation",
+      "AlgoZenith",
+      "Kodewreck",
+      "KIIT"
+    ],
+    tags: [
+      "Hackathon",
+      "Participation",
+      "AlgoZenith",
+      "Kodewreck",
+      "KIIT"
+    ],
+    certificateUrl: "https://relieved-gray-8dpoh6me.edgeone.dev",
+    verificationStatus: "NO VERIFICATION LINK",
+    featured: false,
+    createdAt: "2026-12-12T00:00:00.000Z",
+    updatedAt: "2026-12-12T00:00:00.000Z"
   }
 ];
 

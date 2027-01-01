@@ -15,6 +15,7 @@ export const DOCUMENT_PATHS = {
     wccLaunchpad30: "https://heavy-sapphire-gc08crqu.edgeone.dev/",
     matlabWorkshopIeeeKiit: "https://increased-purple-oeuuxfwu.edgeone.dev/",
     kiitGradeReport: "https://diverse-plum-xc5wzkru.edgeone.dev/",
+    holocronHackathon2026: "https://relieved-gray-8dpoh6me.edgeone.dev",
   },
 } as const;
 
@@ -28,6 +29,7 @@ export const DOCUMENT_URLS = {
     wccLaunchpad30: "https://heavy-sapphire-gc08crqu.edgeone.dev/",
     matlabWorkshopIeeeKiit: "https://increased-purple-oeuuxfwu.edgeone.dev/",
     kiitGradeReport: "https://diverse-plum-xc5wzkru.edgeone.dev/",
+    holocronHackathon2026: "https://relieved-gray-8dpoh6me.edgeone.dev",
   },
 } as const;
 
@@ -40,6 +42,7 @@ export const DOCUMENT_AVAILABILITY = {
     wccLaunchpad30: true,
     matlabWorkshopIeeeKiit: true,
     kiitGradeReport: true,
+    holocronHackathon2026: true,
   },
 } as const;
 

@@ -42,6 +42,7 @@ export interface Certificate {
   track?: string;
   team?: string;
   teamMembers?: string[];
+  participants?: string[];
   contribution?: string;
   achievementClaim?: string;
   sourceNote?: string;
@@ -140,6 +141,7 @@ export interface AchievementRecord extends Partial<Certificate> {
   sessionLeader?: string;
   eventDateDisplay?: string;
   teamMembers?: string[];
+  participants?: string[];
   associatedProjects?: {
     name: string;
     url: string;

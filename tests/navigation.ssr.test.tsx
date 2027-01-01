@@ -307,9 +307,9 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
 
   it("integrates all 5 verified certificates cleanly alongside existing records without data fabrication", async () => {
     expect(EXISTING_CERTIFICATES).toHaveLength(8);
-    expect(ADDITIONAL_CERTIFICATES).toHaveLength(5);
-    expect(INITIAL_CERTIFICATES).toHaveLength(13);
-    expect(mergeCertificateRecords(EXISTING_CERTIFICATES, ADDITIONAL_CERTIFICATES)).toHaveLength(13);
+    expect(ADDITIONAL_CERTIFICATES).toHaveLength(6);
+    expect(INITIAL_CERTIFICATES).toHaveLength(14);
+    expect(mergeCertificateRecords(EXISTING_CERTIFICATES, ADDITIONAL_CERTIFICATES)).toHaveLength(14);
     expect(validateAchievementRecords(INITIAL_CERTIFICATES)).toEqual([]);
 
     const rootDir = path.resolve(import.meta.dirname, "..");
@@ -497,7 +497,7 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     expect(axiomProject!.liveUrl).toBe("https://axiomwcc.vercel.app");
 
     const repoAll = await listCertificates();
-    expect(repoAll).toHaveLength(13);
+    expect(repoAll).toHaveLength(14);
     expect(repoAll.some((c) => c.id === "wcc-launchpad-30-shinibali-kumar")).toBe(false);
     expect(repoAll.some((c) => c.id === "comp-toycathon-2021")).toBe(false);
     expect(repoAll.some((c) => c.id === "ach-toycathon")).toBe(false);
@@ -903,5 +903,43 @@ describe("Portfolio Navigation Tabs, Journal Entries & Interactive Component SSR
     const appSource = fs.readFileSync(path.resolve("src/App.tsx"), "utf8");
     expect(appSource).toContain('"/certificates/technex-26"');
     expect(appSource).toContain("TechnexCertificateHub");
+  });
+
+  it("renders Holocron: The Hackathon (2026) exactly once with participation details and no fabricated team fields", () => {
+    const matches = INITIAL_CERTIFICATES.filter((c) => c.id === "holocron-hackathon-2026");
+    expect(matches).toHaveLength(1);
+    const holocron = matches[0];
+    expect(holocron.team).toBeUndefined();
+    expect(holocron.teamMembers).toBeUndefined();
+    expect(holocron.credentialId).toBeUndefined();
+    expect(holocron.role).toBe("Participant");
+    expect(holocron.participants).toEqual(["Sayam Mukherjee", "Aarush Roy"]);
+    expect(holocron.certificateUrl).toBe("https://relieved-gray-8dpoh6me.edgeone.dev");
+
+    const cardHtml = renderWithProviders(
+      <AchievementCard record={holocron} onViewDetails={() => {}} onInspect={() => {}} />
+    );
+    expect(cardHtml).toContain("Holocron: The Hackathon");
+    expect(cardHtml).toContain("COMPETITION · 2026");
+    expect(cardHtml).toContain("Certificate of Participation");
+    expect(cardHtml).toContain("12 December 2026");
+    expect(cardHtml).toContain("Campus 25, KIIT");
+    expect(cardHtml).toContain("AlgoZenith KIIT Chapter");
+    expect(cardHtml).toContain("Kodewreck");
+    expect(cardHtml).toContain("Other Participant");
+    expect(cardHtml).toContain("Aarush Roy");
+    expect(cardHtml).toContain('href="https://relieved-gray-8dpoh6me.edgeone.dev"');
+    expect(cardHtml).toContain('target="_blank"');
+    expect(cardHtml).toContain('rel="noopener noreferrer"');
+    expect(cardHtml).toContain("Inspect Record");
+    expect(cardHtml).toContain("Open Source");
+    expect(cardHtml).not.toContain("Team Leader");
+    expect(cardHtml).not.toContain("<img");
+    expect(cardHtml).not.toMatch(/\bfinalist\b|\bwinner\b/i);
+    expect(cardHtml).not.toContain(">https://relieved-gray-8dpoh6me.edgeone.dev<");
+
+    const pageHtml = renderWithProviders(<CertificatesPage />);
+    expect(pageHtml).toContain("Holocron: The Hackathon");
+    expect(pageHtml).toContain("DATAFORGE 2026");
   });
 });

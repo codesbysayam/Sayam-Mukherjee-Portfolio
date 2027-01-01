@@ -55,6 +55,9 @@ export function AchievementRecordDetails({
     signatories,
     team,
     teamMembers,
+    participants,
+    recipient,
+    participant,
     credentialId,
     achievementClaim,
     verificationStatus,
@@ -127,6 +130,13 @@ export function AchievementRecordDetails({
     secondaryValue = team
       ? `${team} (${teamMembers.length} members)`
       : `${teamMembers.length} members`;
+  } else if (participants && participants.length > 0) {
+    const holder = (recipient || participant || "").trim().toLowerCase();
+    const others = holder
+      ? participants.filter((p) => p.trim().toLowerCase() !== holder)
+      : participants;
+    secondaryLabel = others.length === 1 ? "Other Participant" : "Participants";
+    secondaryValue = others.length > 0 ? others.join(", ") : participants.join(", ");
   } else if (credentialId) {
     secondaryLabel = "Credential ID";
     secondaryValue = credentialId;

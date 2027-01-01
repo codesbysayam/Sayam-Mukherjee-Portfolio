@@ -906,6 +906,29 @@ export default function CertificateViewerModal({
                 </div>
               )}
 
+              {certificate.participants && certificate.participants.length > 0 && (
+                <div className="space-y-2 pt-1">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider block text-[var(--text-muted)]">
+                    Participants
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {certificate.participants.map((person, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-[6px] border text-xs font-sans text-[var(--text)]"
+                        style={metaCellStyle}
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: "var(--accent)" }}
+                        />
+                        <span className="font-medium">{person}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {certificate.signatories && certificate.signatories.length > 0 && (
                 <div className="space-y-2 pt-1">
                   <span className="text-[11px] font-mono font-semibold uppercase tracking-wider block text-[var(--text-muted)]">
