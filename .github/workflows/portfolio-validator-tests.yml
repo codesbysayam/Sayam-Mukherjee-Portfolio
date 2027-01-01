@@ -1,0 +1,39 @@
+name: Portfolio data validator tests
+
+on:
+  pull_request:
+    paths:
+      - "tools/python/portfolio_data_validator.py"
+      - "tests/python/**"
+      - ".github/workflows/portfolio-validator-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/python/portfolio_data_validator.py"
+      - "tests/python/**"
+      - ".github/workflows/portfolio-validator-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-validator-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validator-tests:
+    name: Python validator regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator and tests
+        run: python -m compileall -q tools/python/portfolio_data_validator.py tests/python
+      - name: Run regression tests
+        run: python -m unittest discover -s tests/python -p "test_*.py" -v
+      - name: Validate committed portfolio data
+        run: python tools/python/portfolio_data_validator.py
