@@ -44,14 +44,14 @@
       "isFork": false,
       "archived": false,
       "isArchived": false,
-      "open_issues_count": 8,
+      "open_issues_count": 19,
       "default_branch": "main",
       "created_at": "2026-10-05T19:18:39Z",
       "createdAt": "2026-10-05T19:18:39Z",
       "updated_at": "2026-12-02T07:23:07Z",
       "updatedAt": "2026-12-02T07:23:07Z",
-      "pushed_at": "2027-01-01T15:14:07Z",
-      "pushedAt": "2027-01-01T15:14:07Z",
+      "pushed_at": "2027-01-01T20:42:10Z",
+      "pushedAt": "2027-01-01T20:42:10Z",
       "topics": []
     },
     {
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2027-01-01T15:13:31Z",
-      "pushedAt": "2027-01-01T15:13:31Z",
+      "pushed_at": "2027-01-01T15:42:33Z",
+      "pushedAt": "2027-01-01T15:42:33Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,727 @@
     }
   ],
   "events": [
+    {
+      "id": "32094389248",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:54:48Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57949334825,
+        "ref": "refs/heads/fix/npm-audit-safe-overrides",
+        "head": "b720c1d7e8b8e0143a98d74e442121fcf90dc981",
+        "before": "f5991e3ffef79f6de09322fac8a6ceb2c840224c"
+      }
+    },
+    {
+      "id": "25708240076",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:41:47Z",
+      "public": true,
+      "payload": {
+        "action": "closed",
+        "number": 21,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/21",
+          "id": 6185043529,
+          "number": 21,
+          "head": {
+            "ref": "fix/ci-ruff-autofix",
+            "sha": "807332cd8e4a8d3c0bed33fdf72c9e349e44f7c4",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25708237127",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:28:04Z",
+      "public": true,
+      "payload": {
+        "action": "closed",
+        "number": 19,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/19",
+          "id": 6184923561,
+          "number": 19,
+          "head": {
+            "ref": "fix/sightforge-ci-lap-dependency",
+            "sha": "74b46d5340bf8e630c4d670c8a6aef1e0ea8fb54",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25708234889",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:24:21Z",
+      "public": true,
+      "payload": {
+        "action": "closed",
+        "number": 18,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/18",
+          "id": 6183157721,
+          "number": 18,
+          "head": {
+            "ref": "test/sightforge-health-readiness-contracts",
+            "sha": "748dbf5ef6c507c9229a8f2e94d1e6d9e4931cbb",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "32089040433",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:09:09Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57943514202,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "33266fc58beb570cfca66ee82638de7d3d301d68",
+        "before": "06e746c6dbe9c06fd202ab8e7365d1c91727033f"
+      }
+    },
+    {
+      "id": "25707716472",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:35:28Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 22,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/22",
+          "id": 6185048089,
+          "number": 22,
+          "head": {
+            "ref": "fix/security-nonbreaking-audit",
+            "sha": "357823923c0586e5233ca235ecf5757d815a031a",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25707687867",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:35:04Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 21,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/21",
+          "id": 6185043529,
+          "number": 21,
+          "head": {
+            "ref": "fix/ci-ruff-autofix",
+            "sha": "807332cd8e4a8d3c0bed33fdf72c9e349e44f7c4",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25707075629",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:26:33Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 20,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/20",
+          "id": 6184942688,
+          "number": 20,
+          "head": {
+            "ref": "fix/sightforge-vercel-yolo-root",
+            "sha": "0d0804ed0fbc7f13fb26c6991ab18c17254933a7",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25706958552",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:24:56Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 19,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/19",
+          "id": 6184923561,
+          "number": 19,
+          "head": {
+            "ref": "fix/sightforge-ci-lap-dependency",
+            "sha": "74b46d5340bf8e630c4d670c8a6aef1e0ea8fb54",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "32086560293",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:54:44Z",
+      "public": true,
+      "payload": {
+        "ref": "fix/npm-audit-safe-overrides",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/fix/npm-audit-safe-overrides",
+        "master_branch": "main",
+        "description": "YOLOv8 Edge CV Pipeline",
+        "pusher_type": "user"
+      }
+    },
+    {
+      "id": "32083806888",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:31:29Z",
+      "public": true,
+      "payload": {
+        "ref": "fix/python312-backend-dependencies",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/fix/python312-backend-dependencies",
+        "master_branch": "main",
+        "description": "YOLOv8 Edge CV Pipeline",
+        "pusher_type": "user"
+      }
+    },
+    {
+      "id": "32082464604",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:14:02Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57936554115,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "a1f8fd9ad406f3a97a82d06f405356176fae6af3",
+        "before": "9d85c8a1dbe7aa65fb5518c1a7bf9e9cf811a211"
+      }
+    },
+    {
+      "id": "32081921155",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:10:02Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57936052979,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "475a13deddc24c0628d495d3f20408642c33a14d",
+        "before": "909ce290dc5ba1fece6401cc7df4beba9aaa7e22"
+      }
+    },
+    {
+      "id": "32079762072",
+      "type": "CreateEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:59:44Z",
+      "public": true,
+      "payload": {
+        "ref": "chore/dependabot-security-updates",
+        "ref_type": "branch",
+        "full_ref": "refs/heads/chore/dependabot-security-updates",
+        "master_branch": "main",
+        "description": "YOLOv8 Edge CV Pipeline",
+        "pusher_type": "user"
+      }
+    },
+    {
+      "id": "32079336423",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:55:53Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57941803343,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "94c5009d2666b1e9cac301f3e3f5c580bc10d0f6",
+        "before": "4db0c60e5a4e1e9a21386dbca69563679bc48b6e"
+      }
+    },
+    {
+      "id": "25696286706",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T17:59:08Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 18,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/18",
+          "id": 6183157721,
+          "number": 18,
+          "head": {
+            "ref": "test/sightforge-health-readiness-contracts",
+            "sha": "748dbf5ef6c507c9229a8f2e94d1e6d9e4931cbb",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "32071432549",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T14:53:18Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57933951122,
+        "ref": "refs/heads/fix/backend-lap-python312",
+        "head": "6312aed5668b10b54b809ef671c597aea1fb925d",
+        "before": "6c67450e330f9cdbdc2824f37ed05f2b485c8eac"
+      }
+    },
+    {
+      "id": "25692133452",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T17:03:33Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 17,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/17",
+          "id": 6182465959,
+          "number": 17,
+          "head": {
+            "ref": "chore/security-codeql-analysis",
+            "sha": "14d575a802e2cbc95f5d9dcdf6f2dce359fdbec8",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25692089251",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T17:02:57Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 16,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/16",
+          "id": 6182458907,
+          "number": 16,
+          "head": {
+            "ref": "test/backend-config-validation-regressions",
+            "sha": "45ac915ed47f9700076c3fc87b1226821523410a",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25691504595",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:55:07Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 15,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/15",
+          "id": 6182360249,
+          "number": 15,
+          "head": {
+            "ref": "fix/backend-ci-python312-deps",
+            "sha": "25eb3061300937f5f4e6d0770ec0ead62de4b3ea",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25691482552",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:54:49Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 14,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/14",
+          "id": 6182356363,
+          "number": 14,
+          "head": {
+            "ref": "fix/npm-audit-safe-overrides",
+            "sha": "f0a0930dc605b39a3f9e93f1af1efd5caf07ff05",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25691442355",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:54:16Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 13,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/13",
+          "id": 6182349777,
+          "number": 13,
+          "head": {
+            "ref": "fix/backend-python312-lap-install",
+            "sha": "33fc99580f1d5cc06c8ac8fdb709dd869410d958",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25691183105",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:50:46Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 12,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/12",
+          "id": 6182306849,
+          "number": 12,
+          "head": {
+            "ref": "fix/vercel-root-app-deployment",
+            "sha": "efec79720e3da5a2d26457b5e6681789fad22512",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "32068778642",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:59:53Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57942302885,
+        "ref": "refs/heads/chore/dependabot-security-updates",
+        "head": "5fdc391fd07dba721142f11a862ae0dc1b8cb665",
+        "before": "f5991e3ffef79f6de09322fac8a6ceb2c840224c"
+      }
+    },
+    {
+      "id": "25689766134",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:31:37Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 11,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/11",
+          "id": 6182062962,
+          "number": 11,
+          "head": {
+            "ref": "fix/python312-backend-dependencies",
+            "sha": "bb4bc4b8f04ccaaf135479fd2e1cf84584c2f4c7",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25689506959",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T16:28:05Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 10,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/10",
+          "id": 6182021097,
+          "number": 10,
+          "head": {
+            "ref": "fix/ruff-config-import-order",
+            "sha": "46305df56247265824b1ead77fda114fbee8384a",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25687397368",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:59:58Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 9,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/9",
+          "id": 6181663443,
+          "number": 9,
+          "head": {
+            "ref": "chore/dependabot-security-updates",
+            "sha": "5fdc391fd07dba721142f11a862ae0dc1b8cb665",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
     {
       "id": "32062581565",
       "type": "PushEvent",
@@ -500,512 +1221,387 @@
           }
         }
       }
-    },
-    {
-      "id": "25683838712",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2027-01-01T15:11:10Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 8,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/8",
-          "id": 6181069016,
-          "number": 8,
-          "head": {
-            "ref": "fix/backend-ruff-quality",
-            "sha": "74b0446664d207feb163473923794767d2721f1e",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "fix/backend-lap-python312",
-            "sha": "6312aed5668b10b54b809ef671c597aea1fb925d",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "31760950114",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-29T20:05:53Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57417002718,
-        "ref": "refs/heads/main",
-        "head": "101a0f19149a71cc87f27366000875210460ce57",
-        "before": "bef3ae698393bdb45c0e448881db691e03eb44d9"
-      }
-    },
-    {
-      "id": "31755317828",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Operon",
-      "created_at": "2026-12-28T16:26:53Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1350807639,
-        "push_id": 57173625241,
-        "ref": "refs/heads/fix/live-mode-no-demo-fallback",
-        "head": "467bec6c8fbdc25431ad133c9b1f0829c1f6222b",
-        "before": "55bd5c698e708d6458bb13fdeb8f6a872c6c11e4"
-      }
-    },
-    {
-      "id": "31742633408",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:31:06Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57299199589,
-        "ref": "refs/heads/fix/health-readiness-http-status",
-        "head": "55b7957af2e7f081136dd053273e3ef12b3a8274",
-        "before": "4906e08e098b26381377ae929b4669fae4475d74"
-      }
-    },
-    {
-      "id": "31742621794",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:31:01Z",
-      "public": true,
-      "payload": {
-        "ref": "fix/health-readiness-http-status",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/fix/health-readiness-http-status",
-        "master_branch": "main",
-        "description": "YOLOv8 Edge CV Pipeline",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31735871659",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/codesbysayam",
-      "created_at": "2026-12-28T18:12:04Z",
-      "public": true,
-      "payload": {
-        "ref": "fix/profile-readme-factual-accuracy",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/fix/profile-readme-factual-accuracy",
-        "master_branch": "main",
-        "description": "👨‍💻 Developer portfolio and GitHub profile of Sayam Mukherjee, a Computer Science student passionate about software development, web technologies, DSA, machine learning, open source, and building practical projects. 🚀💻 | Code • Create • Learn • Build |",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31735564205",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-29T17:28:34Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57391944126,
-        "ref": "refs/heads/main",
-        "head": "bef3ae698393bdb45c0e448881db691e03eb44d9",
-        "before": "2b2478c5994f0acea3803c1ece7d4757f6e68e32"
-      }
-    },
-    {
-      "id": "31734890613",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:06:11Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189443257,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "84daf5b082a2e23b4aeeacd4d8237a21342a1f4c",
-        "before": "c1658f03f5f60bb5cf73410923473be9bb6a3cfe"
-      }
-    },
-    {
-      "id": "31734866976",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:06:03Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189421575,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "e86541312a1a68a20641a712d51f004aa4587987",
-        "before": "a385bbe3b6b9772ebece4c96c307d42c26dd5f12"
-      }
-    },
-    {
-      "id": "31734840520",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T18:05:54Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57189397882,
-        "ref": "refs/heads/test/tracker-lifecycle-failures",
-        "head": "9a188466237f7fa82071100b1e9516e4fb4ce5bf",
-        "before": "04d934e30ae24ec533570e1ce67ea1e4190c03b1"
-      }
-    },
-    {
-      "id": "31734688146",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T18:04:56Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57189239667,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "e1c7640e8e3eca0ac961a77af3a314deafdc2eb2",
-        "before": "34b55d5b822eae3d07555b85430f3e68f872b499"
-      }
-    },
-    {
-      "id": "31734556263",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T18:04:04Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57189103166,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "85eda66438152fc4c50d9815903bd24053f3f4f5",
-        "before": "5dcbb8e999a718b56bf28a50e5dd403590ad4e8f"
-      }
-    },
-    {
-      "id": "31734183425",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T18:01:38Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 57188708225,
-        "ref": "refs/heads/fix/mausam-responsive-all-viewports",
-        "head": "1ae8b8fd0034afa3a4155bae63dee73f7eedd16e",
-        "before": "4939405e72ac2ecf6107ea7826b58863c73d8dad"
-      }
-    },
-    {
-      "id": "31733592008",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Memory-in-Motion",
-      "created_at": "2026-12-28T17:58:05Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1361090226,
-        "push_id": 57188133002,
-        "ref": "refs/heads/fix/memory-decay-stable-candidates",
-        "head": "87646998c14b47bd207849df15af8411c0ea5065",
-        "before": "ea39d891b6ad41f086766fca06966d6893050086"
-      }
-    },
-    {
-      "id": "31733269364",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-28T17:56:04Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57187824241,
-        "ref": "refs/heads/test/person-tracker-regressions",
-        "head": "37da3ba505cdaf7361ec3aad90f9e05ebda95d22",
-        "before": "99cd7ab92cca98d148c1a4c63b33e31347fc6536"
-      }
-    },
-    {
-      "id": "31718427368",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/Operon",
-      "created_at": "2026-12-28T16:26:50Z",
-      "public": true,
-      "payload": {
-        "ref": "fix/live-mode-no-demo-fallback",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/fix/live-mode-no-demo-fallback",
-        "master_branch": "main",
-        "description": "🤖 Operon is an autonomous operations platform built for intelligent, human-controlled workflows across Support, Finance, HR, and Operations. 🧠⚙️🔄 🚀 Combining multi-agent AI with human-in-the-loop governance to automate complex processes, improve efficiency, and keep critical decisions under human control. 🛡️👨‍💻✨ 🌐📊 Built for modern teams.",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31709793326",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-28T15:35:19Z",
-      "public": true,
-      "payload": {
-        "ref": "feat/analyze-classic-workspace-enrichment",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/feat/analyze-classic-workspace-enrichment",
-        "master_branch": "main",
-        "description": "🌦️ Mausam is a smart weather intelligence platform built for SIH 2026 by Team Algnite. 🇮🇳 Get real-time weather, AQI, UV index, humidity, wind, pollen, sea conditions, tides & soil moisture in one place. 📊 Explore clear, location-based insights and make smarter, safer decisions. 🚀 Built to simplify weather data and improve awareness.",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31703709243",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:32:10Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57299349552,
-        "ref": "refs/heads/fix/build-self-host-fonts",
-        "head": "026ffcd8c1ca51fe03088a1f31a5f8b932e5d8dd",
-        "before": "f5991e3ffef79f6de09322fac8a6ceb2c840224c"
-      }
-    },
-    {
-      "id": "25275655968",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:59:45Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 7,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/7",
-          "id": 6115725418,
-          "number": 7,
-          "head": {
-            "ref": "fix/backend-lap-python312",
-            "sha": "6312aed5668b10b54b809ef671c597aea1fb925d",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "31662684381",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:31:56Z",
-      "public": true,
-      "payload": {
-        "ref": "fix/build-self-host-fonts",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/fix/build-self-host-fonts",
-        "master_branch": "main",
-        "description": "YOLOv8 Edge CV Pipeline",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31662579913",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:31:13Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57299217268,
-        "ref": "refs/heads/fix/health-readiness-http-status",
-        "head": "76259290947d6c4308f8d4e27e5647a7273743fb",
-        "before": "55b7957af2e7f081136dd053273e3ef12b3a8274"
-      }
-    },
-    {
-      "id": "25273168113",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:32:17Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 6,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/6",
-          "id": 6115307724,
-          "number": 6,
-          "head": {
-            "ref": "fix/build-self-host-fonts",
-            "sha": "95635d97946d8698658e72801ea0f26dfe89934f",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "25273078331",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:31:18Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 5,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/5",
-          "id": 6115292162,
-          "number": 5,
-          "head": {
-            "ref": "fix/health-readiness-http-status",
-            "sha": "76259290947d6c4308f8d4e27e5647a7273743fb",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "25273021982",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T07:30:40Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 4,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/4",
-          "id": 6115282697,
-          "number": 4,
-          "head": {
-            "ref": "fix/ci-lap-setuptools-compat",
-            "sha": "efd5842b5b3551b79759393649ab37cf7ed51113",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "31657105252",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sih-26",
-      "created_at": "2026-12-27T18:12:12Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1461749225,
-        "push_id": 56993902268,
-        "ref": "refs/heads/main",
-        "head": "fa6f4b72cc8a9e0c792ca99d1dfa4102f7110930",
-        "before": "531c1a164de5ddbee9725c91e1f07bcb77f580a5"
-      }
-    },
-    {
-      "id": "31655783974",
-      "type": "PushEvent",
-      "repo": "codesbysayam/mausam_sample",
-      "created_at": "2026-12-27T20:42:54Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1398584204,
-        "push_id": 57013185747,
-        "ref": "refs/heads/test/normalization-regressions",
-        "head": "d297e1e2ceef44e2cec087b5b5cbc77217803adf",
-        "before": "c65e96f8a479a912fad937942c04d1c27bd08c4b"
-      }
-    },
-    {
-      "id": "25266977767",
-      "type": "PullRequestEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2026-12-29T06:20:44Z",
-      "public": true,
-      "payload": {
-        "action": "opened",
-        "number": 3,
-        "pull_request": {
-          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/3",
-          "id": 6114307183,
-          "number": 3,
-          "head": {
-            "ref": "fix/api-bound-upload-memory",
-            "sha": "7af55d626b83173377b1198f4dcca473f121c8ff",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5991e3ffef79f6de09322fac8a6ceb2c840224c",
-            "repo": {
-              "id": 1406277351,
-              "url": "https://api.github.com/repos/codesbysayam/SightForge",
-              "name": "SightForge"
-            }
-          }
-        }
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "32094389248",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T16:54:48Z",
+      "created_at": "2027-01-01T16:54:48Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25708240076",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:41:47Z",
+      "created_at": "2027-01-01T20:41:47Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Closed pull request"
+    },
+    {
+      "id": "25708237127",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:28:04Z",
+      "created_at": "2027-01-01T20:28:04Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Closed pull request"
+    },
+    {
+      "id": "25708234889",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:24:21Z",
+      "created_at": "2027-01-01T20:24:21Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Closed pull request"
+    },
+    {
+      "id": "32089040433",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T16:09:09Z",
+      "created_at": "2027-01-01T16:09:09Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25707716472",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:35:28Z",
+      "created_at": "2027-01-01T20:35:28Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25707687867",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:35:04Z",
+      "created_at": "2027-01-01T20:35:04Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25707075629",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:26:33Z",
+      "created_at": "2027-01-01T20:26:33Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25706958552",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T20:24:56Z",
+      "created_at": "2027-01-01T20:24:56Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "32086560293",
+      "type": "CreateEvent",
+      "createdAt": "2027-01-01T16:54:44Z",
+      "created_at": "2027-01-01T16:54:44Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'fix/npm-audit-safe-overrides'"
+    },
+    {
+      "id": "32083806888",
+      "type": "CreateEvent",
+      "createdAt": "2027-01-01T16:31:29Z",
+      "created_at": "2027-01-01T16:31:29Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'fix/python312-backend-dependencies'"
+    },
+    {
+      "id": "32082464604",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:14:02Z",
+      "created_at": "2027-01-01T15:14:02Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "32081921155",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:10:02Z",
+      "created_at": "2027-01-01T15:10:02Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "32079762072",
+      "type": "CreateEvent",
+      "createdAt": "2027-01-01T15:59:44Z",
+      "created_at": "2027-01-01T15:59:44Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Created branch 'chore/dependabot-security-updates'"
+    },
+    {
+      "id": "32079336423",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:55:53Z",
+      "created_at": "2027-01-01T15:55:53Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25696286706",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T17:59:08Z",
+      "created_at": "2027-01-01T17:59:08Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "32071432549",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T14:53:18Z",
+      "created_at": "2027-01-01T14:53:18Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25692133452",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T17:03:33Z",
+      "created_at": "2027-01-01T17:03:33Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25692089251",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T17:02:57Z",
+      "created_at": "2027-01-01T17:02:57Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25691504595",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:55:07Z",
+      "created_at": "2027-01-01T16:55:07Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25691482552",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:54:49Z",
+      "created_at": "2027-01-01T16:54:49Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25691442355",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:54:16Z",
+      "created_at": "2027-01-01T16:54:16Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25691183105",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:50:46Z",
+      "created_at": "2027-01-01T16:50:46Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "32068778642",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:59:53Z",
+      "created_at": "2027-01-01T15:59:53Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25689766134",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:31:37Z",
+      "created_at": "2027-01-01T16:31:37Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25689506959",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T16:28:05Z",
+      "created_at": "2027-01-01T16:28:05Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25687397368",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T15:59:58Z",
+      "created_at": "2027-01-01T15:59:58Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
     {
       "id": "32062581565",
       "type": "PushEvent",
@@ -1044,384 +1640,6 @@
         "id": 1355576736,
         "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
         "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "25683838712",
-      "type": "PullRequestEvent",
-      "createdAt": "2027-01-01T15:11:10Z",
-      "created_at": "2027-01-01T15:11:10Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "31760950114",
-      "type": "PushEvent",
-      "createdAt": "2026-12-29T20:05:53Z",
-      "created_at": "2026-12-29T20:05:53Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31755317828",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T16:26:53Z",
-      "created_at": "2026-12-28T16:26:53Z",
-      "repoName": "Operon",
-      "repo": {
-        "id": 1350807639,
-        "name": "codesbysayam/Operon",
-        "url": "https://github.com/codesbysayam/Operon"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31742633408",
-      "type": "PushEvent",
-      "createdAt": "2026-12-29T07:31:06Z",
-      "created_at": "2026-12-29T07:31:06Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31742621794",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-29T07:31:01Z",
-      "created_at": "2026-12-29T07:31:01Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'fix/health-readiness-http-status'"
-    },
-    {
-      "id": "31735871659",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-28T18:12:04Z",
-      "created_at": "2026-12-28T18:12:04Z",
-      "repoName": "codesbysayam",
-      "repo": {
-        "id": 1368247830,
-        "name": "codesbysayam/codesbysayam",
-        "url": "https://github.com/codesbysayam/codesbysayam"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'fix/profile-readme-factual-accuracy'"
-    },
-    {
-      "id": "31735564205",
-      "type": "PushEvent",
-      "createdAt": "2026-12-29T17:28:34Z",
-      "created_at": "2026-12-29T17:28:34Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734890613",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:06:11Z",
-      "created_at": "2026-12-28T18:06:11Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734866976",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:06:03Z",
-      "created_at": "2026-12-28T18:06:03Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734840520",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:05:54Z",
-      "created_at": "2026-12-28T18:05:54Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734688146",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:04:56Z",
-      "created_at": "2026-12-28T18:04:56Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734556263",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:04:04Z",
-      "created_at": "2026-12-28T18:04:04Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31734183425",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:01:38Z",
-      "created_at": "2026-12-28T18:01:38Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31733592008",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:58:05Z",
-      "created_at": "2026-12-28T17:58:05Z",
-      "repoName": "Memory-in-Motion",
-      "repo": {
-        "id": 1361090226,
-        "name": "codesbysayam/Memory-in-Motion",
-        "url": "https://github.com/codesbysayam/Memory-in-Motion"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31733269364",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T17:56:04Z",
-      "created_at": "2026-12-28T17:56:04Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31718427368",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-28T16:26:50Z",
-      "created_at": "2026-12-28T16:26:50Z",
-      "repoName": "Operon",
-      "repo": {
-        "id": 1350807639,
-        "name": "codesbysayam/Operon",
-        "url": "https://github.com/codesbysayam/Operon"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'fix/live-mode-no-demo-fallback'"
-    },
-    {
-      "id": "31709793326",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-28T15:35:19Z",
-      "created_at": "2026-12-28T15:35:19Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'feat/analyze-classic-workspace-enrichment'"
-    },
-    {
-      "id": "31703709243",
-      "type": "PushEvent",
-      "createdAt": "2026-12-29T07:32:10Z",
-      "created_at": "2026-12-29T07:32:10Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "25275655968",
-      "type": "PullRequestEvent",
-      "createdAt": "2026-12-29T07:59:45Z",
-      "created_at": "2026-12-29T07:59:45Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "31662684381",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-29T07:31:56Z",
-      "created_at": "2026-12-29T07:31:56Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'fix/build-self-host-fonts'"
-    },
-    {
-      "id": "31662579913",
-      "type": "PushEvent",
-      "createdAt": "2026-12-29T07:31:13Z",
-      "created_at": "2026-12-29T07:31:13Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "25273168113",
-      "type": "PullRequestEvent",
-      "createdAt": "2026-12-29T07:32:17Z",
-      "created_at": "2026-12-29T07:32:17Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "25273078331",
-      "type": "PullRequestEvent",
-      "createdAt": "2026-12-29T07:31:18Z",
-      "created_at": "2026-12-29T07:31:18Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "25273021982",
-      "type": "PullRequestEvent",
-      "createdAt": "2026-12-29T07:30:40Z",
-      "created_at": "2026-12-29T07:30:40Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "31657105252",
-      "type": "PushEvent",
-      "createdAt": "2026-12-27T18:12:12Z",
-      "created_at": "2026-12-27T18:12:12Z",
-      "repoName": "mausam_sih-26",
-      "repo": {
-        "id": 1461749225,
-        "name": "codesbysayam/mausam_sih-26",
-        "url": "https://github.com/codesbysayam/mausam_sih-26"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31655783974",
-      "type": "PushEvent",
-      "createdAt": "2026-12-27T20:42:54Z",
-      "created_at": "2026-12-27T20:42:54Z",
-      "repoName": "mausam_sample",
-      "repo": {
-        "id": 1398584204,
-        "name": "codesbysayam/mausam_sample",
-        "url": "https://github.com/codesbysayam/mausam_sample"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "25266977767",
-      "type": "PullRequestEvent",
-      "createdAt": "2026-12-29T06:20:44Z",
-      "created_at": "2026-12-29T06:20:44Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
       },
       "public": true,
       "actionLabel": "Opened pull request"
@@ -1485,7 +1703,7 @@
       "Makefile": 1358
     },
     "codesbysayam/Sayam-Mukherjee-Portfolio": {
-      "TypeScript": 2484854,
+      "TypeScript": 2490323,
       "CSS": 76621,
       "JavaScript": 40673,
       "Python": 8166,
@@ -1499,7 +1717,7 @@
     "C++": 1
   },
   "languageBytes": {
-    "TypeScript": 19629458,
+    "TypeScript": 19634927,
     "Python": 493334,
     "JavaScript": 238689,
     "CSS": 619768,
@@ -1511,9 +1729,9 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2027-01-01T15:14:07Z",
+  "latestPush": "2027-01-01T20:42:10Z",
   "contributionCalendar": {
-    "totalContributions": 583,
+    "totalContributions": 593,
     "weeks": [
       {
         "contributionDays": [
@@ -3552,14 +3770,14 @@
           },
           {
             "date": "2027-01-01",
-            "count": 3,
+            "count": 13,
             "color": "#9be9a8"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2027-01-01T15:42:32.859Z",
-  "syncedAt": "2027-01-01T15:42:32.859Z",
+  "fetchedAt": "2027-01-01T22:03:38.525Z",
+  "syncedAt": "2027-01-01T22:03:38.525Z",
   "status": "ok"
 }
