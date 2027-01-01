@@ -49,7 +49,6 @@ export default defineConfig(() => {
     server: {
       host: "0.0.0.0",
       port,
-      allowedHosts: true as const,
       hmr: process.env.DISABLE_HMR !== "true",
     },
     preview: {
