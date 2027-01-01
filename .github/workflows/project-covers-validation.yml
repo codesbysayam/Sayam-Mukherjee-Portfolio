@@ -1,0 +1,46 @@
+name: Project Cover Capture Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/capture-project-covers.mjs"
+      - "scripts/project-cover-targets.json"
+      - ".github/workflows/sync-project-covers.yml"
+      - ".github/workflows/project-covers-validation.yml"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-covers-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Install pinned Playwright runtime
+        run: npm install --no-save --package-lock=false playwright@1.66.1
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run cover capture without committing generated files
+        run: npm run capture:covers
