@@ -44,14 +44,14 @@
       "isFork": false,
       "archived": false,
       "isArchived": false,
-      "open_issues_count": 7,
+      "open_issues_count": 8,
       "default_branch": "main",
       "created_at": "2026-10-05T19:18:39Z",
       "createdAt": "2026-10-05T19:18:39Z",
       "updated_at": "2026-12-02T07:23:07Z",
       "updatedAt": "2026-12-02T07:23:07Z",
-      "pushed_at": "2026-12-29T07:59:37Z",
-      "pushedAt": "2026-12-29T07:59:37Z",
+      "pushed_at": "2027-01-01T15:14:07Z",
+      "pushedAt": "2027-01-01T15:14:07Z",
       "topics": []
     },
     {
@@ -334,8 +334,8 @@
       "createdAt": "2026-09-13T09:39:25Z",
       "updated_at": "2026-11-23T17:52:18Z",
       "updatedAt": "2026-11-23T17:52:18Z",
-      "pushed_at": "2026-12-31T10:46:06Z",
-      "pushedAt": "2026-12-31T10:46:06Z",
+      "pushed_at": "2027-01-01T10:58:46Z",
+      "pushedAt": "2027-01-01T10:58:46Z",
       "topics": [
         "artificial-intelligence",
         "computer-science",
@@ -407,14 +407,14 @@
       "isFork": false,
       "archived": false,
       "isArchived": false,
-      "open_issues_count": 2,
+      "open_issues_count": 3,
       "default_branch": "main",
       "created_at": "2026-09-03T06:02:37Z",
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2026-12-31T23:22:32Z",
-      "pushedAt": "2026-12-31T23:22:32Z",
+      "pushed_at": "2027-01-01T15:13:31Z",
+      "pushedAt": "2027-01-01T15:13:31Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,102 @@
     }
   ],
   "events": [
+    {
+      "id": "32062581565",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:10:57Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57936172552,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "3682aa193ead787d7361e346b15e3f1f76eeb7ee",
+        "before": "b7390529483781d4154d0621ab6a0183112d1c0d"
+      }
+    },
+    {
+      "id": "32062490780",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:10:06Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57936063513,
+        "ref": "refs/heads/fix/backend-ruff-quality",
+        "head": "9e5b776a81867740d288f3148feca70dce5c003c",
+        "before": "9a495df8826da109cd8060f500aa98f2a9c485e2"
+      }
+    },
+    {
+      "id": "25684012819",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
+      "created_at": "2027-01-01T15:13:36Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 4,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/Sayam-Mukherjee-Portfolio/pulls/4",
+          "id": 6181097504,
+          "number": 4,
+          "head": {
+            "ref": "security/vite-restrict-dev-hosts",
+            "sha": "65be1a4fd8116ccd444383809ec0e5486f175da5",
+            "repo": {
+              "id": 1355576736,
+              "url": "https://api.github.com/repos/codesbysayam/Sayam-Mukherjee-Portfolio",
+              "name": "Sayam-Mukherjee-Portfolio"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "a238f950c7ac9d59901ad090796643d0e12b8a07",
+            "repo": {
+              "id": 1355576736,
+              "url": "https://api.github.com/repos/codesbysayam/Sayam-Mukherjee-Portfolio",
+              "name": "Sayam-Mukherjee-Portfolio"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "25683838712",
+      "type": "PullRequestEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T15:11:10Z",
+      "public": true,
+      "payload": {
+        "action": "opened",
+        "number": 8,
+        "pull_request": {
+          "url": "https://api.github.com/repos/codesbysayam/SightForge/pulls/8",
+          "id": 6181069016,
+          "number": 8,
+          "head": {
+            "ref": "fix/backend-ruff-quality",
+            "sha": "74b0446664d207feb163473923794767d2721f1e",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          },
+          "base": {
+            "ref": "fix/backend-lap-python312",
+            "sha": "6312aed5668b10b54b809ef671c597aea1fb925d",
+            "repo": {
+              "id": 1406277351,
+              "url": "https://api.github.com/repos/codesbysayam/SightForge",
+              "name": "SightForge"
+            }
+          }
+        }
+      }
+    },
     {
       "id": "31760950114",
       "type": "PushEvent",
@@ -696,7 +792,7 @@
           "number": 7,
           "head": {
             "ref": "fix/backend-lap-python312",
-            "sha": "6c67450e330f9cdbdc2824f37ed05f2b485c8eac",
+            "sha": "6312aed5668b10b54b809ef671c597aea1fb925d",
             "repo": {
               "id": 1406277351,
               "url": "https://api.github.com/repos/codesbysayam/SightForge",
@@ -907,66 +1003,65 @@
           }
         }
       }
-    },
-    {
-      "id": "31639109829",
-      "type": "PushEvent",
-      "repo": "codesbysayam/Sayam-Mukherjee-Portfolio",
-      "created_at": "2026-12-28T18:57:07Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1355576736,
-        "push_id": 57197340387,
-        "ref": "refs/heads/test/portfolio-validator-schema-guards",
-        "head": "c4312e6904670fd95febe0fad0e3d24d6316fc7c",
-        "before": "e328b191ae4168583b25683cc27b047b262e535f"
-      }
-    },
-    {
-      "id": "31636504592",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/CAMPUSCONNECT_1273",
-      "created_at": "2026-12-28T18:29:53Z",
-      "public": true,
-      "payload": {
-        "ref": "ci/campusconnect-validation",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/ci/campusconnect-validation",
-        "master_branch": "main",
-        "description": "🎓 A full-stack college event management platform that helps students discover, search, filter, and register for campus events while enabling organizers to create, manage, update, and monitor events through a dedicated dashboard. 📅 Built for a seamless, responsive campus experience.",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "31635093353",
-      "type": "PushEvent",
-      "repo": "codesbysayam/CAMPUSCONNECT_1273",
-      "created_at": "2026-12-28T18:30:18Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1393521230,
-        "push_id": 57193193676,
-        "ref": "refs/heads/ci/campusconnect-validation",
-        "head": "23fa6e2a0a196b48c21bd6b72f3bab7d201d975e",
-        "before": "be07f58d7476ede6ab9ba710dc9dbe9a652e6061"
-      }
-    },
-    {
-      "id": "31635085044",
-      "type": "PushEvent",
-      "repo": "codesbysayam/AXIOM",
-      "created_at": "2026-12-28T18:30:16Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1403521263,
-        "push_id": 57193186371,
-        "ref": "refs/heads/ci/axiom-validation",
-        "head": "5203a8dad9427c36c80a60d35263d1260cd2e01c",
-        "before": "4ce88b369e8046d86537bd6d7d8b73526f39b52c"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "32062581565",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:10:57Z",
+      "created_at": "2027-01-01T15:10:57Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "32062490780",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T15:10:06Z",
+      "created_at": "2027-01-01T15:10:06Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "25684012819",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T15:13:36Z",
+      "created_at": "2027-01-01T15:13:36Z",
+      "repoName": "Sayam-Mukherjee-Portfolio",
+      "repo": {
+        "id": 1355576736,
+        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
+        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
+    {
+      "id": "25683838712",
+      "type": "PullRequestEvent",
+      "createdAt": "2027-01-01T15:11:10Z",
+      "created_at": "2027-01-01T15:11:10Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Opened pull request"
+    },
     {
       "id": "31760950114",
       "type": "PushEvent",
@@ -1330,62 +1425,6 @@
       },
       "public": true,
       "actionLabel": "Opened pull request"
-    },
-    {
-      "id": "31639109829",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:57:07Z",
-      "created_at": "2026-12-28T18:57:07Z",
-      "repoName": "Sayam-Mukherjee-Portfolio",
-      "repo": {
-        "id": 1355576736,
-        "name": "codesbysayam/Sayam-Mukherjee-Portfolio",
-        "url": "https://github.com/codesbysayam/Sayam-Mukherjee-Portfolio"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31636504592",
-      "type": "CreateEvent",
-      "createdAt": "2026-12-28T18:29:53Z",
-      "created_at": "2026-12-28T18:29:53Z",
-      "repoName": "CAMPUSCONNECT_1273",
-      "repo": {
-        "id": 1393521230,
-        "name": "codesbysayam/CAMPUSCONNECT_1273",
-        "url": "https://github.com/codesbysayam/CAMPUSCONNECT_1273"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'ci/campusconnect-validation'"
-    },
-    {
-      "id": "31635093353",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:30:18Z",
-      "created_at": "2026-12-28T18:30:18Z",
-      "repoName": "CAMPUSCONNECT_1273",
-      "repo": {
-        "id": 1393521230,
-        "name": "codesbysayam/CAMPUSCONNECT_1273",
-        "url": "https://github.com/codesbysayam/CAMPUSCONNECT_1273"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "31635085044",
-      "type": "PushEvent",
-      "createdAt": "2026-12-28T18:30:16Z",
-      "created_at": "2026-12-28T18:30:16Z",
-      "repoName": "AXIOM",
-      "repo": {
-        "id": 1403521263,
-        "name": "codesbysayam/AXIOM",
-        "url": "https://github.com/codesbysayam/AXIOM"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1472,9 +1511,9 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2026-12-31T23:22:32Z",
+  "latestPush": "2027-01-01T15:14:07Z",
   "contributionCalendar": {
-    "totalContributions": 580,
+    "totalContributions": 583,
     "weeks": [
       {
         "contributionDays": [
@@ -3513,14 +3552,14 @@
           },
           {
             "date": "2027-01-01",
-            "count": 0,
-            "color": "#ebedf0"
+            "count": 3,
+            "color": "#9be9a8"
           }
         ]
       }
     ]
   },
-  "fetchedAt": "2027-01-01T06:21:52.619Z",
-  "syncedAt": "2027-01-01T06:21:52.619Z",
+  "fetchedAt": "2027-01-01T15:42:32.859Z",
+  "syncedAt": "2027-01-01T15:42:32.859Z",
   "status": "ok"
 }
