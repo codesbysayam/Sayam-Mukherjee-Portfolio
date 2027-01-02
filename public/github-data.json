@@ -334,8 +334,8 @@
       "createdAt": "2026-09-13T09:39:25Z",
       "updated_at": "2026-11-23T17:52:18Z",
       "updatedAt": "2026-11-23T17:52:18Z",
-      "pushed_at": "2027-01-01T10:58:46Z",
-      "pushedAt": "2027-01-01T10:58:46Z",
+      "pushed_at": "2027-01-02T10:16:07Z",
+      "pushedAt": "2027-01-02T10:16:07Z",
       "topics": [
         "artificial-intelligence",
         "computer-science",
@@ -413,8 +413,8 @@
       "createdAt": "2026-09-03T06:02:37Z",
       "updated_at": "2026-11-17T08:00:59Z",
       "updatedAt": "2026-11-17T08:00:59Z",
-      "pushed_at": "2027-01-01T22:03:39Z",
-      "pushedAt": "2027-01-01T22:03:39Z",
+      "pushed_at": "2027-01-02T03:15:16Z",
+      "pushedAt": "2027-01-02T03:15:16Z",
       "topics": [
         "ai",
         "ai-agent",
@@ -439,6 +439,34 @@
     }
   ],
   "events": [
+    {
+      "id": "32143077069",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:42:00Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57978421574,
+        "ref": "refs/heads/fix/sightforge-vercel-yolo-root",
+        "head": "2e4ef9121b583bc1dac4fc5ef371d193f33f9932",
+        "before": "e10e8561668f4ddd81325cb3484d402bc89bb998"
+      }
+    },
+    {
+      "id": "32142955087",
+      "type": "PushEvent",
+      "repo": "codesbysayam/SightForge",
+      "created_at": "2027-01-01T20:41:06Z",
+      "public": true,
+      "payload": {
+        "repository_id": 1406277351,
+        "push_id": 57978309382,
+        "ref": "refs/heads/fix/ci-ruff-autofix",
+        "head": "22815a25be0c11e35f85aa607eb2c6904ad7cc4e",
+        "before": "e8781eef084a364d3acf6012fd3a8d0c4ecf1b42"
+      }
+    },
     {
       "id": "32121911682",
       "type": "PushEvent",
@@ -975,38 +1003,37 @@
         "head": "475a13deddc24c0628d495d3f20408642c33a14d",
         "before": "909ce290dc5ba1fece6401cc7df4beba9aaa7e22"
       }
-    },
-    {
-      "id": "32079762072",
-      "type": "CreateEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2027-01-01T15:59:44Z",
-      "public": true,
-      "payload": {
-        "ref": "chore/dependabot-security-updates",
-        "ref_type": "branch",
-        "full_ref": "refs/heads/chore/dependabot-security-updates",
-        "master_branch": "main",
-        "description": "YOLOv8 Edge CV Pipeline",
-        "pusher_type": "user"
-      }
-    },
-    {
-      "id": "32079336423",
-      "type": "PushEvent",
-      "repo": "codesbysayam/SightForge",
-      "created_at": "2027-01-01T15:55:53Z",
-      "public": true,
-      "payload": {
-        "repository_id": 1406277351,
-        "push_id": 57941803343,
-        "ref": "refs/heads/fix/backend-ruff-quality",
-        "head": "94c5009d2666b1e9cac301f3e3f5c580bc10d0f6",
-        "before": "4db0c60e5a4e1e9a21386dbca69563679bc48b6e"
-      }
     }
   ],
   "recentActivity": [
+    {
+      "id": "32143077069",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T20:42:00Z",
+      "created_at": "2027-01-01T20:42:00Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
+    {
+      "id": "32142955087",
+      "type": "PushEvent",
+      "createdAt": "2027-01-01T20:41:06Z",
+      "created_at": "2027-01-01T20:41:06Z",
+      "repoName": "SightForge",
+      "repo": {
+        "id": 1406277351,
+        "name": "codesbysayam/SightForge",
+        "url": "https://github.com/codesbysayam/SightForge"
+      },
+      "public": true,
+      "actionLabel": "Pushed 1 commit"
+    },
     {
       "id": "32121911682",
       "type": "PushEvent",
@@ -1398,34 +1425,6 @@
       },
       "public": true,
       "actionLabel": "Pushed 1 commit"
-    },
-    {
-      "id": "32079762072",
-      "type": "CreateEvent",
-      "createdAt": "2027-01-01T15:59:44Z",
-      "created_at": "2027-01-01T15:59:44Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Created branch 'chore/dependabot-security-updates'"
-    },
-    {
-      "id": "32079336423",
-      "type": "PushEvent",
-      "createdAt": "2027-01-01T15:55:53Z",
-      "created_at": "2027-01-01T15:55:53Z",
-      "repoName": "SightForge",
-      "repo": {
-        "id": 1406277351,
-        "name": "codesbysayam/SightForge",
-        "url": "https://github.com/codesbysayam/SightForge"
-      },
-      "public": true,
-      "actionLabel": "Pushed 1 commit"
     }
   ],
   "languages": {
@@ -1512,7 +1511,7 @@
     "Jupyter Notebook": 33736,
     "PLpgSQL": 6114
   },
-  "latestPush": "2027-01-01T22:03:39Z",
+  "latestPush": "2027-01-02T10:16:07Z",
   "contributionCalendar": {
     "totalContributions": 597,
     "weeks": [
@@ -3560,7 +3559,7 @@
       }
     ]
   },
-  "fetchedAt": "2027-01-02T03:15:15.427Z",
-  "syncedAt": "2027-01-02T03:15:15.427Z",
+  "fetchedAt": "2027-01-02T11:15:28.764Z",
+  "syncedAt": "2027-01-02T11:15:28.764Z",
   "status": "ok"
 }
